@@ -841,7 +841,7 @@ dnn_detect:
   repository_archived: false
   source_file: pages/dnn_detect/revisions/00000013
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 downward:
   branch: master
   markdown_file: markdown_output/downward.md
@@ -2869,7 +2869,7 @@ mrpt2:
   repository_archived: false
   source_file: pages/mrpt2/revisions/00000002
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 mrpt_ekf_slam_3d:
   branch: ros1
   markdown_file: markdown_output/mrpt_ekf_slam_3d.md
@@ -2907,7 +2907,7 @@ mrpt_localization:
   repository_archived: false
   source_file: pages/mrpt_localization/revisions/00000027
   subdirectory: mrpt_localization
-  tully2: ready
+  tully2: ignored
 mrpt_map:
   branch: ros1
   markdown_file: markdown_output/mrpt_map.md
@@ -2917,7 +2917,7 @@ mrpt_map:
   repository_archived: false
   source_file: pages/mrpt_map/revisions/00000002
   subdirectory: mrpt_map
-  tully2: ready
+  tully2: ignored
 mrpt_rawlog:
   branch: ros1
   markdown_file: markdown_output/mrpt_rawlog.md
@@ -3115,7 +3115,7 @@ ompl:
   repository_archived: false
   source_file: pages/ompl/revisions/00000038
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 openni_description:
   branch: ros1
   markdown_file: markdown_output/openni_description.md
@@ -4153,7 +4153,7 @@ rqt_multiplot:
   repository_archived: false
   source_file: pages/rqt_multiplot/revisions/00000009
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 rqt_pr2_dashboard:
   branch: kinetic-devel
   markdown_file: markdown_output/rqt_pr2_dashboard.md
@@ -4476,7 +4476,7 @@ sbpl:
   repository_archived: false
   source_file: pages/sbpl/revisions/00000028
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 scaled_controllers:
   branch: main
   markdown_file: markdown_output/scaled_controllers.md
@@ -4824,7 +4824,7 @@ unique_id:
   repository_archived: false
   source_file: pages/unique_id/revisions/00000005
   subdirectory: unique_id
-  tully2: ready
+  tully2: ignored
 ur5_moveit_config:
   branch: noetic-devel
   markdown_file: markdown_output/ur5_moveit_config.md

@@ -2372,26 +2372,6 @@ laser_cb_detector:
   repository_archived: false
   source_file: pages/laser_cb_detector/revisions/00000005
   subdirectory: laser_cb_detector
-laser_geometry:
-  branch: noetic-devel
-  markdown_file: markdown_output/laser_geometry.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/laser_geometry.git
-  repository_archived: false
-  source_file: pages/laser_geometry/revisions/00000065
-  subdirectory: ''
-  tully2: ready
-laser_scan_sparsifier:
-  branch: ros1
-  markdown_file: markdown_output/laser_scan_sparsifier.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/CCNYRoboticsLab/scan_tools.git
-  repository_archived: false
-  source_file: pages/laser_scan_sparsifier/revisions/00000003
-  subdirectory: laser_scan_sparsifier
-  tully2: ready
 laser_scan_splitter:
   branch: ros1
   markdown_file: markdown_output/laser_scan_splitter.md
@@ -2493,16 +2473,6 @@ leo_simulator:
   repository_archived: false
   source_file: pages/leo_simulator/revisions/00000003
   subdirectory: leo_simulator
-leo_teleop:
-  branch: master
-  markdown_file: markdown_output/leo_teleop.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_common.git
-  repository_archived: false
-  source_file: pages/leo_teleop/revisions/00000003
-  subdirectory: leo_teleop
-  tully2: ready
 libcmt:
   branch: master
   markdown_file: markdown_output/libcmt.md
@@ -2919,16 +2889,6 @@ mrpt_generic_sensor:
   source_file: pages/mrpt_generic_sensor/revisions/00000002
   subdirectory: mrpt_generic_sensor
   tully2: ignored
-mrpt_icp_slam_2d:
-  branch: ros1
-  markdown_file: markdown_output/mrpt_icp_slam_2d.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/mrpt-ros-pkg/mrpt_slam.git
-  repository_archived: false
-  source_file: pages/mrpt_icp_slam_2d/revisions/00000011
-  subdirectory: mrpt_icp_slam_2d
-  tully2: ready
 mrpt_local_obstacles:
   branch: ros1
   markdown_file: markdown_output/mrpt_local_obstacles.md
@@ -3156,26 +3116,6 @@ ompl:
   source_file: pages/ompl/revisions/00000038
   subdirectory: ''
   tully2: ready
-openni2_camera:
-  branch: ros1
-  markdown_file: markdown_output/openni2_camera.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/openni2_camera.git
-  repository_archived: false
-  source_file: pages/openni2_camera/revisions/00000002
-  subdirectory: openni2_camera
-  tully2: ready
-openni2_launch:
-  branch: ros1
-  markdown_file: markdown_output/openni2_launch.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/openni2_camera.git
-  repository_archived: false
-  source_file: pages/openni2_launch/revisions/00000006
-  subdirectory: openni2_launch
-  tully2: ready
 openni_description:
   branch: ros1
   markdown_file: markdown_output/openni_description.md
@@ -3263,16 +3203,6 @@ oxford_gps_eth:
   source_file: pages/oxford_gps_eth/revisions/00000002
   subdirectory: ''
   tully2: ignored
-p2os_driver:
-  branch: main
-  markdown_file: markdown_output/p2os_driver.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/allenh1/p2os.git
-  repository_archived: false
-  source_file: pages/p2os_driver/revisions/00000013
-  subdirectory: p2os_driver
-  tully2: ready
 p2os_launch:
   branch: main
   markdown_file: markdown_output/p2os_launch.md
@@ -3330,26 +3260,6 @@ people:
   repository_archived: false
   source_file: pages/people/revisions/00000011
   subdirectory: people
-people_tracking_filter:
-  branch: noetic
-  markdown_file: markdown_output/people_tracking_filter.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/wg-perception/people.git
-  repository_archived: false
-  source_file: pages/people_tracking_filter/revisions/00000002
-  subdirectory: people_tracking_filter
-  tully2: ready
-people_velocity_tracker:
-  branch: noetic
-  markdown_file: markdown_output/people_velocity_tracker.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/wg-perception/people.git
-  repository_archived: false
-  source_file: pages/people_velocity_tracker/revisions/00000003
-  subdirectory: people_velocity_tracker
-  tully2: ready
 pepper_meshes:
   branch: noetic
   markdown_file: markdown_output/pepper_meshes.md
@@ -3360,16 +3270,6 @@ pepper_meshes:
   source_file: pages/pepper_meshes/revisions/00000002
   subdirectory: ''
   tully2: ignored
-phidgets_api:
-  branch: noetic
-  markdown_file: markdown_output/phidgets_api.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/phidgets_drivers.git
-  repository_archived: false
-  source_file: pages/phidgets_api/revisions/00000001
-  subdirectory: phidgets_api
-  tully2: ready
 pid:
   branch: master
   markdown_file: markdown_output/pid.md
@@ -3427,16 +3327,6 @@ posedetection_msgs:
   source_file: pages/posedetection_msgs/revisions/00000002
   subdirectory: posedetection_msgs
   tully2: ignored
-power_monitor:
-  branch: kinetic-devel
-  markdown_file: markdown_output/power_monitor.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_power_drivers.git
-  repository_archived: false
-  source_file: pages/power_monitor/revisions/00000016
-  subdirectory: power_monitor
-  tully2: ready
 pr2_app_manager:
   branch: melodic-devel
   markdown_file: markdown_output/pr2_app_manager.md
@@ -3555,16 +3445,6 @@ pr2_head_action:
   repository_archived: false
   source_file: pages/pr2_head_action/revisions/00000009
   subdirectory: pr2_head_action
-pr2_machine:
-  branch: melodic-devel
-  markdown_file: markdown_output/pr2_machine.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_common.git
-  repository_archived: false
-  source_file: pages/pr2_machine/revisions/00000004
-  subdirectory: pr2_machine
-  tully2: ready
 pr2_mannequin_mode:
   branch: melodic-devel
   markdown_file: markdown_output/pr2_mannequin_mode.md
@@ -3611,16 +3491,6 @@ pr2_mechanism_msgs:
   source_file: pages/pr2_mechanism_msgs/revisions/00000005
   subdirectory: ''
   tully2: ignored
-pr2_navigation_config:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_navigation_config.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_navigation.git
-  repository_archived: false
-  source_file: pages/pr2_navigation_config/revisions/00000014
-  subdirectory: pr2_navigation_config
-  tully2: ready
 pr2_navigation_local:
   branch: kinetic-devel
   markdown_file: markdown_output/pr2_navigation_local.md
@@ -3639,26 +3509,6 @@ pr2_navigation_perception:
   repository_archived: false
   source_file: pages/pr2_navigation_perception/revisions/00000007
   subdirectory: pr2_navigation_perception
-pr2_navigation_self_filter:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_navigation_self_filter.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_navigation.git
-  repository_archived: false
-  source_file: pages/pr2_navigation_self_filter/revisions/00000011
-  subdirectory: pr2_navigation_self_filter
-  tully2: ready
-pr2_navigation_slam:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_navigation_slam.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_navigation.git
-  repository_archived: false
-  source_file: pages/pr2_navigation_slam/revisions/00000005
-  subdirectory: pr2_navigation_slam
-  tully2: ready
 pr2_run_stop_auto_restart:
   branch: kinetic-devel
   markdown_file: markdown_output/pr2_run_stop_auto_restart.md
@@ -3686,16 +3536,6 @@ pr2_self_test_msgs:
   repository_archived: false
   source_file: pages/pr2_self_test_msgs/revisions/00000003
   subdirectory: pr2_self_test_msgs
-pr2_teleop:
-  branch: melodic-devel
-  markdown_file: markdown_output/pr2_teleop.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_apps.git
-  repository_archived: false
-  source_file: pages/pr2_teleop/revisions/00000032
-  subdirectory: pr2_teleop
-  tully2: ready
 pr2_tilt_laser_interface:
   branch: kinetic-devel
   markdown_file: markdown_output/pr2_tilt_laser_interface.md
@@ -3715,16 +3555,6 @@ pr2eus:
   repository_archived: false
   source_file: pages/pr2eus/revisions/00000001
   subdirectory: pr2eus
-prosilica_camera:
-  branch: noetic-devel
-  markdown_file: markdown_output/prosilica_camera.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/prosilica_driver.git
-  repository_archived: false
-  source_file: pages/prosilica_camera/revisions/00000058
-  subdirectory: prosilica_camera
-  tully2: ready
 prosilica_gige_sdk:
   branch: hydro-devel
   markdown_file: markdown_output/prosilica_gige_sdk.md
@@ -4083,26 +3913,6 @@ robot_controllers_msgs:
   repository_archived: false
   source_file: pages/robot_controllers_msgs/revisions/00000001
   subdirectory: robot_controllers_msgs
-robot_mechanism_controllers:
-  branch: melodic-devel
-  markdown_file: markdown_output/robot_mechanism_controllers.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_controllers.git
-  repository_archived: false
-  source_file: pages/robot_mechanism_controllers/revisions/00000021
-  subdirectory: robot_mechanism_controllers
-  tully2: ready
-robot_state_publisher:
-  branch: noetic-devel
-  markdown_file: markdown_output/robot_state_publisher.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/robot_state_publisher.git
-  repository_archived: false
-  source_file: pages/robot_state_publisher/revisions/00000053
-  subdirectory: ''
-  tully2: ready
 rosatomic:
   branch: noetic-devel
   markdown_file: markdown_output/rosatomic.md
@@ -4205,16 +4015,6 @@ rosserial_msgs:
   repository_archived: false
   source_file: pages/rosserial_msgs/revisions/00000001
   subdirectory: rosserial_msgs
-rosserial_python:
-  branch: noetic-devel
-  markdown_file: markdown_output/rosserial_python.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/rosserial.git
-  repository_archived: false
-  source_file: pages/rosserial_python/revisions/00000008
-  subdirectory: rosserial_python
-  tully2: ready
 rosserial_tivac:
   branch: noetic-devel
   markdown_file: markdown_output/rosserial_tivac.md
@@ -4271,16 +4071,6 @@ rqt_controller_manager:
   source_file: pages/rqt_controller_manager/revisions/00000001
   subdirectory: rqt_controller_manager
   tully2: ignored
-rqt_graph:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_graph.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_graph.git
-  repository_archived: false
-  source_file: pages/rqt_graph/revisions/00000005
-  subdirectory: ''
-  tully2: ready
 rqt_gui:
   branch: noetic-devel
   markdown_file: markdown_output/rqt_gui.md
@@ -4402,16 +4192,6 @@ rqt_py_console:
   source_file: pages/rqt_py_console/revisions/00000001
   subdirectory: ''
   tully2: ignored
-rqt_reconfigure:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_reconfigure.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_reconfigure.git
-  repository_archived: false
-  source_file: pages/rqt_reconfigure/revisions/00000017
-  subdirectory: ''
-  tully2: ready
 rqt_robot_monitor:
   branch: master
   markdown_file: markdown_output/rqt_robot_monitor.md
@@ -4967,16 +4747,6 @@ tello_driver:
   repository_archived: false
   source_file: pages/tello_driver/revisions/00000006
   subdirectory: tello_driver
-test_diagnostic_aggregator:
-  branch: noetic-devel
-  markdown_file: markdown_output/test_diagnostic_aggregator.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/diagnostics.git
-  repository_archived: false
-  source_file: pages/test_diagnostic_aggregator/revisions/00000002
-  subdirectory: test_diagnostic_aggregator
-  tully2: ready
 theora_image_transport:
   branch: noetic-devel
   markdown_file: markdown_output/theora_image_transport.md
@@ -5207,16 +4977,6 @@ warthog_gazebo:
   repository_archived: false
   source_file: pages/warthog_gazebo/revisions/00000001
   subdirectory: warthog_gazebo
-warthog_viz:
-  branch: melodic-devel
-  markdown_file: markdown_output/warthog_viz.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/warthog-cpr/warthog_desktop.git
-  repository_archived: false
-  source_file: pages/warthog_viz/revisions/00000001
-  subdirectory: warthog_viz
-  tully2: ready
 wfov_camera_msgs:
   branch: noetic-devel
   markdown_file: markdown_output/wfov_camera_msgs.md
@@ -5264,26 +5024,6 @@ ws281x:
   repository_archived: false
   source_file: pages/ws281x/revisions/00000003
   subdirectory: ws281x
-xpp:
-  branch: master
-  markdown_file: markdown_output/xpp.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/leggedrobotics/xpp.git
-  repository_archived: false
-  source_file: pages/xpp/revisions/00000110
-  subdirectory: xpp
-  tully2: ready
-xpp_examples:
-  branch: master
-  markdown_file: markdown_output/xpp_examples.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/leggedrobotics/xpp.git
-  repository_archived: false
-  source_file: pages/xpp_examples/revisions/00000004
-  subdirectory: xpp_examples
-  tully2: ready
 xpp_hyq:
   branch: master
   markdown_file: markdown_output/xpp_hyq.md
@@ -5293,16 +5033,6 @@ xpp_hyq:
   repository_archived: false
   source_file: pages/xpp_hyq/revisions/00000007
   subdirectory: robots/xpp_hyq
-xpp_msgs:
-  branch: master
-  markdown_file: markdown_output/xpp_msgs.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/leggedrobotics/xpp.git
-  repository_archived: false
-  source_file: pages/xpp_msgs/revisions/00000003
-  subdirectory: xpp_msgs
-  tully2: ready
 xpp_quadrotor:
   branch: master
   markdown_file: markdown_output/xpp_quadrotor.md
@@ -5312,16 +5042,6 @@ xpp_quadrotor:
   repository_archived: false
   source_file: pages/xpp_quadrotor/revisions/00000004
   subdirectory: robots/xpp_quadrotor
-xpp_states:
-  branch: master
-  markdown_file: markdown_output/xpp_states.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/leggedrobotics/xpp.git
-  repository_archived: false
-  source_file: pages/xpp_states/revisions/00000012
-  subdirectory: xpp_states
-  tully2: ready
 xpp_vis:
   branch: master
   markdown_file: markdown_output/xpp_vis.md

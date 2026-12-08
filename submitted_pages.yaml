@@ -846,6 +846,106 @@ cob_navigation_global:
   subdirectory: cob_navigation_global
   submitted_branch: ros-wiki-migration-cob_navigation_global
   tully2: ready
+cob_navigation_local:
+  action: create
+  branch: indigo_dev
+  commit_sha: 8aaa5b2e0a2f6fa3cc3ce371f96ce4aadd69aab1
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_navigation.git
+  markdown_file: markdown_output/cob_navigation_local.md
+  package_xml_match: true
+  pr_url: https://github.com/ipa320/cob_navigation/pull/130
+  readme_exists: false
+  repository: https://github.com/ipa320/cob_navigation.git
+  repository_archived: false
+  source_file: pages/cob_navigation_local/revisions/00000004
+  source_queue: export_pages.yaml
+  subdirectory: cob_navigation_local
+  submitted_branch: ros-wiki-migration-cob_navigation_local
+  tully2: ready
+cob_navigation_slam:
+  action: create
+  branch: indigo_dev
+  commit_sha: a0aac5b8d3a041a94c4fddec42af208b68d1589c
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_navigation.git
+  markdown_file: markdown_output/cob_navigation_slam.md
+  package_xml_match: true
+  pr_url: https://github.com/ipa320/cob_navigation/pull/131
+  readme_exists: false
+  repository: https://github.com/ipa320/cob_navigation.git
+  repository_archived: false
+  source_file: pages/cob_navigation_slam/revisions/00000003
+  source_queue: export_pages.yaml
+  subdirectory: cob_navigation_slam
+  submitted_branch: ros-wiki-migration-cob_navigation_slam
+  tully2: ready
+cob_phidgets:
+  action: create
+  branch: kinetic_dev
+  commit_sha: 7129c47024ac5794e7829af6d47f7e9ee78c6e2e
+  default_action: create
+  default_branch: noetic-devel
+  default_branch_pr_url: https://github.com/4am-robotics/cob_driver/pull/461
+  default_commit_sha: 1f5faf08df812f4d612b5b3d653bb41d64ef0ad8
+  default_submitted_branch: ros-wiki-migration-cob_phidgets-noetic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_driver.git
+  markdown_file: markdown_output/cob_phidgets.md
+  package_xml_match: true
+  pr_url: https://github.com/4am-robotics/cob_driver/pull/460
+  readme_exists: false
+  repository: https://github.com/4am-robotics/cob_driver.git
+  repository_archived: false
+  source_file: pages/cob_phidgets/revisions/00000005
+  source_queue: export_pages.yaml
+  subdirectory: cob_phidgets
+  submitted_branch: ros-wiki-migration-cob_phidgets
+  tully2: ready
+cob_relayboard:
+  action: create
+  branch: kinetic_dev
+  commit_sha: 0bec0cfef8d66654e89f26bc3a03479f81a1ddd4
+  default_action: create
+  default_branch: noetic-devel
+  default_branch_pr_url: https://github.com/4am-robotics/cob_driver/pull/463
+  default_commit_sha: 3ca7831b8da69f2b713784be673c815cb921251e
+  default_submitted_branch: ros-wiki-migration-cob_relayboard-noetic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_driver.git
+  markdown_file: markdown_output/cob_relayboard.md
+  package_xml_match: true
+  pr_url: https://github.com/4am-robotics/cob_driver/pull/462
+  readme_exists: false
+  repository: https://github.com/4am-robotics/cob_driver.git
+  repository_archived: false
+  source_file: pages/cob_relayboard/revisions/00000005
+  source_queue: export_pages.yaml
+  subdirectory: cob_relayboard
+  submitted_branch: ros-wiki-migration-cob_relayboard
+  tully2: ready
+cob_script_server:
+  action: create
+  attachments:
+  - cob_script_server/doc/no_graph.png
+  - cob_script_server/doc/test_script.png
+  - cob_script_server/doc/test_script_clear.png
+  attachments_commit_sha: 560cc41c7a6440479cc917018539354d2707a36d
+  branch: indigo_dev
+  commit_sha: 61c472d73658ae839ce2b52e0a684b2cccd1e258
+  default_action: create
+  default_branch: noetic-devel
+  default_branch_pr_url: https://github.com/4am-robotics/cob_command_tools/pull/353
+  default_commit_sha: ad19c1cc323cb83075f7df6a6889f52fa03f0373
+  default_submitted_branch: ros-wiki-migration-cob_script_server-noetic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_command_tools.git
+  markdown_file: markdown_output/cob_script_server.md
+  package_xml_match: true
+  pr_url: https://github.com/4am-robotics/cob_command_tools/pull/352
+  readme_exists: false
+  repository: https://github.com/4am-robotics/cob_command_tools.git
+  repository_archived: false
+  source_file: pages/cob_script_server/revisions/00000021
+  source_queue: export_pages.yaml
+  subdirectory: cob_script_server
+  submitted_branch: ros-wiki-migration-cob_script_server
+  tully2: ready
 cob_sound:
   action: create
   branch: kinetic_dev
@@ -890,6 +990,43 @@ cob_teleop:
   source_queue: export_pages.yaml
   subdirectory: cob_teleop
   submitted_branch: ros-wiki-migration-cob_teleop
+  tully2: ready
+cob_trajectory_controller:
+  action: create
+  branch: melodic_dev
+  commit_sha: 037bbd3444189a7e20ea9d40c3b3b0acd1886a76
+  default_action: create
+  default_branch: noetic-devel
+  default_branch_pr_url: https://github.com/4am-robotics/cob_control/pull/298
+  default_commit_sha: d181172a3e1b66d2dfaa75c71924d5754c11f119
+  default_submitted_branch: ros-wiki-migration-cob_trajectory_controller-noetic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_control.git
+  markdown_file: markdown_output/cob_trajectory_controller.md
+  package_xml_match: true
+  pr_url: https://github.com/4am-robotics/cob_control/pull/297
+  readme_exists: false
+  repository: https://github.com/4am-robotics/cob_control.git
+  repository_archived: false
+  source_file: pages/cob_trajectory_controller/revisions/00000002
+  source_queue: export_pages.yaml
+  subdirectory: cob_trajectory_controller
+  submitted_branch: ros-wiki-migration-cob_trajectory_controller
+  tully2: ready
+collada_parser:
+  action: create
+  branch: kinetic-devel
+  commit_sha: 1ee4cda223c2295e5c40ba1967a9371dcf0c9fab
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/collada_urdf.git
+  markdown_file: markdown_output/collada_parser.md
+  package_xml_match: true
+  pr_url: https://github.com/ros/collada_urdf/pull/51
+  readme_exists: false
+  repository: https://github.com/ros/collada_urdf.git
+  repository_archived: false
+  source_file: pages/collada_parser/revisions/00000003
+  source_queue: export_pages.yaml
+  subdirectory: collada_parser
+  submitted_branch: ros-wiki-migration-collada_parser
   tully2: ready
 collada_urdf:
   action: create
@@ -950,6 +1087,27 @@ compressed_depth_image_transport:
   subdirectory: compressed_depth_image_transport
   submitted_branch: ros-wiki-migration-compressed_depth_image_transport
   tully2: ready
+compressed_image_transport:
+  action: create
+  branch: noetic-devel
+  commit_sha: 237e9471dd6f04f388373f1daf54cb37017d2c25
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/ros-perception/image_transport_plugins/pull/261
+  default_commit_sha: ec65a3a170acd114daf2fc09b2f33ea882f6aeb6
+  default_submitted_branch: ros-wiki-migration-compressed_image_transport-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/image_transport_plugins.git
+  markdown_file: markdown_output/compressed_image_transport.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-perception/image_transport_plugins/pull/260
+  readme_exists: false
+  repository: https://github.com/ros-perception/image_transport_plugins.git
+  repository_archived: false
+  source_file: pages/compressed_image_transport/revisions/00000029
+  source_queue: export_pages.yaml
+  subdirectory: compressed_image_transport
+  submitted_branch: ros-wiki-migration-compressed_image_transport
+  tully2: ready
 cv_bridge:
   action: create
   attachments:
@@ -975,6 +1133,51 @@ cv_bridge:
   source_queue: export_pages.yaml
   subdirectory: cv_bridge
   submitted_branch: ros-wiki-migration-cv_bridge
+  tully2: ready
+depth_image_proc:
+  action: create
+  attachments:
+  - depth_image_proc/doc/depth.png
+  - depth_image_proc/doc/depth_reg.png
+  - depth_image_proc/doc/disparity.png
+  - depth_image_proc/doc/rgb.jpg
+  - depth_image_proc/doc/rviz_xyz.png
+  - depth_image_proc/doc/rviz_xyzrgb.png
+  attachments_commit_sha: 7f3f3043b605d69563df96ef7bc3212ef3315a25
+  branch: noetic
+  commit_sha: d9d9853029b60f0d71cb03f42c4a85f1c2f96373
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/ros-perception/image_pipeline/pull/1267
+  default_commit_sha: d53d911cbb668f4e43962d2e9c40fff0827cc273
+  default_submitted_branch: ros-wiki-migration-depth_image_proc-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/image_pipeline.git
+  markdown_file: markdown_output/depth_image_proc.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-perception/image_pipeline/pull/1266
+  readme_exists: false
+  repository: https://github.com/ros-perception/image_pipeline.git
+  repository_archived: false
+  source_file: pages/depth_image_proc/revisions/00000023
+  source_queue: export_pages.yaml
+  subdirectory: depth_image_proc
+  submitted_branch: ros-wiki-migration-depth_image_proc
+  tully2: ready
+derived_object_msgs:
+  action: create
+  branch: master
+  commit_sha: 9188c6382900b714dab0af2fa18b60aa65919e69
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/astuff_sensor_msgs.git
+  markdown_file: markdown_output/derived_object_msgs.md
+  package_xml_match: true
+  pr_url: https://github.com/astuff/astuff_sensor_msgs/pull/100
+  readme_exists: false
+  repository: https://github.com/astuff/astuff_sensor_msgs.git
+  repository_archived: false
+  source_file: pages/derived_object_msgs/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: derived_object_msgs
+  submitted_branch: ros-wiki-migration-derived_object_msgs
   tully2: ready
 diagnostic_aggregator:
   action: create
@@ -1039,6 +1242,64 @@ diagnostic_common_diagnostics:
   subdirectory: diagnostic_common_diagnostics
   submitted_branch: ros-wiki-migration-diagnostic_common_diagnostics
   tully2: ready
+diagnostic_updater:
+  action: create
+  branch: noetic-devel
+  commit_sha: cadaed5fb30ea2c7d3008f83a42dffa2abba9982
+  default_action: append
+  default_branch: ros2
+  default_branch_pr_url: https://github.com/ros/diagnostics/pull/699
+  default_commit_sha: b154863c100c8f87b0604d20dc0f4751e5a42796
+  default_submitted_branch: ros-wiki-migration-diagnostic_updater-ros2
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/diagnostics.git
+  markdown_file: markdown_output/diagnostic_updater.md
+  package_xml_match: true
+  pr_url: https://github.com/ros/diagnostics/pull/698
+  readme_exists: false
+  repository: https://github.com/ros/diagnostics.git
+  repository_archived: false
+  source_file: pages/diagnostic_updater/revisions/00000026
+  source_queue: export_pages.yaml
+  subdirectory: diagnostic_updater
+  submitted_branch: ros-wiki-migration-diagnostic_updater
+  tully2: ready
+dingo_control:
+  action: create
+  branch: melodic-devel
+  commit_sha: e27fde1b22c041075fb40d26c10cff5ee016da45
+  default_action: create
+  default_branch: noetic-devel
+  default_branch_pr_url: https://github.com/dingo-cpr/dingo/pull/37
+  default_commit_sha: e0dac3423345080d639de60580788a440612134c
+  default_submitted_branch: ros-wiki-migration-dingo_control-noetic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/dingo.git
+  markdown_file: markdown_output/dingo_control.md
+  package_xml_match: true
+  pr_url: https://github.com/dingo-cpr/dingo/pull/36
+  readme_exists: false
+  repository: https://github.com/dingo-cpr/dingo.git
+  repository_archived: false
+  source_file: pages/dingo_control/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: dingo_control
+  submitted_branch: ros-wiki-migration-dingo_control
+  tully2: ready
+dingo_gazebo:
+  action: create
+  branch: master
+  commit_sha: 52c3df1121be79ea92d68eb18e320615703cda83
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/dingo_simulator.git
+  markdown_file: markdown_output/dingo_gazebo.md
+  package_xml_match: true
+  pr_url: https://github.com/dingo-cpr/dingo_simulator/pull/10
+  readme_exists: false
+  repository: https://github.com/dingo-cpr/dingo_simulator.git
+  repository_archived: false
+  source_file: pages/dingo_gazebo/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: dingo_gazebo
+  submitted_branch: ros-wiki-migration-dingo_gazebo
+  tully2: ready
 dingo_msgs:
   action: create
   branch: melodic-devel
@@ -1097,6 +1358,22 @@ dingo_simulator:
   subdirectory: dingo_simulator
   submitted_branch: ros-wiki-migration-dingo_simulator
   tully2: ready
+dingo_viz:
+  action: create
+  branch: master
+  commit_sha: 5566203b4280530a0f9548cd10b4255d758fcd58
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/dingo_desktop.git
+  markdown_file: markdown_output/dingo_viz.md
+  package_xml_match: true
+  pr_url: https://github.com/dingo-cpr/dingo_desktop/pull/3
+  readme_exists: false
+  repository: https://github.com/dingo-cpr/dingo_desktop.git
+  repository_archived: false
+  source_file: pages/dingo_viz/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: dingo_viz
+  submitted_branch: ros-wiki-migration-dingo_viz
+  tully2: ready
 driver_base:
   action: create
   branch: indigo-devel
@@ -1137,6 +1414,27 @@ easy_markers:
   source_queue: export_pages.yaml
   subdirectory: easy_markers
   submitted_branch: ros-wiki-migration-easy_markers
+  tully2: ready
+ecl_build:
+  action: create
+  branch: release/0.61-noetic
+  commit_sha: 06f95ca9493f75c5e7910067667d978b5884d4d6
+  default_action: create
+  default_branch: devel
+  default_branch_pr_url: https://github.com/stonier/ecl_tools/pull/15
+  default_commit_sha: 14edbe55afff24ebe523997b46dbdd145c4cec6b
+  default_submitted_branch: ros-wiki-migration-ecl_build-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ecl_tools.git
+  markdown_file: markdown_output/ecl_build.md
+  package_xml_match: true
+  pr_url: https://github.com/stonier/ecl_tools/pull/14
+  readme_exists: false
+  repository: https://github.com/stonier/ecl_tools.git
+  repository_archived: false
+  source_file: pages/ecl_build/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: ecl_build
+  submitted_branch: ros-wiki-migration-ecl_build
   tully2: ready
 ecl_command_line:
   action: create
@@ -1264,6 +1562,27 @@ ecl_converters_lite:
   subdirectory: ecl_converters_lite
   submitted_branch: ros-wiki-migration-ecl_converters_lite
   tully2: ready
+ecl_core_apps:
+  action: create
+  branch: release/0.62-noetic
+  commit_sha: 1003e767feeb4ab383f4804c5d642a803ca33731
+  default_action: create
+  default_branch: devel
+  default_branch_pr_url: https://github.com/stonier/ecl_core/pull/149
+  default_commit_sha: 7389dcab5ce24bb5430a5edf3e526166813ab012
+  default_submitted_branch: ros-wiki-migration-ecl_core_apps-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ecl_core.git
+  markdown_file: markdown_output/ecl_core_apps.md
+  package_xml_match: true
+  pr_url: https://github.com/stonier/ecl_core/pull/148
+  readme_exists: false
+  repository: https://github.com/stonier/ecl_core.git
+  repository_archived: false
+  source_file: pages/ecl_core_apps/revisions/00000002
+  source_queue: export_pages.yaml
+  subdirectory: ecl_core_apps
+  submitted_branch: ros-wiki-migration-ecl_core_apps
+  tully2: ready
 ecl_devices:
   action: create
   branch: release/0.62-noetic
@@ -1285,6 +1604,27 @@ ecl_devices:
   subdirectory: ecl_devices
   submitted_branch: ros-wiki-migration-ecl_devices
   tully2: ready
+ecl_eigen:
+  action: create
+  branch: release/0.62-noetic
+  commit_sha: 6b1b374a84563c3465a07d0ff52a5d7cc60ad122
+  default_action: create
+  default_branch: devel
+  default_branch_pr_url: https://github.com/stonier/ecl_core/pull/151
+  default_commit_sha: e5a93f2a7e132cf4caeb988887e767256d3c69b8
+  default_submitted_branch: ros-wiki-migration-ecl_eigen-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ecl_core.git
+  markdown_file: markdown_output/ecl_eigen.md
+  package_xml_match: true
+  pr_url: https://github.com/stonier/ecl_core/pull/150
+  readme_exists: false
+  repository: https://github.com/stonier/ecl_core.git
+  repository_archived: false
+  source_file: pages/ecl_eigen/revisions/00000004
+  source_queue: export_pages.yaml
+  subdirectory: ecl_eigen
+  submitted_branch: ros-wiki-migration-ecl_eigen
+  tully2: ready
 ecl_errors:
   action: create
   branch: release/0.61-noetic
@@ -1305,6 +1645,27 @@ ecl_errors:
   source_queue: export_pages.yaml
   subdirectory: ecl_errors
   submitted_branch: ros-wiki-migration-ecl_errors
+  tully2: ready
+ecl_exceptions:
+  action: create
+  branch: release/0.62-noetic
+  commit_sha: 1d181171b950cb13417043f716b206b2b46d5e81
+  default_action: create
+  default_branch: devel
+  default_branch_pr_url: https://github.com/stonier/ecl_core/pull/153
+  default_commit_sha: a78ce440f89d39174fd74d490c43d6aab151771d
+  default_submitted_branch: ros-wiki-migration-ecl_exceptions-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ecl_core.git
+  markdown_file: markdown_output/ecl_exceptions.md
+  package_xml_match: true
+  pr_url: https://github.com/stonier/ecl_core/pull/152
+  readme_exists: false
+  repository: https://github.com/stonier/ecl_core.git
+  repository_archived: false
+  source_file: pages/ecl_exceptions/revisions/00000012
+  source_queue: export_pages.yaml
+  subdirectory: ecl_exceptions
+  submitted_branch: ros-wiki-migration-ecl_exceptions
   tully2: ready
 ecl_io:
   action: create

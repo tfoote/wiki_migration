@@ -2781,6 +2781,27 @@ imu_complementary_filter:
   subdirectory: imu_complementary_filter
   submitted_branch: ros-wiki-migration-imu_complementary_filter
   tully2: ready
+imu_filter_madgwick:
+  action: create
+  branch: noetic
+  commit_sha: 3807e6de694542e1360eec3d52d62dc7de9c458e
+  default_action: create
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/CCNYRoboticsLab/imu_tools/pull/247
+  default_commit_sha: 0cb22cd62797fd17fb942df969760fd0d6de571e
+  default_submitted_branch: ros-wiki-migration-imu_filter_madgwick-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/imu_tools.git
+  markdown_file: markdown_output/imu_filter_madgwick.md
+  package_xml_match: true
+  pr_url: https://github.com/CCNYRoboticsLab/imu_tools/pull/246
+  readme_exists: false
+  repository: https://github.com/CCNYRoboticsLab/imu_tools.git
+  repository_archived: false
+  source_file: pages/imu_filter_madgwick/revisions/00000015
+  source_queue: export_pages.yaml
+  subdirectory: imu_filter_madgwick
+  submitted_branch: ros-wiki-migration-imu_filter_madgwick
+  tully2: ready
 imu_transformer:
   action: create
   branch: noetic-devel

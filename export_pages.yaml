@@ -771,26 +771,6 @@ dynamixel_workbench_operators:
   source_file: pages/dynamixel_workbench_operators/revisions/00000007
   subdirectory: dynamixel_workbench_operators
   tully2: ignored
-ecl_formatters:
-  branch: release/0.62-noetic
-  markdown_file: markdown_output/ecl_formatters.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_core.git
-  repository_archived: false
-  source_file: pages/ecl_formatters/revisions/00000008
-  subdirectory: ecl_formatters
-  tully2: ready
-ecl_geometry:
-  branch: release/0.62-noetic
-  markdown_file: markdown_output/ecl_geometry.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_core.git
-  repository_archived: false
-  source_file: pages/ecl_geometry/revisions/00000004
-  subdirectory: ecl_geometry
-  tully2: ready
 ecl_license:
   branch: release/0.61-noetic
   markdown_file: markdown_output/ecl_license.md
@@ -811,56 +791,6 @@ ecl_mobile_robot:
   source_file: pages/ecl_mobile_robot/revisions/00000001
   subdirectory: ecl_mobile_robot
   tully2: ignored
-ecl_mpl:
-  branch: release/0.62-noetic
-  markdown_file: markdown_output/ecl_mpl.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_core.git
-  repository_archived: false
-  source_file: pages/ecl_mpl/revisions/00000004
-  subdirectory: ecl_mpl
-  tully2: ready
-ecl_sigslots_lite:
-  branch: release/0.61-noetic
-  markdown_file: markdown_output/ecl_sigslots_lite.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_lite.git
-  repository_archived: false
-  source_file: pages/ecl_sigslots_lite/revisions/00000003
-  subdirectory: ecl_sigslots_lite
-  tully2: ready
-ecl_streams:
-  branch: release/0.62-noetic
-  markdown_file: markdown_output/ecl_streams.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_core.git
-  repository_archived: false
-  source_file: pages/ecl_streams/revisions/00000003
-  subdirectory: ecl_streams
-  tully2: ready
-ecl_threads:
-  branch: release/0.62-noetic
-  markdown_file: markdown_output/ecl_threads.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_core.git
-  repository_archived: false
-  source_file: pages/ecl_threads/revisions/00000008
-  subdirectory: ecl_threads
-  tully2: ready
-ecl_time_lite:
-  branch: release/0.61-noetic
-  markdown_file: markdown_output/ecl_time_lite.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/stonier/ecl_lite.git
-  repository_archived: false
-  source_file: pages/ecl_time_lite/revisions/00000005
-  subdirectory: ecl_time_lite
-  tully2: ready
 effort_controllers:
   branch: noetic-devel
   markdown_file: markdown_output/effort_controllers.md
@@ -891,26 +821,6 @@ eml:
   source_file: pages/eml/revisions/00000013
   subdirectory: ''
   tully2: ready
-ethercat_hardware:
-  branch: kinetic-devel
-  markdown_file: markdown_output/ethercat_hardware.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_ethercat_drivers.git
-  repository_archived: false
-  source_file: pages/ethercat_hardware/revisions/00000020
-  subdirectory: ethercat_hardware
-  tully2: ready
-ethercat_trigger_controllers:
-  branch: melodic-devel
-  markdown_file: markdown_output/ethercat_trigger_controllers.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_controllers.git
-  repository_archived: false
-  source_file: pages/ethercat_trigger_controllers/revisions/00000006
-  subdirectory: ethercat_trigger_controllers
-  tully2: ready
 eus_assimp:
   branch: master
   markdown_file: markdown_output/eus_assimp.md
@@ -921,16 +831,6 @@ eus_assimp:
   source_file: pages/eus_assimp/revisions/00000001
   subdirectory: eus_assimp
   tully2: ignored
-euscollada:
-  branch: master
-  markdown_file: markdown_output/euscollada.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/jsk-ros-pkg/jsk_model_tools.git
-  repository_archived: false
-  source_file: pages/euscollada/revisions/00000002
-  subdirectory: euscollada
-  tully2: ready
 fanuc_cr7ia_support:
   branch: noetic-devel
   markdown_file: markdown_output/fanuc_cr7ia_support.md
@@ -1161,16 +1061,6 @@ fiducial_msgs:
   source_file: pages/fiducial_msgs/revisions/00000001
   subdirectory: fiducial_msgs
   tully2: ignored
-fkie_potree_rviz_plugin:
-  branch: master
-  markdown_file: markdown_output/fkie_potree_rviz_plugin.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/fkie/potree_rviz_plugin.git
-  repository_archived: false
-  source_file: pages/fkie_potree_rviz_plugin/revisions/00000004
-  subdirectory: fkie_potree_rviz_plugin
-  tully2: ready
 flexbe_core:
   branch: noetic
   markdown_file: markdown_output/flexbe_core.md
@@ -1381,26 +1271,6 @@ gazebo_video_monitor_plugins:
   source_file: pages/gazebo_video_monitor_plugins/revisions/00000007
   subdirectory: gazebo_video_monitor_plugins
   tully2: ignored
-geodesy:
-  branch: master
-  markdown_file: markdown_output/geodesy.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-geographic-info/geographic_info.git
-  repository_archived: false
-  source_file: pages/geodesy/revisions/00000012
-  subdirectory: geodesy
-  tully2: ready
-gmapping:
-  branch: melodic-devel
-  markdown_file: markdown_output/gmapping.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/slam_gmapping.git
-  repository_archived: false
-  source_file: pages/gmapping/revisions/00000128
-  subdirectory: gmapping
-  tully2: ready
 gpsd_client:
   branch: master
   markdown_file: markdown_output/gpsd_client.md
@@ -1531,36 +1401,6 @@ hebi_cpp_api:
   source_file: pages/hebi_cpp_api/revisions/00000004
   subdirectory: ''
   tully2: ready
-hector_gazebo_plugins:
-  branch: melodic-devel
-  markdown_file: markdown_output/hector_gazebo_plugins.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/tu-darmstadt-ros-pkg/hector_gazebo.git
-  repository_archived: false
-  source_file: pages/hector_gazebo_plugins/revisions/00000012
-  subdirectory: hector_gazebo_plugins
-  tully2: ready
-hector_gazebo_thermal_camera:
-  branch: melodic-devel
-  markdown_file: markdown_output/hector_gazebo_thermal_camera.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/tu-darmstadt-ros-pkg/hector_gazebo.git
-  repository_archived: false
-  source_file: pages/hector_gazebo_thermal_camera/revisions/00000006
-  subdirectory: hector_gazebo_thermal_camera
-  tully2: ready
-hector_gazebo_worlds:
-  branch: melodic-devel
-  markdown_file: markdown_output/hector_gazebo_worlds.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/tu-darmstadt-ros-pkg/hector_gazebo.git
-  repository_archived: false
-  source_file: pages/hector_gazebo_worlds/revisions/00000011
-  subdirectory: hector_gazebo_worlds
-  tully2: ready
 hector_geotiff_plugins:
   branch: noetic-devel
   markdown_file: markdown_output/hector_geotiff_plugins.md
@@ -1651,16 +1491,6 @@ hector_xacro_tools:
   source_file: pages/hector_xacro_tools/revisions/00000001
   subdirectory: hector_xacro_tools
   tully2: ignored
-husky_control:
-  branch: noetic-devel
-  markdown_file: markdown_output/husky_control.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/husky/husky.git
-  repository_archived: false
-  source_file: pages/husky_control/revisions/00000005
-  subdirectory: husky_control
-  tully2: ready
 husky_msgs:
   branch: noetic-devel
   markdown_file: markdown_output/husky_msgs.md
@@ -1671,16 +1501,6 @@ husky_msgs:
   source_file: pages/husky_msgs/revisions/00000005
   subdirectory: husky_msgs
   tully2: ignored
-ibeo_msgs:
-  branch: master
-  markdown_file: markdown_output/ibeo_msgs.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/astuff/astuff_sensor_msgs.git
-  repository_archived: false
-  source_file: pages/ibeo_msgs/revisions/00000001
-  subdirectory: ibeo_msgs
-  tully2: ready
 image_cb_detector:
   branch: noetic-devel
   markdown_file: markdown_output/image_cb_detector.md
@@ -1691,16 +1511,6 @@ image_cb_detector:
   source_file: pages/image_cb_detector/revisions/00000006
   subdirectory: image_cb_detector
   tully2: ignored
-image_transport:
-  branch: noetic-devel
-  markdown_file: markdown_output/image_transport.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/image_common.git
-  repository_archived: false
-  source_file: pages/image_transport/revisions/00000098
-  subdirectory: image_transport
-  tully2: ready
 image_view2:
   branch: master
   markdown_file: markdown_output/image_view2.md

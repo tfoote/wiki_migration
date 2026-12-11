@@ -2802,6 +2802,22 @@ imu_filter_madgwick:
   subdirectory: imu_filter_madgwick
   submitted_branch: ros-wiki-migration-imu_filter_madgwick
   tully2: ready
+imu_monitor:
+  action: create
+  branch: kinetic-devel
+  commit_sha: 111c9b552d90b0752126185b6e32bbb7ae9d8223
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/pr2_robot.git
+  markdown_file: markdown_output/imu_monitor.md
+  package_xml_match: true
+  pr_url: https://github.com/PR2/pr2_robot/pull/280
+  readme_exists: false
+  repository: https://github.com/pr2/pr2_robot.git
+  repository_archived: false
+  source_file: pages/imu_monitor/revisions/00000004
+  source_queue: export_pages.yaml
+  subdirectory: imu_monitor
+  submitted_branch: ros-wiki-migration-imu_monitor
+  tully2: ready
 imu_transformer:
   action: create
   branch: noetic-devel
@@ -2864,6 +2880,27 @@ industrial_robot_client:
   source_queue: export_pages.yaml
   subdirectory: industrial_robot_client
   submitted_branch: ros-wiki-migration-industrial_robot_client
+  tully2: ready
+industrial_robot_simulator:
+  action: create
+  branch: melodic
+  commit_sha: d1fb84dc5e3b58b48a549228eade0aaeab9f348f
+  default_action: create
+  default_branch: melodic-devel
+  default_branch_pr_url: https://github.com/ros-industrial/industrial_core/pull/306
+  default_commit_sha: 801f34714a76059752477ef5c454a81fa2f47a8c
+  default_submitted_branch: ros-wiki-migration-industrial_robot_simulator-melodic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/industrial_core.git
+  markdown_file: markdown_output/industrial_robot_simulator.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-industrial/industrial_core/pull/305
+  readme_exists: false
+  repository: https://github.com/ros-industrial/industrial_core.git
+  repository_archived: false
+  source_file: pages/industrial_robot_simulator/revisions/00000008
+  source_queue: export_pages.yaml
+  subdirectory: industrial_robot_simulator
+  submitted_branch: ros-wiki-migration-industrial_robot_simulator
   tully2: ready
 industrial_robot_status_controller:
   action: create
@@ -2944,6 +2981,42 @@ interactive_marker_twist_server:
   subdirectory: ''
   submitted_branch: ros-wiki-migration-interactive_marker_twist_server
   tully2: ready
+ixblue_ins_driver:
+  action: create
+  attachments:
+  - ixblue_ins_driver/doc/atlans.png
+  - ixblue_ins_driver/doc/network_config_page.png
+  attachments_commit_sha: 86f76b99df872f3943947e5d510f8ec64ec89735
+  branch: master
+  commit_sha: 892e0eb0b5f2218d29367668b3fa1c3fa6353b8f
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ixblue_ins_stdbin_driver.git
+  markdown_file: markdown_output/ixblue_ins_driver.md
+  package_xml_match: true
+  pr_url: https://github.com/ixblue/ixblue_ins_stdbin_driver/pull/23
+  readme_exists: false
+  repository: https://github.com/ixblue/ixblue_ins_stdbin_driver.git
+  repository_archived: false
+  source_file: pages/ixblue_ins_driver/revisions/00000013
+  source_queue: export_pages.yaml
+  subdirectory: ixblue_ins_driver
+  submitted_branch: ros-wiki-migration-ixblue_ins_driver
+  tully2: ready
+ixblue_stdbin_decoder:
+  action: create
+  branch: master
+  commit_sha: 25d1ff29917fb24ce76e755ecef0ba5c760628c8
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ixblue_stdbin_decoder.git
+  markdown_file: markdown_output/ixblue_stdbin_decoder.md
+  package_xml_match: true
+  pr_url: https://github.com/ixblue/ixblue_stdbin_decoder/pull/13
+  readme_exists: false
+  repository: https://github.com/ixblue/ixblue_stdbin_decoder.git
+  repository_archived: false
+  source_file: pages/ixblue_stdbin_decoder/revisions/00000003
+  source_queue: export_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-ixblue_stdbin_decoder
+  tully2: ready
 jackal_control:
   action: create
   branch: noetic-devel
@@ -2975,6 +3048,38 @@ jackal_msgs:
   source_queue: export_pages.yaml
   subdirectory: jackal_msgs
   submitted_branch: ros-wiki-migration-jackal_msgs
+  tully2: ready
+jackal_navigation:
+  action: create
+  branch: noetic-devel
+  commit_sha: 81e650043f533bac26d6df73ebea4dc18ffa9d9f
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/jackal.git
+  markdown_file: markdown_output/jackal_navigation.md
+  package_xml_match: true
+  pr_url: https://github.com/jackal/jackal/pull/160
+  readme_exists: false
+  repository: https://github.com/jackal/jackal.git
+  repository_archived: false
+  source_file: pages/jackal_navigation/revisions/00000016
+  source_queue: export_pages.yaml
+  subdirectory: jackal_navigation
+  submitted_branch: ros-wiki-migration-jackal_navigation
+  tully2: ready
+jackal_simulator:
+  action: create
+  branch: melodic-devel
+  commit_sha: feed2d078be6633677ac0f90e1e324ce2c1f585e
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/jackal_simulator.git
+  markdown_file: markdown_output/jackal_simulator.md
+  package_xml_match: true
+  pr_url: https://github.com/jackal/jackal_simulator/pull/23
+  readme_exists: false
+  repository: https://github.com/jackal/jackal_simulator.git
+  repository_archived: false
+  source_file: pages/jackal_simulator/revisions/00000014
+  source_queue: export_pages.yaml
+  subdirectory: jackal_simulator
+  submitted_branch: ros-wiki-migration-jackal_simulator
   tully2: ready
 jackal_tutorials:
   action: create
@@ -3176,6 +3281,52 @@ kvh_geo_fog_3d_rviz:
   subdirectory: kvh_geo_fog_3d_rviz
   submitted_branch: ros-wiki-migration-kvh_geo_fog_3d_rviz
   tully2: ready
+laser_assembler:
+  action: create
+  attachments:
+  - doc/laser_scan_assembler.png
+  - doc/point_cloud_assembler.png
+  attachments_commit_sha: e1f3821eaf56173b4a871b518c6a58c0dd90b0fb
+  branch: noetic-devel
+  commit_sha: 51901591b2bc3e839d0afe1107a3dcf090780a7c
+  default_action: create
+  default_branch: hydro-devel
+  default_branch_pr_url: https://github.com/ros-perception/laser_assembler/pull/38
+  default_commit_sha: eb91df48fd52cf76f12c4e45d80ed485a3940d7b
+  default_submitted_branch: ros-wiki-migration-laser_assembler-hydro-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/laser_assembler.git
+  markdown_file: markdown_output/laser_assembler.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-perception/laser_assembler/pull/37
+  readme_exists: false
+  repository: https://github.com/ros-perception/laser_assembler.git
+  repository_archived: false
+  source_file: pages/laser_assembler/revisions/00000080
+  source_queue: export_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-laser_assembler
+  tully2: ready
+laser_cb_detector:
+  action: create
+  branch: noetic-devel
+  commit_sha: 5d5b452eb54d0737414c94418788fec1cfa84e39
+  default_action: create
+  default_branch: hydro
+  default_branch_pr_url: https://github.com/ros-perception/calibration/pull/52
+  default_commit_sha: 44d1cccf377dd0e8291a6e90eb559ad06cb9035c
+  default_submitted_branch: ros-wiki-migration-laser_cb_detector-hydro
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/calibration.git
+  markdown_file: markdown_output/laser_cb_detector.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-perception/calibration/pull/51
+  readme_exists: false
+  repository: https://github.com/ros-perception/calibration.git
+  repository_archived: false
+  source_file: pages/laser_cb_detector/revisions/00000005
+  source_queue: export_pages.yaml
+  subdirectory: laser_cb_detector
+  submitted_branch: ros-wiki-migration-laser_cb_detector
+  tully2: ready
 laser_filters:
   action: create
   attachments:
@@ -3291,6 +3442,67 @@ laser_scan_sparsifier:
   subdirectory: laser_scan_sparsifier
   submitted_branch: ros-wiki-migration-laser_scan_sparsifier
   tully2: ready
+laser_scan_splitter:
+  action: create
+  attachments:
+  - laser_scan_splitter/doc/laser_scan_splitter.png
+  attachments_commit_sha: 46683a70ce77295943eca3af6a4d2724f85dbe03
+  branch: ros1
+  commit_sha: d01f164a0f92e136c1f84ea71047379bd62e6948
+  default_action: create
+  default_branch: indigo
+  default_branch_pr_url: https://github.com/CCNYRoboticsLab/scan_tools/pull/104
+  default_commit_sha: 28b40f3878ee5255f8e00e75326d1352bedbec9d
+  default_submitted_branch: ros-wiki-migration-laser_scan_splitter-indigo
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/scan_tools.git
+  markdown_file: markdown_output/laser_scan_splitter.md
+  package_xml_match: true
+  pr_url: https://github.com/CCNYRoboticsLab/scan_tools/pull/103
+  readme_exists: false
+  repository: https://github.com/CCNYRoboticsLab/scan_tools.git
+  repository_archived: false
+  source_file: pages/laser_scan_splitter/revisions/00000012
+  source_queue: export_pages.yaml
+  subdirectory: laser_scan_splitter
+  submitted_branch: ros-wiki-migration-laser_scan_splitter
+  tully2: ready
+led_msgs:
+  action: create
+  branch: master
+  commit_sha: cfde489ae6037bcd9fa15bc3f33065635ccad289
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/ros_led.git
+  markdown_file: markdown_output/led_msgs.md
+  package_xml_match: true
+  pr_url: https://github.com/CopterExpress/ros_led/pull/5
+  readme_exists: false
+  repository: https://github.com/CopterExpress/ros_led.git
+  repository_archived: false
+  source_file: pages/led_msgs/revisions/00000001
+  source_queue: export_pages.yaml
+  subdirectory: led_msgs
+  submitted_branch: ros-wiki-migration-led_msgs
+  tully2: ready
+leg_detector:
+  action: create
+  branch: noetic
+  commit_sha: 00de75e2bf8c99c937108808eeadfce3742662c8
+  default_action: create
+  default_branch: melodic
+  default_branch_pr_url: https://github.com/wg-perception/people/pull/123
+  default_commit_sha: 932deb8bddf45b7ee3841a5b7d9afe67e43c7da2
+  default_submitted_branch: ros-wiki-migration-leg_detector-melodic
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/people.git
+  markdown_file: markdown_output/leg_detector.md
+  package_xml_match: true
+  pr_url: https://github.com/wg-perception/people/pull/122
+  readme_exists: false
+  repository: https://github.com/wg-perception/people.git
+  repository_archived: false
+  source_file: pages/leg_detector/revisions/00000013
+  source_queue: export_pages.yaml
+  subdirectory: leg_detector
+  submitted_branch: ros-wiki-migration-leg_detector
+  tully2: ready
 leo:
   action: create
   branch: master
@@ -3323,6 +3535,28 @@ leo_bringup:
   subdirectory: leo_bringup
   submitted_branch: ros-wiki-migration-leo_bringup
   tully2: ready
+leo_description:
+  action: create
+  attachments:
+  - leo_description/doc/leo_model_base_link.png
+  - leo_description/doc/leo_model_rviz.png
+  - leo_description/doc/leo_urdf.pdf
+  - leo_description/doc/leo_urdf.png
+  attachments_commit_sha: 4ffe677626c21d8f36c688e24b921afa6b49a1ca
+  branch: master
+  commit_sha: 359b69e433cbb25dcfe74ce220017c153803a180
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/leo_common.git
+  markdown_file: markdown_output/leo_description.md
+  package_xml_match: true
+  pr_url: https://github.com/LeoRover/leo_common/pull/8
+  readme_exists: false
+  repository: https://github.com/LeoRover/leo_common.git
+  repository_archived: false
+  source_file: pages/leo_description/revisions/00000007
+  source_queue: export_pages.yaml
+  subdirectory: leo_description
+  submitted_branch: ros-wiki-migration-leo_description
+  tully2: ready
 leo_desktop:
   action: create
   branch: master
@@ -3339,6 +3573,22 @@ leo_desktop:
   subdirectory: leo_desktop
   submitted_branch: ros-wiki-migration-leo_desktop
   tully2: ready
+leo_example_follow_ar_tag:
+  action: create
+  branch: master
+  commit_sha: fa0785a2d248e0af3247620e78530ae1ed85a077
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/leo_examples.git
+  markdown_file: markdown_output/leo_example_follow_ar_tag.md
+  package_xml_match: true
+  pr_url: https://github.com/LeoRover/leo_examples/pull/5
+  readme_exists: false
+  repository: https://github.com/LeoRover/leo_examples.git
+  repository_archived: false
+  source_file: pages/leo_example_follow_ar_tag/revisions/00000007
+  source_queue: export_pages.yaml
+  subdirectory: leo_example_follow_ar_tag
+  submitted_branch: ros-wiki-migration-leo_example_follow_ar_tag
+  tully2: ready
 leo_example_line_follower:
   action: create
   branch: master
@@ -3354,6 +3604,54 @@ leo_example_line_follower:
   source_queue: export_pages.yaml
   subdirectory: leo_example_line_follower
   submitted_branch: ros-wiki-migration-leo_example_line_follower
+  tully2: ready
+leo_example_object_detection:
+  action: create
+  branch: master
+  commit_sha: 5ef1e2d020f22580009f42389ed9ea683138896f
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/leo_examples.git
+  markdown_file: markdown_output/leo_example_object_detection.md
+  package_xml_match: true
+  pr_url: https://github.com/LeoRover/leo_examples/pull/6
+  readme_exists: false
+  repository: https://github.com/LeoRover/leo_examples.git
+  repository_archived: false
+  source_file: pages/leo_example_object_detection/revisions/00000024
+  source_queue: export_pages.yaml
+  subdirectory: leo_example_object_detection
+  submitted_branch: ros-wiki-migration-leo_example_object_detection
+  tully2: ready
+leo_examples:
+  action: create
+  branch: master
+  commit_sha: f7d2002f31996d3438524a511e09305d057e3382
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/leo_examples.git
+  markdown_file: markdown_output/leo_examples.md
+  package_xml_match: true
+  pr_url: https://github.com/LeoRover/leo_examples/pull/7
+  readme_exists: false
+  repository: https://github.com/LeoRover/leo_examples.git
+  repository_archived: false
+  source_file: pages/leo_examples/revisions/00000006
+  source_queue: export_pages.yaml
+  subdirectory: leo_examples
+  submitted_branch: ros-wiki-migration-leo_examples
+  tully2: ready
+leo_fw:
+  action: create
+  branch: master
+  commit_sha: 87cabe364738b59725c6c5049d8cd90df6685ecc
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/leo_robot.git
+  markdown_file: markdown_output/leo_fw.md
+  package_xml_match: true
+  pr_url: https://github.com/LeoRover/leo_robot/pull/16
+  readme_exists: false
+  repository: https://github.com/LeoRover/leo_robot.git
+  repository_archived: false
+  source_file: pages/leo_fw/revisions/00000007
+  source_queue: export_pages.yaml
+  subdirectory: leo_fw
+  submitted_branch: ros-wiki-migration-leo_fw
   tully2: ready
 leo_gazebo:
   action: create
@@ -3422,6 +3720,22 @@ libpcan:
   subdirectory: libpcan
   submitted_branch: ros-wiki-migration-libpcan
   tully2: ready
+libphidgets:
+  action: create
+  branch: indigo_dev
+  commit_sha: 660539b978ffe615f145d3927529a12a0c0295aa
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/cob_extern.git
+  markdown_file: markdown_output/libphidgets.md
+  package_xml_match: true
+  pr_url: https://github.com/ipa320/cob_extern/pull/116
+  readme_exists: false
+  repository: https://github.com/ipa320/cob_extern.git
+  repository_archived: false
+  source_file: pages/libphidgets/revisions/00000005
+  source_queue: export_pages.yaml
+  subdirectory: libphidgets
+  submitted_branch: ros-wiki-migration-libphidgets
+  tully2: ready
 libsensors_monitor:
   action: create
   branch: kinetic
@@ -3469,6 +3783,27 @@ lockfree:
   source_queue: export_pages.yaml
   subdirectory: lockfree
   submitted_branch: ros-wiki-migration-lockfree
+  tully2: ready
+map_msgs:
+  action: create
+  branch: ros1
+  commit_sha: ed678a6750621799c8f4abae36909cd1f2b2dee7
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/ros-planning/navigation_msgs/pull/39
+  default_commit_sha: 881ecea5e397e07f6fe4728fa662592193abfc25
+  default_submitted_branch: ros-wiki-migration-map_msgs-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/navigation_msgs.git
+  markdown_file: markdown_output/map_msgs.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-planning/navigation_msgs/pull/38
+  readme_exists: false
+  repository: https://github.com/ros-planning/navigation_msgs.git
+  repository_archived: false
+  source_file: pages/map_msgs/revisions/00000028
+  source_queue: export_pages.yaml
+  subdirectory: map_msgs
+  submitted_branch: ros-wiki-migration-map_msgs
   tully2: ready
 microstrain_3dmgx2_imu:
   action: create

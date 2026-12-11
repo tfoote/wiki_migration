@@ -1541,16 +1541,6 @@ imu_from_ios_sensorlog:
   source_file: pages/imu_from_ios_sensorlog/revisions/00000002
   subdirectory: ''
   tully2: ignored
-imu_monitor:
-  branch: kinetic-devel
-  markdown_file: markdown_output/imu_monitor.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_robot.git
-  repository_archived: false
-  source_file: pages/imu_monitor/revisions/00000004
-  subdirectory: imu_monitor
-  tully2: ready
 imu_processors:
   branch: noetic-devel
   markdown_file: markdown_output/imu_processors.md
@@ -1581,16 +1571,6 @@ industrial_deprecated:
   source_file: pages/industrial_deprecated/revisions/00000001
   subdirectory: industrial_deprecated
   tully2: ignored
-industrial_robot_simulator:
-  branch: melodic
-  markdown_file: markdown_output/industrial_robot_simulator.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-industrial/industrial_core.git
-  repository_archived: false
-  source_file: pages/industrial_robot_simulator/revisions/00000008
-  subdirectory: industrial_robot_simulator
-  tully2: ready
 interactive_marker_tutorials:
   branch: noetic-devel
   markdown_file: markdown_output/interactive_marker_tutorials.md
@@ -1611,16 +1591,6 @@ interval_intersection:
   source_file: pages/interval_intersection/revisions/00000005
   subdirectory: interval_intersection
   tully2: ignored
-ixblue_ins_driver:
-  branch: master
-  markdown_file: markdown_output/ixblue_ins_driver.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ixblue/ixblue_ins_stdbin_driver.git
-  repository_archived: false
-  source_file: pages/ixblue_ins_driver/revisions/00000013
-  subdirectory: ixblue_ins_driver
-  tully2: ready
 ixblue_ins_msgs:
   branch: master
   markdown_file: markdown_output/ixblue_ins_msgs.md
@@ -1631,16 +1601,6 @@ ixblue_ins_msgs:
   source_file: pages/ixblue_ins_msgs/revisions/00000001
   subdirectory: ixblue_ins_msgs
   tully2: ignored
-ixblue_stdbin_decoder:
-  branch: master
-  markdown_file: markdown_output/ixblue_stdbin_decoder.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ixblue/ixblue_stdbin_decoder.git
-  repository_archived: false
-  source_file: pages/ixblue_stdbin_decoder/revisions/00000003
-  subdirectory: ''
-  tully2: ready
 jackal_desktop:
   branch: melodic-devel
   markdown_file: markdown_output/jackal_desktop.md
@@ -1661,26 +1621,6 @@ jackal_gazebo:
   source_file: pages/jackal_gazebo/revisions/00000003
   subdirectory: jackal_gazebo
   tully2: ignored
-jackal_navigation:
-  branch: noetic-devel
-  markdown_file: markdown_output/jackal_navigation.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/jackal/jackal.git
-  repository_archived: false
-  source_file: pages/jackal_navigation/revisions/00000016
-  subdirectory: jackal_navigation
-  tully2: ready
-jackal_simulator:
-  branch: melodic-devel
-  markdown_file: markdown_output/jackal_simulator.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/jackal/jackal_simulator.git
-  repository_archived: false
-  source_file: pages/jackal_simulator/revisions/00000014
-  subdirectory: jackal_simulator
-  tully2: ready
 joint_qualification_controllers:
   branch: kinetic-devel
   markdown_file: markdown_output/joint_qualification_controllers.md
@@ -2081,106 +2021,6 @@ laptop_battery_monitor:
   source_file: pages/laptop_battery_monitor/revisions/00000001
   subdirectory: laptop_battery_monitor
   tully2: ignored
-laser_assembler:
-  branch: noetic-devel
-  markdown_file: markdown_output/laser_assembler.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/laser_assembler.git
-  repository_archived: false
-  source_file: pages/laser_assembler/revisions/00000080
-  subdirectory: ''
-  tully2: ready
-laser_cb_detector:
-  branch: noetic-devel
-  markdown_file: markdown_output/laser_cb_detector.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/calibration.git
-  repository_archived: false
-  source_file: pages/laser_cb_detector/revisions/00000005
-  subdirectory: laser_cb_detector
-  tully2: ready
-laser_scan_splitter:
-  branch: ros1
-  markdown_file: markdown_output/laser_scan_splitter.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/CCNYRoboticsLab/scan_tools.git
-  repository_archived: false
-  source_file: pages/laser_scan_splitter/revisions/00000012
-  subdirectory: laser_scan_splitter
-  tully2: ready
-led_msgs:
-  branch: master
-  markdown_file: markdown_output/led_msgs.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/CopterExpress/ros_led.git
-  repository_archived: false
-  source_file: pages/led_msgs/revisions/00000001
-  subdirectory: led_msgs
-  tully2: ready
-leg_detector:
-  branch: noetic
-  markdown_file: markdown_output/leg_detector.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/wg-perception/people.git
-  repository_archived: false
-  source_file: pages/leg_detector/revisions/00000013
-  subdirectory: leg_detector
-  tully2: ready
-leo_description:
-  branch: master
-  markdown_file: markdown_output/leo_description.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_common.git
-  repository_archived: false
-  source_file: pages/leo_description/revisions/00000007
-  subdirectory: leo_description
-  tully2: ready
-leo_example_follow_ar_tag:
-  branch: master
-  markdown_file: markdown_output/leo_example_follow_ar_tag.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_examples.git
-  repository_archived: false
-  source_file: pages/leo_example_follow_ar_tag/revisions/00000007
-  subdirectory: leo_example_follow_ar_tag
-  tully2: ready
-leo_example_object_detection:
-  branch: master
-  markdown_file: markdown_output/leo_example_object_detection.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_examples.git
-  repository_archived: false
-  source_file: pages/leo_example_object_detection/revisions/00000024
-  subdirectory: leo_example_object_detection
-  tully2: ready
-leo_examples:
-  branch: master
-  markdown_file: markdown_output/leo_examples.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_examples.git
-  repository_archived: false
-  source_file: pages/leo_examples/revisions/00000006
-  subdirectory: leo_examples
-  tully2: ready
-leo_fw:
-  branch: master
-  markdown_file: markdown_output/leo_fw.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/LeoRover/leo_robot.git
-  repository_archived: false
-  source_file: pages/leo_fw/revisions/00000007
-  subdirectory: leo_fw
-  tully2: ready
 leo_msgs:
   branch: master
   markdown_file: markdown_output/leo_msgs.md
@@ -2241,16 +2081,6 @@ libntcan:
   source_file: pages/libntcan/revisions/00000003
   subdirectory: libntcan
   tully2: ignored
-libphidgets:
-  branch: indigo_dev
-  markdown_file: markdown_output/libphidgets.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ipa320/cob_extern.git
-  repository_archived: false
-  source_file: pages/libphidgets/revisions/00000005
-  subdirectory: libphidgets
-  tully2: ready
 librviz_tutorial:
   branch: noetic-devel
   markdown_file: markdown_output/librviz_tutorial.md
@@ -2281,16 +2111,6 @@ lusb:
   source_file: pages/lusb/revisions/00000001
   subdirectory: ''
   tully2: ignored
-map_msgs:
-  branch: ros1
-  markdown_file: markdown_output/map_msgs.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-planning/navigation_msgs.git
-  repository_archived: false
-  source_file: pages/map_msgs/revisions/00000028
-  subdirectory: map_msgs
-  tully2: ready
 mapviz:
   branch: master
   markdown_file: markdown_output/mapviz.md

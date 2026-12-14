@@ -1,5 +1,6 @@
 import argparse
 import base64
+import contextlib
 import datetime
 import email.utils
 import json
@@ -25,6 +26,19 @@ SECONDARY_BACKOFF_MAX = 900.0
 MAX_SECONDARY_RETRIES = 5
 
 _last_mutation_time = 0.0
+_rate_limit_wait_callback = None
+
+
+@contextlib.contextmanager
+def rate_limit_wait_hook(callback):
+    """Temporarily override how github_api_request logs and sleeps on rate limits."""
+    global _rate_limit_wait_callback
+    previous = _rate_limit_wait_callback
+    _rate_limit_wait_callback = callback
+    try:
+        yield
+    finally:
+        _rate_limit_wait_callback = previous
 
 _THROTTLE_PHRASES = (
     "rate limit",
@@ -311,22 +325,36 @@ def github_api_request(url, method="GET", data=None, token=None, accept_statuses
                 wake_dt = datetime.datetime.fromtimestamp(
                     time.time() + sleep_time, tz=datetime.timezone.utc
                 ).astimezone()
-                wake_str = wake_dt.strftime("%H:%M:%S %Z")
-                msg_part = f": {message}" if message else ""
-                print(f"  {desc}{msg_part}", flush=True)
                 if kind == "secondary":
                     secondary_retries += 1
-                    print(
-                        f"  Sleeping for {sleep_time:.1f}s (until {wake_str}, "
-                        f"retry {secondary_retries}/{MAX_SECONDARY_RETRIES})...",
-                        flush=True,
+                if _rate_limit_wait_callback is not None:
+                    _rate_limit_wait_callback(
+                        sleep_time=sleep_time,
+                        kind=kind,
+                        desc=desc,
+                        message=message,
+                        wake_dt=wake_dt,
+                        retry=secondary_retries if kind == "secondary" else None,
+                        max_retries=(
+                            MAX_SECONDARY_RETRIES if kind == "secondary" else None
+                        ),
                     )
                 else:
-                    print(
-                        f"  Sleeping for {sleep_time:.1f}s (until {wake_str})...",
-                        flush=True,
-                    )
-                time.sleep(sleep_time)
+                    wake_str = wake_dt.strftime("%H:%M:%S %Z")
+                    msg_part = f": {message}" if message else ""
+                    print(f"  {desc}{msg_part}", flush=True)
+                    if kind == "secondary":
+                        print(
+                            f"  Sleeping for {sleep_time:.1f}s (until {wake_str}, "
+                            f"retry {secondary_retries}/{MAX_SECONDARY_RETRIES})...",
+                            flush=True,
+                        )
+                    else:
+                        print(
+                            f"  Sleeping for {sleep_time:.1f}s (until {wake_str})...",
+                            flush=True,
+                        )
+                    time.sleep(sleep_time)
                 continue
 
             # Include GitHub's explanation (e.g. "Validation Failed: ...") in

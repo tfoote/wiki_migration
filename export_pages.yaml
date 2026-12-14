@@ -2111,16 +2111,6 @@ lusb:
   source_file: pages/lusb/revisions/00000001
   subdirectory: ''
   tully2: ignored
-mapviz:
-  branch: master
-  markdown_file: markdown_output/mapviz.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/swri-robotics/mapviz.git
-  repository_archived: false
-  source_file: pages/mapviz/revisions/00000007
-  subdirectory: mapviz
-  tully2: ready
 marti_common_msgs:
   branch: master
   markdown_file: markdown_output/marti_common_msgs.md
@@ -2231,16 +2221,6 @@ mir_navigation:
   source_file: pages/mir_navigation/revisions/00000001
   subdirectory: mir_navigation
   tully2: ignored
-mongodb_log:
-  branch: noetic-devel
-  markdown_file: markdown_output/mongodb_log.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/strands-project/mongodb_store.git
-  repository_archived: false
-  source_file: pages/mongodb_log/revisions/00000004
-  subdirectory: mongodb_log
-  tully2: ready
 monocam_settler:
   branch: noetic-devel
   markdown_file: markdown_output/monocam_settler.md
@@ -2451,16 +2431,6 @@ mrpt2:
   source_file: pages/mrpt2/revisions/00000002
   subdirectory: ''
   tully2: ignored
-mrpt_ekf_slam_3d:
-  branch: ros1
-  markdown_file: markdown_output/mrpt_ekf_slam_3d.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/mrpt-ros-pkg/mrpt_slam.git
-  repository_archived: false
-  source_file: pages/mrpt_ekf_slam_3d/revisions/00000014
-  subdirectory: mrpt_ekf_slam_3d
-  tully2: ready
 mrpt_generic_sensor:
   branch: ros1
   markdown_file: markdown_output/mrpt_generic_sensor.md
@@ -2531,16 +2501,6 @@ multi_map_server:
   source_file: pages/multi_map_server/revisions/00000001
   subdirectory: jsk_ros_patch/multi_map_server
   tully2: ignored
-multirobot_map_merge:
-  branch: noetic-devel
-  markdown_file: markdown_output/multirobot_map_merge.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/hrnr/m-explore.git
-  repository_archived: false
-  source_file: pages/multirobot_map_merge/revisions/00000009
-  subdirectory: map_merge
-  tully2: ready
 multisense:
   branch: master
   markdown_file: markdown_output/multisense.md
@@ -2621,16 +2581,6 @@ nav2d_msgs:
   source_file: pages/nav2d_msgs/revisions/00000001
   subdirectory: nav2d_msgs
   tully2: ignored
-nav2d_operator:
-  branch: noetic
-  markdown_file: markdown_output/nav2d_operator.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/skasperski/navigation_2d.git
-  repository_archived: false
-  source_file: pages/nav2d_operator/revisions/00000006
-  subdirectory: nav2d_operator
-  tully2: ready
 nav2d_remote:
   branch: noetic
   markdown_file: markdown_output/nav2d_remote.md
@@ -2721,16 +2671,6 @@ openni_description:
   source_file: pages/openni_description/revisions/00000001
   subdirectory: openni_description
   tully2: ignored
-openni_launch:
-  branch: ros1
-  markdown_file: markdown_output/openni_launch.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/openni_camera.git
-  repository_archived: false
-  source_file: pages/openni_launch/revisions/00000017
-  subdirectory: openni_launch
-  tully2: ready
 openrtm_aist:
   branch: release/melodic/openrtm_aist
   markdown_file: markdown_output/openrtm_aist.md
@@ -2781,16 +2721,6 @@ opt_camera:
   source_file: pages/opt_camera/revisions/00000001
   subdirectory: opt_camera
   tully2: ignored
-osm_cartography:
-  branch: master
-  markdown_file: markdown_output/osm_cartography.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-geographic-info/open_street_map.git
-  repository_archived: false
-  source_file: pages/osm_cartography/revisions/00000012
-  subdirectory: osm_cartography
-  tully2: ready
 oxford_gps_eth:
   branch: master
   markdown_file: markdown_output/oxford_gps_eth.md
@@ -2821,16 +2751,6 @@ p2os_teleop:
   source_file: pages/p2os_teleop/revisions/00000001
   subdirectory: p2os_teleop
   tully2: ignored
-p2os_urdf:
-  branch: main
-  markdown_file: markdown_output/p2os_urdf.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/allenh1/p2os.git
-  repository_archived: false
-  source_file: pages/p2os_urdf/revisions/00000007
-  subdirectory: p2os_urdf
-  tully2: ready
 pacmod_msgs:
   branch: master
   markdown_file: markdown_output/pacmod_msgs.md
@@ -2891,36 +2811,6 @@ pincher_arm:
   source_file: pages/pincher_arm/revisions/00000001
   subdirectory: pincher_arm
   tully2: ignored
-pluginlib_tutorials:
-  branch: noetic-devel
-  markdown_file: markdown_output/pluginlib_tutorials.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/common_tutorials.git
-  repository_archived: false
-  source_file: pages/pluginlib_tutorials/revisions/00000002
-  subdirectory: pluginlib_tutorials
-  tully2: ready
-pointcloud_to_laserscan:
-  branch: lunar-devel
-  markdown_file: markdown_output/pointcloud_to_laserscan.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/pointcloud_to_laserscan.git
-  repository_archived: false
-  source_file: pages/pointcloud_to_laserscan/revisions/00000022
-  subdirectory: ''
-  tully2: ready
-pointgrey_camera_driver:
-  branch: noetic-devel
-  markdown_file: markdown_output/pointgrey_camera_driver.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/pointgrey_camera_driver.git
-  repository_archived: false
-  source_file: pages/pointgrey_camera_driver/revisions/00000014
-  subdirectory: pointgrey_camera_driver
-  tully2: ready
 posedetection_msgs:
   branch: master
   markdown_file: markdown_output/posedetection_msgs.md
@@ -2931,36 +2821,6 @@ posedetection_msgs:
   source_file: pages/posedetection_msgs/revisions/00000002
   subdirectory: posedetection_msgs
   tully2: ignored
-pr2_app_manager:
-  branch: melodic-devel
-  markdown_file: markdown_output/pr2_app_manager.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_apps.git
-  repository_archived: false
-  source_file: pages/pr2_app_manager/revisions/00000005
-  subdirectory: pr2_app_manager
-  tully2: ready
-pr2_arm_kinematics:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_arm_kinematics.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_kinematics.git
-  repository_archived: false
-  source_file: pages/pr2_arm_kinematics/revisions/00000012
-  subdirectory: pr2_arm_kinematics
-  tully2: ready
-pr2_arm_move_ik:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_arm_move_ik.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_common_actions.git
-  repository_archived: false
-  source_file: pages/pr2_arm_move_ik/revisions/00000006
-  subdirectory: pr2_arm_move_ik
-  tully2: ready
 pr2_calibration_controllers:
   branch: melodic-devel
   markdown_file: markdown_output/pr2_calibration_controllers.md
@@ -2971,16 +2831,6 @@ pr2_calibration_controllers:
   source_file: pages/pr2_calibration_controllers/revisions/00000009
   subdirectory: pr2_calibration_controllers
   tully2: ignored
-pr2_camera_synchronizer:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_camera_synchronizer.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_robot.git
-  repository_archived: false
-  source_file: pages/pr2_camera_synchronizer/revisions/00000091
-  subdirectory: pr2_camera_synchronizer
-  tully2: ready
 pr2_common_action_msgs:
   branch: kinetic-devel
   markdown_file: markdown_output/pr2_common_action_msgs.md
@@ -2991,56 +2841,6 @@ pr2_common_action_msgs:
   source_file: pages/pr2_common_action_msgs/revisions/00000003
   subdirectory: pr2_common_action_msgs
   tully2: ignored
-pr2_computer_monitor:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_computer_monitor.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_robot.git
-  repository_archived: false
-  source_file: pages/pr2_computer_monitor/revisions/00000058
-  subdirectory: pr2_computer_monitor
-  tully2: ready
-pr2_controller_configuration_gazebo:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_controller_configuration_gazebo.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_simulator.git
-  repository_archived: false
-  source_file: pages/pr2_controller_configuration_gazebo/revisions/00000006
-  subdirectory: pr2_controller_configuration_gazebo
-  tully2: ready
-pr2_controller_manager:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_controller_manager.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_mechanism.git
-  repository_archived: false
-  source_file: pages/pr2_controller_manager/revisions/00000097
-  subdirectory: pr2_controller_manager
-  tully2: ready
-pr2_controllers_msgs:
-  branch: melodic-devel
-  markdown_file: markdown_output/pr2_controllers_msgs.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/pr2_controllers.git
-  repository_archived: false
-  source_file: pages/pr2_controllers_msgs/revisions/00000005
-  subdirectory: pr2_controllers_msgs
-  tully2: ready
-pr2_counterbalance_check:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_counterbalance_check.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_self_test.git
-  repository_archived: false
-  source_file: pages/pr2_counterbalance_check/revisions/00000002
-  subdirectory: pr2_counterbalance_check
-  tully2: ready
 pr2_gazebo_plugins:
   branch: kinetic-devel
   markdown_file: markdown_output/pr2_gazebo_plugins.md

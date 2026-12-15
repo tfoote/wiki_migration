@@ -1810,7 +1810,7 @@ jsk_tools:
   repository_archived: false
   source_file: pages/jsk_tools/revisions/00000002
   subdirectory: jsk_tools
-  tully2: ready
+  tully2: ignored
 jsk_visualization:
   branch: master
   markdown_file: markdown_output/jsk_visualization.md
@@ -1820,7 +1820,7 @@ jsk_visualization:
   repository_archived: false
   source_file: pages/jsk_visualization/revisions/00000002
   subdirectory: jsk_visualization
-  tully2: ready
+  tully2: ignored
 julius:
   branch: master
   markdown_file: markdown_output/julius.md
@@ -2160,7 +2160,7 @@ mia_hand_ros_pkgs:
   repository_archived: false
   source_file: pages/mia_hand_ros_pkgs/revisions/00000005
   subdirectory: mia_hand_ros_pkgs
-  tully2: ready
+  tully2: ignored
 mir_actions:
   branch: noetic
   markdown_file: markdown_output/mir_actions.md
@@ -2450,7 +2450,7 @@ mrpt_local_obstacles:
   repository_archived: false
   source_file: pages/mrpt_local_obstacles/revisions/00000004
   subdirectory: mrpt_local_obstacles
-  tully2: ready
+  tully2: ignored
 mrpt_localization:
   branch: ros1
   markdown_file: markdown_output/mrpt_localization.md
@@ -2480,7 +2480,7 @@ mrpt_rawlog:
   repository_archived: false
   source_file: pages/mrpt_rawlog/revisions/00000004
   subdirectory: mrpt_rawlog
-  tully2: ready
+  tully2: ignored
 mrpt_sensorlib:
   branch: ros1
   markdown_file: markdown_output/mrpt_sensorlib.md
@@ -3450,7 +3450,7 @@ rtabmap_legacy:
   repository_archived: false
   source_file: pages/rtabmap_legacy/revisions/00000003
   subdirectory: rtabmap_legacy
-  tully2: ready
+  tully2: ignored
 rtabmap_msgs:
   branch: noetic-devel
   markdown_file: markdown_output/rtabmap_msgs.md
@@ -3470,7 +3470,7 @@ rtabmap_odom:
   repository_archived: false
   source_file: pages/rtabmap_odom/revisions/00000010
   subdirectory: rtabmap_odom
-  tully2: ready
+  tully2: ignored
 rtabmap_python:
   branch: noetic-devel
   markdown_file: markdown_output/rtabmap_python.md
@@ -3490,7 +3490,7 @@ rtabmap_slam:
   repository_archived: false
   source_file: pages/rtabmap_slam/revisions/00000005
   subdirectory: rtabmap_slam
-  tully2: ready
+  tully2: ignored
 rtabmap_util:
   branch: noetic-devel
   markdown_file: markdown_output/rtabmap_util.md
@@ -3510,7 +3510,7 @@ rtabmap_viz:
   repository_archived: false
   source_file: pages/rtabmap_viz/revisions/00000004
   subdirectory: rtabmap_viz
-  tully2: ready
+  tully2: ignored
 rtctree:
   branch: master
   markdown_file: markdown_output/rtctree.md
@@ -3630,7 +3630,7 @@ sick_scan:
   repository_archived: false
   source_file: pages/sick_scan/revisions/00000013
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 smclib:
   branch: noetic-devel
   markdown_file: markdown_output/smclib.md
@@ -3760,7 +3760,7 @@ tello_driver:
   repository_archived: false
   source_file: pages/tello_driver/revisions/00000006
   subdirectory: tello_driver
-  tully2: ready
+  tully2: ignored
 trac_ik_examples:
   branch: master
   markdown_file: markdown_output/trac_ik_examples.md
@@ -3840,7 +3840,7 @@ uuid_msgs:
   repository_archived: false
   source_file: pages/uuid_msgs/revisions/00000005
   subdirectory: uuid_msgs
-  tully2: ready
+  tully2: ignored
 velodyne_description:
   branch: master
   markdown_file: markdown_output/velodyne_description.md
@@ -4000,4 +4000,4 @@ xv_11_laser_driver:
   repository_archived: false
   source_file: pages/xv_11_laser_driver/revisions/00000005
   subdirectory: ''
-  tully2: ready
+  tully2: ignored

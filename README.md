@@ -79,6 +79,7 @@ pages/
 | `review_packages.py` | Interactive CLI tool for reviewing, editing, and tagging converted Markdown files for export. |
 | `submit_prs.py` | Iterates through `export_pages.yaml` and `extend_pages.yaml` for `ready` packages, previews planned changes, forks into `tfoote-ros-wiki-migration-forks`, commits `README.md`, opens a PR, and moves entries to `submitted_pages.yaml`. |
 | `check_pr_status.py` | Queries GitHub for every PR recorded in `submitted_pages.yaml` and prints a status table and summary. |
+| `generate_infographic.py` | Generates a ROS-branded Sankey infographic (SVG, PNG, and optional interactive HTML) from the pipeline YAMLs and `check_pr_status.py --json` output. |
 | `check_rate_limit.py` | Queries GitHub's zero-cost `/rate_limit` endpoint to display remaining `GITHUB_TOKEN` quota and reset countdowns. |
 | `current_pages.yaml` | Master dataset mapping all discovered package pages to their source revision, converted Markdown path, and upstream repository metadata. |
 | `export_pages.yaml` | Active (matched, non-archived) packages that **do not** yet have a `README.md` in their upstream repository. |
@@ -265,6 +266,19 @@ python3 check_pr_status.py --no-follow-ups  # skip timeline/comment follow-up PR
   python3 check_rate_limit.py --all    # include all GitHub rate-limit buckets
   ```
 
+### 8. Generate Migration Infographics
+
+Build shareable ROS-branded infographics from saved `check_pr_status.py --json` results — either the active ROS Noetic package Sankey funnel (`--view funnel`, default), the cumulative merged progress & contributors spotlight (`--view timeline`), or both (`--view both`):
+
+```bash
+python3 check_pr_status.py --json > pr_status.json
+python3 generate_infographic.py --pr-status pr_status.json --view both --html wiki_migration_infographic.html
+```
+
+- **Outputs:** writes pure vector SVG (zero extra Python dependencies) and renders 2x PNG (`2800x1824`) via `rsvg-convert` or ImageMagick (`magick`/`convert`, configurable with `--scale` or disabled via `--no-png`). Pass `--html <path>` to also generate self-contained interactive HTML pages with hover tooltips and one-click SVG/PNG export buttons. Default filenames are `wiki_migration_infographic.*` (funnel) and `wiki_migration_timeline.*` (timeline).
+- **Funnel view (`--view funnel`):** `Matched Noetic` → `No README` / `Has README` / `Archived Repos` → `PRs Submitted` / `Ready to Submit` / `Reviewed & Skipped` / `Pending Review` → `Merged into Repos` / `Open / In Review` / `Closed (Won't Fix)`, showing both package counts and conserved documentation line counts on every callout.
+- **Timeline & contributors view (`--view timeline`):** cumulative PRs merged (stacked by direct merges vs. follow-up PRs) alongside unique documentation lines merged over time, a leaderboard of maintainers & contributors (direct merges + follow-up PR authors, plus a shout-out for remaining contributors and open follow-ups), and top GitHub organizations landing docs.
+
 ---
 
 ## Development & Testing
@@ -276,7 +290,8 @@ Unit and integration tests are implemented with Python's built-in `unittest` mod
 - `test_convert_main.py` — Tests which pages `convert_to_markdown.py` regenerates (queue-only, skips submitted/edited/dirty files, `--dry-run`, `--only`, `--force-edited`).
 - `test_links_attachments.py` — Tests index.ros.org link rewriting, attachment → `doc/` rewriting and manifests, the attachment commit in `submit_prs.py`, same-page anchor resolution, subpage appending (including tutorial listing expansion and the subpage limit).
 - `test_convert_clearsilver.py` — Tests the HDF parser, CS/NodeAPI rendering (single/multiple nodes, groups, tf, `no_header`, multi-line descriptions) and the tutorial header.
-- `test_check_pr_status.py` — Tests PR status collection (merged/open/closed/errors, review verdicts) and the listing/summary output, against a mocked GitHub API.
+- `test_check_pr_status.py` — Tests PR status collection (merged/open/closed/errors, review verdicts, follow-up triage, progress/rate-limit feedback) and the listing/summary output, against a mocked GitHub API.
+- `test_generate_infographic.py` — Tests migration funnel aggregation, unique line deduplication, Sankey flow conservation, non-overlapping label placement, and SVG/PNG/HTML generation.
 - `test_check_rate_limit.py` — Tests GitHub rate-limit formatting, bucket selection, JSON output, and error handling.
 - `test_convert_advanced.py` — Tests 4-quote bold monospace, postprocess unescaping, code block spacing, and `Youtube` / `MsgLink` / `SrvLink` macros.
 - `test_review_packages.py` — End-to-end CLI tests for `review_packages.py` (`Skip`, `Ready`, `Ignore`, and `Edit` flows).

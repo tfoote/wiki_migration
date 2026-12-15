@@ -3311,26 +3311,6 @@ rqt_multiplot:
   source_file: pages/rqt_multiplot/revisions/00000009
   subdirectory: ''
   tully2: ignored
-rqt_pr2_dashboard:
-  branch: kinetic-devel
-  markdown_file: markdown_output/rqt_pr2_dashboard.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/pr2/rqt_pr2_dashboard.git
-  repository_archived: false
-  source_file: pages/rqt_pr2_dashboard/revisions/00000005
-  subdirectory: ''
-  tully2: ready
-rqt_publisher:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_publisher.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_publisher.git
-  repository_archived: false
-  source_file: pages/rqt_publisher/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 rqt_py_common:
   branch: noetic-devel
   markdown_file: markdown_output/rqt_py_common.md
@@ -3361,16 +3341,6 @@ rqt_robot_monitor:
   source_file: pages/rqt_robot_monitor/revisions/00000004
   subdirectory: ''
   tully2: ignored
-rqt_robot_steering:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_robot_steering.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_robot_steering.git
-  repository_archived: false
-  source_file: pages/rqt_robot_steering/revisions/00000003
-  subdirectory: ''
-  tully2: ready
 rqt_runtime_monitor:
   branch: master
   markdown_file: markdown_output/rqt_runtime_monitor.md
@@ -3391,16 +3361,6 @@ rqt_service_caller:
   source_file: pages/rqt_service_caller/revisions/00000001
   subdirectory: ''
   tully2: ignored
-rqt_shell:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_shell.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_shell.git
-  repository_archived: false
-  source_file: pages/rqt_shell/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 rqt_srv:
   branch: noetic-devel
   markdown_file: markdown_output/rqt_srv.md
@@ -3411,16 +3371,6 @@ rqt_srv:
   source_file: pages/rqt_srv/revisions/00000001
   subdirectory: ''
   tully2: ignored
-rqt_tf_tree:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_tf_tree.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_tf_tree.git
-  repository_archived: false
-  source_file: pages/rqt_tf_tree/revisions/00000004
-  subdirectory: ''
-  tully2: ready
 rqt_top:
   branch: noetic-devel
   markdown_file: markdown_output/rqt_top.md
@@ -3431,16 +3381,6 @@ rqt_top:
   source_file: pages/rqt_top/revisions/00000005
   subdirectory: ''
   tully2: ignored
-rqt_topic:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_topic.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/rqt_topic.git
-  repository_archived: false
-  source_file: pages/rqt_topic/revisions/00000003
-  subdirectory: ''
-  tully2: ready
 rqt_web:
   branch: noetic-devel
   markdown_file: markdown_output/rqt_web.md
@@ -3651,26 +3591,6 @@ sbpl:
   source_file: pages/sbpl/revisions/00000028
   subdirectory: ''
   tully2: ignored
-scaled_controllers:
-  branch: main
-  markdown_file: markdown_output/scaled_controllers.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/UniversalRobots/Universal_Robots_ROS_scaled_controllers.git
-  repository_archived: false
-  source_file: pages/scaled_controllers/revisions/00000001
-  subdirectory: scaled_controllers
-  tully2: ready
-schunk_description:
-  branch: kinetic_dev
-  markdown_file: markdown_output/schunk_description.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ipa320/schunk_modular_robotics.git
-  repository_archived: false
-  source_file: pages/schunk_description/revisions/00000005
-  subdirectory: schunk_description
-  tully2: ready
 schunk_libm5api:
   branch: kinetic_dev
   markdown_file: markdown_output/schunk_libm5api.md
@@ -3681,16 +3601,6 @@ schunk_libm5api:
   source_file: pages/schunk_libm5api/revisions/00000001
   subdirectory: schunk_libm5api
   tully2: ignored
-schunk_powercube_chain:
-  branch: kinetic_dev
-  markdown_file: markdown_output/schunk_powercube_chain.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ipa320/schunk_modular_robotics.git
-  repository_archived: false
-  source_file: pages/schunk_powercube_chain/revisions/00000027
-  subdirectory: schunk_powercube_chain
-  tully2: ready
 schunk_simulated_tactile_sensors:
   branch: kinetic_dev
   markdown_file: markdown_output/schunk_simulated_tactile_sensors.md
@@ -3701,26 +3611,6 @@ schunk_simulated_tactile_sensors:
   source_file: pages/schunk_simulated_tactile_sensors/revisions/00000002
   subdirectory: schunk_simulated_tactile_sensors
   tully2: ignored
-self_test:
-  branch: noetic-devel
-  markdown_file: markdown_output/self_test.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/diagnostics.git
-  repository_archived: false
-  source_file: pages/self_test/revisions/00000022
-  subdirectory: self_test
-  tully2: ready
-semantic_point_annotator:
-  branch: kinetic-devel
-  markdown_file: markdown_output/semantic_point_annotator.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/PR2/pr2_navigation.git
-  repository_archived: false
-  source_file: pages/semantic_point_annotator/revisions/00000010
-  subdirectory: semantic_point_annotator
-  tully2: ready
 settlerlib:
   branch: noetic-devel
   markdown_file: markdown_output/settlerlib.md
@@ -3741,36 +3631,6 @@ sick_scan:
   source_file: pages/sick_scan/revisions/00000013
   subdirectory: ''
   tully2: ready
-smach:
-  branch: noetic-devel
-  markdown_file: markdown_output/smach.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/executive_smach.git
-  repository_archived: false
-  source_file: pages/smach/revisions/00000110
-  subdirectory: smach
-  tully2: ready
-smach_ros:
-  branch: noetic-devel
-  markdown_file: markdown_output/smach_ros.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros/executive_smach.git
-  repository_archived: false
-  source_file: pages/smach_ros/revisions/00000006
-  subdirectory: smach_ros
-  tully2: ready
-smach_viewer:
-  branch: melodic-devel
-  markdown_file: markdown_output/smach_viewer.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-visualization/executive_smach_visualization.git
-  repository_archived: false
-  source_file: pages/smach_viewer/revisions/00000023
-  subdirectory: smach_viewer
-  tully2: ready
 smclib:
   branch: noetic-devel
   markdown_file: markdown_output/smclib.md
@@ -3781,16 +3641,6 @@ smclib:
   source_file: pages/smclib/revisions/00000006
   subdirectory: smclib
   tully2: ignored
-socketcan_bridge:
-  branch: melodic-devel
-  markdown_file: markdown_output/socketcan_bridge.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-industrial/ros_canopen.git
-  repository_archived: false
-  source_file: pages/socketcan_bridge/revisions/00000001
-  subdirectory: socketcan_bridge
-  tully2: ready
 speech_recognition_msgs:
   branch: master
   markdown_file: markdown_output/speech_recognition_msgs.md
@@ -3811,36 +3661,6 @@ speed_scaling_interface:
   source_file: pages/speed_scaling_interface/revisions/00000001
   subdirectory: speed_scaling_interface
   tully2: ignored
-spinnaker_camera_driver:
-  branch: noetic-devel
-  markdown_file: markdown_output/spinnaker_camera_driver.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/flir_camera_driver.git
-  repository_archived: false
-  source_file: pages/spinnaker_camera_driver/revisions/00000005
-  subdirectory: spinnaker_camera_driver
-  tully2: ready
-stage_ros:
-  branch: lunar-devel
-  markdown_file: markdown_output/stage_ros.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-simulation/stage_ros.git
-  repository_archived: false
-  source_file: pages/stage_ros/revisions/00000005
-  subdirectory: ''
-  tully2: ready
-stereo_image_proc:
-  branch: noetic
-  markdown_file: markdown_output/stereo_image_proc.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/image_pipeline.git
-  repository_archived: false
-  source_file: pages/stereo_image_proc/revisions/00000064
-  subdirectory: stereo_image_proc
-  tully2: ready
 swri_console_util:
   branch: master
   markdown_file: markdown_output/swri_console_util.md
@@ -3941,26 +3761,6 @@ tello_driver:
   source_file: pages/tello_driver/revisions/00000006
   subdirectory: tello_driver
   tully2: ready
-theora_image_transport:
-  branch: noetic-devel
-  markdown_file: markdown_output/theora_image_transport.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-perception/image_transport_plugins.git
-  repository_archived: false
-  source_file: pages/theora_image_transport/revisions/00000027
-  subdirectory: theora_image_transport
-  tully2: ready
-timestamp_tools:
-  branch: indigo-devel
-  markdown_file: markdown_output/timestamp_tools.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/driver_common.git
-  repository_archived: false
-  source_file: pages/timestamp_tools/revisions/00000008
-  subdirectory: timestamp_tools
-  tully2: ready
 trac_ik_examples:
   branch: master
   markdown_file: markdown_output/trac_ik_examples.md
@@ -4031,16 +3831,6 @@ ur5_moveit_config:
   source_file: pages/ur5_moveit_config/revisions/00000004
   subdirectory: ur5_moveit_config
   tully2: ignored
-usb_cam_hardware:
-  branch: noetic-devel
-  markdown_file: markdown_output/usb_cam_hardware.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/yoshito-n-students/usb_cam_hardware.git
-  repository_archived: false
-  source_file: pages/usb_cam_hardware/revisions/00000007
-  subdirectory: usb_cam_hardware
-  tully2: ready
 uuid_msgs:
   branch: noetic
   markdown_file: markdown_output/uuid_msgs.md
@@ -4061,16 +3851,6 @@ velodyne_description:
   source_file: pages/velodyne_description/revisions/00000004
   subdirectory: velodyne_description
   tully2: ignored
-velodyne_driver:
-  branch: master
-  markdown_file: markdown_output/velodyne_driver.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/velodyne.git
-  repository_archived: false
-  source_file: pages/velodyne_driver/revisions/00000032
-  subdirectory: velodyne_driver
-  tully2: ready
 velodyne_gazebo_plugins:
   branch: master
   markdown_file: markdown_output/velodyne_gazebo_plugins.md
@@ -4101,16 +3881,6 @@ velodyne_msgs:
   source_file: pages/velodyne_msgs/revisions/00000006
   subdirectory: velodyne_msgs
   tully2: ignored
-velodyne_pointcloud:
-  branch: master
-  markdown_file: markdown_output/velodyne_pointcloud.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/velodyne.git
-  repository_archived: false
-  source_file: pages/velodyne_pointcloud/revisions/00000035
-  subdirectory: velodyne_pointcloud
-  tully2: ready
 virtual_force_publisher:
   branch: master
   markdown_file: markdown_output/virtual_force_publisher.md
@@ -4161,26 +3931,6 @@ vrpn:
   source_file: pages/vrpn/revisions/00000001
   subdirectory: ''
   tully2: ignored
-warthog_description:
-  branch: kinetic-devel
-  markdown_file: markdown_output/warthog_description.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/warthog-cpr/warthog.git
-  repository_archived: false
-  source_file: pages/warthog_description/revisions/00000001
-  subdirectory: warthog_description
-  tully2: ready
-warthog_gazebo:
-  branch: melodic-devel
-  markdown_file: markdown_output/warthog_gazebo.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/warthog-cpr/warthog_simulator.git
-  repository_archived: false
-  source_file: pages/warthog_gazebo/revisions/00000001
-  subdirectory: warthog_gazebo
-  tully2: ready
 wfov_camera_msgs:
   branch: noetic-devel
   markdown_file: markdown_output/wfov_camera_msgs.md
@@ -4191,16 +3941,6 @@ wfov_camera_msgs:
   source_file: pages/wfov_camera_msgs/revisions/00000001
   subdirectory: wfov_camera_msgs
   tully2: ignored
-wge100_camera:
-  branch: noetic-devel
-  markdown_file: markdown_output/wge100_camera.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/ros-drivers/wge100_driver.git
-  repository_archived: false
-  source_file: pages/wge100_camera/revisions/00000102
-  subdirectory: wge100_camera
-  tully2: ready
 wireless_msgs:
   branch: master
   markdown_file: markdown_output/wireless_msgs.md
@@ -4221,16 +3961,6 @@ wireless_watcher:
   source_file: pages/wireless_watcher/revisions/00000001
   subdirectory: wireless_watcher
   tully2: ignored
-ws281x:
-  branch: master
-  markdown_file: markdown_output/ws281x.md
-  package_xml_match: true
-  readme_exists: false
-  repository: https://github.com/CopterExpress/ros_led.git
-  repository_archived: false
-  source_file: pages/ws281x/revisions/00000003
-  subdirectory: ws281x
-  tully2: ready
 xpp_hyq:
   branch: master
   markdown_file: markdown_output/xpp_hyq.md

@@ -76,7 +76,7 @@ pages/
 | `convert_to_markdown.py` | Preprocesses MoinMoin syntax, runs `pandoc`, postprocesses output, and writes `markdown_output/<pkg>.md` for entries in the review queues, skipping submitted and manually edited pages. |
 | `correlate_packages.py` | Matches packages in a YAML file against the ROS Noetic `rosdistro` index and queries GitHub for `package.xml`, `README.md`, and archive status. |
 | `count_results.py` | Read-only analysis script that summarizes correlation, review, and submission statistics across `current_pages.yaml`, `export_pages.yaml`, `extend_pages.yaml`, and `submitted_pages.yaml`. |
-| `review_packages.py` | Interactive CLI tool for reviewing, editing, and tagging converted Markdown files for export. |
+| `review_packages.py` | Interactive CLI tool for reviewing, editing, and tagging converted Markdown files (defaults to `extend_pages.yaml`). |
 | `submit_prs.py` | Iterates through `export_pages.yaml` and `extend_pages.yaml` for `ready` packages, previews planned changes, forks into `tfoote-ros-wiki-migration-forks`, commits `README.md`, opens a PR, and moves entries to `submitted_pages.yaml`. |
 | `check_pr_status.py` | Queries GitHub for every PR recorded in `submitted_pages.yaml` and prints a status table and summary. |
 | `generate_infographic.py` | Generates a ROS-branded Sankey infographic (SVG, PNG, and optional interactive HTML) from the pipeline YAMLs and `check_pr_status.py --json` output. |
@@ -205,18 +205,18 @@ python3 count_results.py --review-key <your_review_key>
 Use the interactive review script to inspect, edit, and mark converted Markdown files:
 
 ```bash
-python3 review_packages.py export_pages.yaml --review-key <your_review_key>
+python3 review_packages.py extend_pages.yaml --review-key <your_review_key>
 ```
 
-- `input_file` defaults to `export_pages.yaml` if omitted.
+- `input_file` defaults to `extend_pages.yaml` if omitted.
 - `--review-key` (required) specifies the YAML key under each package entry where your review decision is stored (allowing multiple review passes or reviewers).
 - Unreviewed packages are presented in random order by default (pass `--sequential` to review in file order) so batches of reviewed pages spread across repositories and maintainers.
-- For each unreviewed package, the CLI displays the repository details and a preview of the generated Markdown file, then prompts for an action:
+- For each unreviewed package, the CLI displays the repository details and a preview of the generated Markdown file (for entries with `readme_exists: true`, such as in `extend_pages.yaml`, it fetches the existing upstream `README.md` from GitHub and displays it prepended above a clear divider before the proposed new content), then prompts for an action:
   - `[R]eady` — Marks `<review_key>: ready`.
   - `[S]kip` — Leaves the package unmarked and moves to the next entry.
   - `[I]gnore` — Marks `<review_key>: ignored`.
   - `[E]dit` — Opens the Markdown file in `$EDITOR` (defaults to `nano`) and sets `edited: true` upon saving.
-  - `[V]iew All` — Displays the full Markdown file without truncation.
+  - `[V]iew All` — Displays the full Markdown content (including the full existing README and divider when appending) without truncation.
   - `[Q]uit` — Saves all updates back to the YAML file and exits.
 
 ### 6. Submit Pull Requests

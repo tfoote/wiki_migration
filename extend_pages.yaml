@@ -1,13 +1,3 @@
-abb_driver:
-  branch: kinetic-devel
-  markdown_file: markdown_output/abb_driver.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-industrial/abb_driver.git
-  repository_archived: false
-  source_file: pages/abb_driver/revisions/00000013
-  subdirectory: ''
-  tully2: ready
 abb_egm_msgs:
   branch: master
   markdown_file: markdown_output/abb_egm_msgs.md
@@ -88,16 +78,6 @@ abb_robot_msgs:
   source_file: pages/abb_robot_msgs/revisions/00000001
   subdirectory: abb_robot_msgs
   tully2: ignored
-ackermann_steering_controller:
-  branch: noetic-devel
-  markdown_file: markdown_output/ackermann_steering_controller.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-controls/ros_controllers.git
-  repository_archived: false
-  source_file: pages/ackermann_steering_controller/revisions/00000004
-  subdirectory: ackermann_steering_controller
-  tully2: ready
 adi_tmc_coe:
   branch: noetic
   markdown_file: markdown_output/adi_tmc_coe.md
@@ -118,16 +98,6 @@ adi_tmcl:
   source_file: pages/adi_tmcl/revisions/00000007
   subdirectory: ''
   tully2: ignored
-agni_tf_tools:
-  branch: master
-  markdown_file: markdown_output/agni_tf_tools.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ubi-agni/agni_tf_tools.git
-  repository_archived: false
-  source_file: pages/agni_tf_tools/revisions/00000003
-  subdirectory: ''
-  tully2: ready
 app_manager:
   branch: kinetic-devel
   markdown_file: markdown_output/app_manager.md
@@ -138,16 +108,6 @@ app_manager:
   source_file: pages/app_manager/revisions/00000002
   subdirectory: ''
   tully2: ignored
-aruco_detect:
-  branch: noetic-devel
-  markdown_file: markdown_output/aruco_detect.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/UbiquityRobotics/fiducials.git
-  repository_archived: false
-  source_file: pages/aruco_detect/revisions/00000009
-  subdirectory: aruco_detect
-  tully2: ready
 assisted_teleop:
   branch: noetic-devel
   markdown_file: markdown_output/assisted_teleop.md
@@ -278,36 +238,6 @@ catch_ros:
   source_file: pages/catch_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-clober_msgs:
-  branch: noetic-devel
-  markdown_file: markdown_output/clober_msgs.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/CLOBOT-Co-Ltd/clober_msgs.git
-  repository_archived: false
-  source_file: pages/clober_msgs/revisions/00000005
-  subdirectory: ''
-  tully2: ready
-cmvision:
-  branch: noetic-devel
-  markdown_file: markdown_output/cmvision.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/teshanshanuka/cmvision.git
-  repository_archived: false
-  source_file: pages/cmvision/revisions/00000016
-  subdirectory: ''
-  tully2: ready
-cob_fiducials:
-  branch: kinetic-devel
-  markdown_file: markdown_output/cob_fiducials.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/4am-robotics/cob_fiducials.git
-  repository_archived: false
-  source_file: pages/cob_fiducials/revisions/00000073
-  subdirectory: ''
-  tully2: ready
 cob_gazebo_ros_control:
   branch: kinetic_dev
   markdown_file: markdown_output/cob_gazebo_ros_control.md
@@ -318,16 +248,6 @@ cob_gazebo_ros_control:
   source_file: pages/cob_gazebo_ros_control/revisions/00000001
   subdirectory: cob_gazebo_ros_control
   tully2: ignored
-cob_sick_s300:
-  branch: kinetic_dev
-  markdown_file: markdown_output/cob_sick_s300.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/4am-robotics/cob_driver.git
-  repository_archived: false
-  source_file: pages/cob_sick_s300/revisions/00000009
-  subdirectory: cob_sick_s300
-  tully2: ready
 code_coverage:
   branch: master
   markdown_file: markdown_output/code_coverage.md
@@ -378,16 +298,6 @@ convex_decomposition:
   source_file: pages/convex_decomposition/revisions/00000014
   subdirectory: ''
   tully2: ignored
-costmap_converter:
-  branch: master
-  markdown_file: markdown_output/costmap_converter.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/rst-tu-dortmund/costmap_converter.git
-  repository_archived: false
-  source_file: pages/costmap_converter/revisions/00000009
-  subdirectory: ''
-  tully2: ready
 costmap_queue:
   branch: noetic
   markdown_file: markdown_output/costmap_queue.md
@@ -518,16 +428,6 @@ ddynamic_reconfigure_python:
   source_file: pages/ddynamic_reconfigure_python/revisions/00000002
   subdirectory: ''
   tully2: ignored
-diff_drive_controller:
-  branch: noetic-devel
-  markdown_file: markdown_output/diff_drive_controller.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-controls/ros_controllers.git
-  repository_archived: false
-  source_file: pages/diff_drive_controller/revisions/00000039
-  subdirectory: diff_drive_controller
-  tully2: ready
 dingo_description:
   branch: melodic-devel
   markdown_file: markdown_output/dingo_description.md
@@ -648,16 +548,6 @@ euslisp:
   source_file: pages/euslisp/revisions/00000002
   subdirectory: ''
   tully2: ignored
-face_detector:
-  branch: noetic
-  markdown_file: markdown_output/face_detector.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/wg-perception/people.git
-  repository_archived: false
-  source_file: pages/face_detector/revisions/00000026
-  subdirectory: face_detector
-  tully2: ready
 fcl:
   branch: master
   markdown_file: markdown_output/fcl.md
@@ -678,26 +568,6 @@ fetch_tools:
   source_file: pages/fetch_tools/revisions/00000001
   subdirectory: ''
   tully2: ignored
-fiducial_slam:
-  branch: noetic-devel
-  markdown_file: markdown_output/fiducial_slam.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/UbiquityRobotics/fiducials.git
-  repository_archived: false
-  source_file: pages/fiducial_slam/revisions/00000015
-  subdirectory: fiducial_slam
-  tully2: ready
-find_object_2d:
-  branch: noetic-devel
-  markdown_file: markdown_output/find_object_2d.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/introlab/find-object.git
-  repository_archived: false
-  source_file: pages/find_object_2d/revisions/00000035
-  subdirectory: ''
-  tully2: ready
 fkie_message_filters:
   branch: master
   markdown_file: markdown_output/fkie_message_filters.md
@@ -707,16 +577,6 @@ fkie_message_filters:
   repository_archived: false
   source_file: pages/fkie_message_filters/revisions/00000005
   subdirectory: ''
-  tully2: ready
-fmi_adapter:
-  branch: melodic_and_noetic
-  markdown_file: markdown_output/fmi_adapter.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/boschresearch/fmi_adapter.git
-  repository_archived: false
-  source_file: pages/fmi_adapter/revisions/00000008
-  subdirectory: fmi_adapter
   tully2: ready
 four_wheel_steering_controller:
   branch: noetic-devel
@@ -728,16 +588,6 @@ four_wheel_steering_controller:
   source_file: pages/four_wheel_steering_controller/revisions/00000001
   subdirectory: four_wheel_steering_controller
   tully2: ignored
-gazebo_ros_control_select_joints:
-  branch: master
-  markdown_file: markdown_output/gazebo_ros_control_select_joints.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/tu-darmstadt-ros-pkg/gazebo_ros_control_select_joints.git
-  repository_archived: false
-  source_file: pages/gazebo_ros_control_select_joints/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 geneus:
   branch: master
   markdown_file: markdown_output/geneus.md
@@ -838,16 +688,6 @@ hardware_interface:
   source_file: pages/hardware_interface/revisions/00000016
   subdirectory: hardware_interface
   tully2: ignored
-hokuyo3d:
-  branch: master
-  markdown_file: markdown_output/hokuyo3d.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/at-wat/hokuyo3d.git
-  repository_archived: false
-  source_file: pages/hokuyo3d/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 hri_msgs:
   branch: master
   markdown_file: markdown_output/hri_msgs.md
@@ -928,16 +768,6 @@ ira_laser_tools:
   source_file: pages/ira_laser_tools/revisions/00000005
   subdirectory: ''
   tully2: ignored
-ivcon:
-  branch: melodic-devel
-  markdown_file: markdown_output/ivcon.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros/ivcon.git
-  repository_archived: false
-  source_file: pages/ivcon/revisions/00000012
-  subdirectory: ''
-  tully2: ready
 jackal_description:
   branch: noetic-devel
   markdown_file: markdown_output/jackal_description.md
@@ -948,36 +778,6 @@ jackal_description:
   source_file: pages/jackal_description/revisions/00000010
   subdirectory: jackal_description
   tully2: ignored
-joint_state_publisher:
-  branch: noetic-devel
-  markdown_file: markdown_output/joint_state_publisher.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros/joint_state_publisher.git
-  repository_archived: false
-  source_file: pages/joint_state_publisher/revisions/00000029
-  subdirectory: joint_state_publisher
-  tully2: ready
-joint_trajectory_controller:
-  branch: noetic-devel
-  markdown_file: markdown_output/joint_trajectory_controller.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-controls/ros_controllers.git
-  repository_archived: false
-  source_file: pages/joint_trajectory_controller/revisions/00000028
-  subdirectory: joint_trajectory_controller
-  tully2: ready
-joy:
-  branch: ros1
-  markdown_file: markdown_output/joy.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/joystick_drivers.git
-  repository_archived: false
-  source_file: pages/joy/revisions/00000076
-  subdirectory: joy
-  tully2: ready
 joy_mouse:
   branch: master
   markdown_file: markdown_output/joy_mouse.md
@@ -988,16 +788,6 @@ joy_mouse:
   source_file: pages/joy_mouse/revisions/00000001
   subdirectory: joy_mouse
   tully2: ignored
-joy_teleop:
-  branch: noetic-devel
-  markdown_file: markdown_output/joy_teleop.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-teleop/teleop_tools.git
-  repository_archived: false
-  source_file: pages/joy_teleop/revisions/00000003
-  subdirectory: joy_teleop
-  tully2: ready
 jsk_calibration:
   branch: master
   markdown_file: markdown_output/jsk_calibration.md
@@ -1068,16 +858,6 @@ julius_ros:
   source_file: pages/julius_ros/revisions/00000001
   subdirectory: julius_ros
   tully2: ignored
-key_teleop:
-  branch: noetic-devel
-  markdown_file: markdown_output/key_teleop.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-teleop/teleop_tools.git
-  repository_archived: false
-  source_file: pages/key_teleop/revisions/00000002
-  subdirectory: key_teleop
-  tully2: ready
 kobuki_ftdi:
   branch: noetic
   markdown_file: markdown_output/kobuki_ftdi.md
@@ -1338,16 +1118,6 @@ magnetometer_pipeline:
   source_file: pages/magnetometer_pipeline/revisions/00000001
   subdirectory: magnetometer_pipeline
   tully2: ignored
-marker_msgs:
-  branch: master
-  markdown_file: markdown_output/marker_msgs.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/tuw-robotics/marker_msgs.git
-  repository_archived: false
-  source_file: pages/marker_msgs/revisions/00000006
-  subdirectory: ''
-  tully2: ready
 mavlink:
   branch: release/noetic/mavlink
   markdown_file: markdown_output/mavlink.md
@@ -1358,26 +1128,6 @@ mavlink:
   source_file: pages/mavlink/revisions/00000045
   subdirectory: ''
   tully2: ignored
-mavros:
-  branch: master
-  markdown_file: markdown_output/mavros.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/mavlink/mavros.git
-  repository_archived: false
-  source_file: pages/mavros/revisions/00000060
-  subdirectory: mavros
-  tully2: ready
-mavros_extras:
-  branch: master
-  markdown_file: markdown_output/mavros_extras.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/mavlink/mavros.git
-  repository_archived: false
-  source_file: pages/mavros_extras/revisions/00000017
-  subdirectory: mavros_extras
-  tully2: ready
 mbf_abstract_core:
   branch: noetic
   markdown_file: markdown_output/mbf_abstract_core.md
@@ -1448,26 +1198,6 @@ mini_maxwell:
   source_file: pages/mini_maxwell/revisions/00000001
   subdirectory: 3rdparty/mini_maxwell
   tully2: ignored
-mocap_nokov:
-  branch: master
-  markdown_file: markdown_output/mocap_nokov.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/NOKOV-MOCAP/mocap_nokov.git
-  repository_archived: false
-  source_file: pages/mocap_nokov/revisions/00000023
-  subdirectory: ''
-  tully2: ready
-mongodb_store:
-  branch: noetic-devel
-  markdown_file: markdown_output/mongodb_store.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/strands-project/mongodb_store.git
-  repository_archived: false
-  source_file: pages/mongodb_store/revisions/00000011
-  subdirectory: mongodb_store
-  tully2: ready
 moveit_commander:
   branch: master
   markdown_file: markdown_output/moveit_commander.md
@@ -1618,16 +1348,6 @@ mrt_cmake_modules:
   source_file: pages/mrt_cmake_modules/revisions/00000001
   subdirectory: ''
   tully2: ignored
-multi_object_tracking_lidar:
-  branch: master
-  markdown_file: markdown_output/multi_object_tracking_lidar.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/praveen-palanisamy/multiple-object-tracking-lidar.git
-  repository_archived: false
-  source_file: pages/multi_object_tracking_lidar/revisions/00000005
-  subdirectory: ''
-  tully2: ready
 mvsim:
   branch: develop
   markdown_file: markdown_output/mvsim.md
@@ -1728,26 +1448,6 @@ nav_grid_pub_sub:
   source_file: pages/nav_grid_pub_sub/revisions/00000001
   subdirectory: nav_grid_pub_sub
   tully2: ignored
-ncd_parser:
-  branch: ros1
-  markdown_file: markdown_output/ncd_parser.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/CCNYRoboticsLab/scan_tools.git
-  repository_archived: false
-  source_file: pages/ncd_parser/revisions/00000007
-  subdirectory: ncd_parser
-  tully2: ready
-nerian_stereo:
-  branch: master
-  markdown_file: markdown_output/nerian_stereo.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/nerian-vision/nerian_stereo.git
-  repository_archived: false
-  source_file: pages/nerian_stereo/revisions/00000015
-  subdirectory: ''
-  tully2: ready
 network_interface:
   branch: master
   markdown_file: markdown_output/network_interface.md
@@ -1768,16 +1468,6 @@ nicla_vision_ros:
   source_file: pages/nicla_vision_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-nmea_comms:
-  branch: jade-devel
-  markdown_file: markdown_output/nmea_comms.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/nmea_comms.git
-  repository_archived: false
-  source_file: pages/nmea_comms/revisions/00000007
-  subdirectory: ''
-  tully2: ready
 ntpd_driver:
   branch: master
   markdown_file: markdown_output/ntpd_driver.md
@@ -1968,16 +1658,6 @@ plotjuggler:
   source_file: pages/plotjuggler/revisions/00000005
   subdirectory: ''
   tully2: ignored
-point_cloud2_filters:
-  branch: master
-  markdown_file: markdown_output/point_cloud2_filters.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ADVRHumanoids/point_cloud2_filters.git
-  repository_archived: false
-  source_file: pages/point_cloud2_filters/revisions/00000001
-  subdirectory: ''
-  tully2: ready
 point_cloud_transport:
   branch: master
   markdown_file: markdown_output/point_cloud_transport.md
@@ -1998,16 +1678,6 @@ pose_base_controller:
   source_file: pages/pose_base_controller/revisions/00000001
   subdirectory: pose_base_controller
   tully2: ignored
-pose_cov_ops:
-  branch: master
-  markdown_file: markdown_output/pose_cov_ops.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/mrpt-ros-pkg/pose_cov_ops.git
-  repository_archived: false
-  source_file: pages/pose_cov_ops/revisions/00000009
-  subdirectory: ''
-  tully2: ready
 pose_follower:
   branch: noetic-devel
   markdown_file: markdown_output/pose_follower.md
@@ -2028,46 +1698,6 @@ power_msgs:
   source_file: pages/power_msgs/revisions/00000004
   subdirectory: ''
   tully2: ignored
-pr2_bringup:
-  branch: kinetic-devel
-  markdown_file: markdown_output/pr2_bringup.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/pr2/pr2_robot.git
-  repository_archived: false
-  source_file: pages/pr2_bringup/revisions/00000014
-  subdirectory: pr2_bringup
-  tully2: ready
-pr2_gripper_sensor_action:
-  branch: hydro-devel
-  markdown_file: markdown_output/pr2_gripper_sensor_action.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/PR2/pr2_gripper_sensor.git
-  repository_archived: false
-  source_file: pages/pr2_gripper_sensor_action/revisions/00000131
-  subdirectory: pr2_gripper_sensor_action
-  tully2: ready
-pr2_gripper_sensor_controller:
-  branch: hydro-devel
-  markdown_file: markdown_output/pr2_gripper_sensor_controller.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/PR2/pr2_gripper_sensor.git
-  repository_archived: false
-  source_file: pages/pr2_gripper_sensor_controller/revisions/00000023
-  subdirectory: pr2_gripper_sensor_controller
-  tully2: ready
-pr2_gripper_sensor_msgs:
-  branch: hydro-devel
-  markdown_file: markdown_output/pr2_gripper_sensor_msgs.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/PR2/pr2_gripper_sensor.git
-  repository_archived: false
-  source_file: pages/pr2_gripper_sensor_msgs/revisions/00000006
-  subdirectory: pr2_gripper_sensor_msgs
-  tully2: ready
 psen_scan_v2:
   branch: main
   markdown_file: markdown_output/psen_scan_v2.md
@@ -2128,16 +1758,6 @@ quanergy_client_ros:
   source_file: pages/quanergy_client_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-radar_msgs:
-  branch: noetic
-  markdown_file: markdown_output/radar_msgs.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-perception/radar_msgs.git
-  repository_archived: false
-  source_file: pages/radar_msgs/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 random_numbers:
   branch: master
   markdown_file: markdown_output/random_numbers.md

@@ -577,7 +577,7 @@ fkie_message_filters:
   repository_archived: false
   source_file: pages/fkie_message_filters/revisions/00000005
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 four_wheel_steering_controller:
   branch: noetic-devel
   markdown_file: markdown_output/four_wheel_steering_controller.md
@@ -1707,7 +1707,7 @@ psen_scan_v2:
   repository_archived: false
   source_file: pages/psen_scan_v2/revisions/00000015
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 py_trees:
   branch: release/0.7.x
   markdown_file: markdown_output/py_trees.md
@@ -2217,7 +2217,7 @@ schunk_svh_driver:
   repository_archived: false
   source_file: pages/schunk_svh_driver/revisions/00000038
   subdirectory: schunk_svh_driver
-  tully2: ready
+  tully2: ignored
 schunk_svh_library:
   branch: main
   markdown_file: markdown_output/schunk_svh_library.md
@@ -2307,7 +2307,7 @@ spacenav_node:
   repository_archived: false
   source_file: pages/spacenav_node/revisions/00000037
   subdirectory: spacenav_node
-  tully2: ready
+  tully2: ignored
 spatio_temporal_voxel_layer:
   branch: noetic-devel
   markdown_file: markdown_output/spatio_temporal_voxel_layer.md
@@ -2537,7 +2537,7 @@ warehouse_ros:
   repository_archived: false
   source_file: pages/warehouse_ros/revisions/00000002
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 warehouse_ros_mongo:
   branch: noetic-devel
   markdown_file: markdown_output/warehouse_ros_mongo.md
@@ -2557,7 +2557,7 @@ web_video_server:
   repository_archived: false
   source_file: pages/web_video_server/revisions/00000009
   subdirectory: ''
-  tully2: ready
+  tully2: ignored
 ypspur:
   branch: master
   markdown_file: markdown_output/ypspur.md

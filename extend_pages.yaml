@@ -1768,16 +1768,6 @@ random_numbers:
   source_file: pages/random_numbers/revisions/00000003
   subdirectory: ''
   tully2: ignored
-razor_imu_9dof:
-  branch: indigo-devel
-  markdown_file: markdown_output/razor_imu_9dof.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
-  repository_archived: false
-  source_file: pages/razor_imu_9dof/revisions/00000049
-  subdirectory: ''
-  tully2: ready
 rc_common_msgs:
   branch: master
   markdown_file: markdown_output/rc_common_msgs.md
@@ -1818,26 +1808,6 @@ rc_genicam_driver:
   source_file: pages/rc_genicam_driver/revisions/00000001
   subdirectory: ''
   tully2: ignored
-rc_hand_eye_calibration_client:
-  branch: master
-  markdown_file: markdown_output/rc_hand_eye_calibration_client.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/roboception/rc_visard_ros.git
-  repository_archived: false
-  source_file: pages/rc_hand_eye_calibration_client/revisions/00000011
-  subdirectory: rc_hand_eye_calibration_client
-  tully2: ready
-rc_pick_client:
-  branch: master
-  markdown_file: markdown_output/rc_pick_client.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/roboception/rc_visard_ros.git
-  repository_archived: false
-  source_file: pages/rc_pick_client/revisions/00000021
-  subdirectory: rc_pick_client
-  tully2: ready
 rc_silhouettematch_client:
   branch: master
   markdown_file: markdown_output/rc_silhouettematch_client.md
@@ -1848,16 +1818,6 @@ rc_silhouettematch_client:
   source_file: pages/rc_silhouettematch_client/revisions/00000003
   subdirectory: rc_silhouettematch_client
   tully2: ignored
-rc_tagdetect_client:
-  branch: master
-  markdown_file: markdown_output/rc_tagdetect_client.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/roboception/rc_visard_ros.git
-  repository_archived: false
-  source_file: pages/rc_tagdetect_client/revisions/00000010
-  subdirectory: rc_tagdetect_client
-  tully2: ready
 rc_visard_description:
   branch: master
   markdown_file: markdown_output/rc_visard_description.md
@@ -1888,16 +1848,6 @@ rcdiscover:
   source_file: pages/rcdiscover/revisions/00000001
   subdirectory: ''
   tully2: ignored
-realtime_tools:
-  branch: melodic-devel
-  markdown_file: markdown_output/realtime_tools.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-controls/realtime_tools.git
-  repository_archived: false
-  source_file: pages/realtime_tools/revisions/00000029
-  subdirectory: ''
-  tully2: ready
 remote_rosbag_record:
   branch: master
   markdown_file: markdown_output/remote_rosbag_record.md
@@ -1928,26 +1878,6 @@ robot_body_filter:
   source_file: pages/robot_body_filter/revisions/00000011
   subdirectory: ''
   tully2: ignored
-robot_localization:
-  branch: noetic-devel
-  markdown_file: markdown_output/robot_localization.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/cra-ros-pkg/robot_localization.git
-  repository_archived: false
-  source_file: pages/robot_localization/revisions/00000137
-  subdirectory: ''
-  tully2: ready
-robot_pose_ekf:
-  branch: master
-  markdown_file: markdown_output/robot_pose_ekf.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-planning/robot_pose_ekf.git
-  repository_archived: false
-  source_file: pages/robot_pose_ekf/revisions/00000081
-  subdirectory: ''
-  tully2: ready
 robot_upstart:
   branch: noetic-devel
   markdown_file: markdown_output/robot_upstart.md
@@ -2068,16 +1998,6 @@ roscompile:
   source_file: pages/roscompile/revisions/00000002
   subdirectory: roscompile
   tully2: ignored
-rosdoc_lite:
-  branch: master
-  markdown_file: markdown_output/rosdoc_lite.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-infrastructure/rosdoc_lite.git
-  repository_archived: false
-  source_file: pages/rosdoc_lite/revisions/00000026
-  subdirectory: ''
-  tully2: ready
 rosee_msg:
   branch: master
   markdown_file: markdown_output/rosee_msg.md
@@ -2098,16 +2018,6 @@ rosfmt:
   source_file: pages/rosfmt/revisions/00000001
   subdirectory: ''
   tully2: ignored
-roslint:
-  branch: master
-  markdown_file: markdown_output/roslint.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros/roslint.git
-  repository_archived: false
-  source_file: pages/roslint/revisions/00000024
-  subdirectory: ''
-  tully2: ready
 rosparam_shortcuts:
   branch: noetic-devel
   markdown_file: markdown_output/rosparam_shortcuts.md
@@ -2138,16 +2048,6 @@ rospy_message_converter:
   source_file: pages/rospy_message_converter/revisions/00000004
   subdirectory: ''
   tully2: ignored
-rosserial_mbed:
-  branch: noetic-devel
-  markdown_file: markdown_output/rosserial_mbed.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/rosserial.git
-  repository_archived: false
-  source_file: pages/rosserial_mbed/revisions/00000002
-  subdirectory: rosserial_mbed
-  tully2: ready
 rostwitter:
   branch: master
   markdown_file: markdown_output/rostwitter.md
@@ -2168,16 +2068,6 @@ rplidar_ros:
   source_file: pages/rplidar_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-rqt_ez_publisher:
-  branch: noetic-devel
-  markdown_file: markdown_output/rqt_ez_publisher.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/OTL/rqt_ez_publisher.git
-  repository_archived: false
-  source_file: pages/rqt_ez_publisher/revisions/00000015
-  subdirectory: ''
-  tully2: ready
 rqt_nav_view:
   branch: master
   markdown_file: markdown_output/rqt_nav_view.md
@@ -2228,16 +2118,6 @@ rtabmap:
   source_file: pages/rtabmap/revisions/00000034
   subdirectory: ''
   tully2: ignored
-rviz:
-  branch: noetic-devel
-  markdown_file: markdown_output/rviz.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-visualization/rviz.git
-  repository_archived: false
-  source_file: pages/rviz/revisions/00000080
-  subdirectory: ''
-  tully2: ready
 rviz_animated_view_controller:
   branch: noetic-devel
   markdown_file: markdown_output/rviz_animated_view_controller.md
@@ -2398,16 +2278,6 @@ sick_safevisionary_base:
   source_file: pages/sick_safevisionary_base/revisions/00000001
   subdirectory: ''
   tully2: ignored
-sick_safevisionary_driver:
-  branch: main
-  markdown_file: markdown_output/sick_safevisionary_driver.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/SICKAG/sick_safevisionary_ros1.git
-  repository_archived: false
-  source_file: pages/sick_safevisionary_driver/revisions/00000004
-  subdirectory: sick_safevisionary_driver
-  tully2: ready
 sick_safevisionary_msgs:
   branch: main
   markdown_file: markdown_output/sick_safevisionary_msgs.md
@@ -2428,16 +2298,6 @@ simple_grasping:
   source_file: pages/simple_grasping/revisions/00000001
   subdirectory: ''
   tully2: ignored
-sound_play:
-  branch: master
-  markdown_file: markdown_output/sound_play.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/audio_common.git
-  repository_archived: false
-  source_file: pages/sound_play/revisions/00000060
-  subdirectory: sound_play
-  tully2: ready
 spacenav_node:
   branch: ros1
   markdown_file: markdown_output/spacenav_node.md
@@ -2488,16 +2348,6 @@ stag_ros:
   source_file: pages/stag_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-stage:
-  branch: release/noetic/stage
-  markdown_file: markdown_output/stage.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-gbp/stage-release.git
-  repository_archived: false
-  source_file: pages/stage/revisions/00000057
-  subdirectory: ''
-  tully2: ready
 static_transform_mux:
   branch: master
   markdown_file: markdown_output/static_transform_mux.md
@@ -2528,16 +2378,6 @@ swri_nodelet:
   source_file: pages/swri_nodelet/revisions/00000001
   subdirectory: swri_nodelet
   tully2: ignored
-teb_local_planner:
-  branch: noetic-devel
-  markdown_file: markdown_output/teb_local_planner.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/rst-tu-dortmund/teb_local_planner.git
-  repository_archived: false
-  source_file: pages/teb_local_planner/revisions/00000046
-  subdirectory: ''
-  tully2: ready
 teleop_legged_robots:
   branch: main
   markdown_file: markdown_output/teleop_legged_robots.md
@@ -2548,16 +2388,6 @@ teleop_legged_robots:
   source_file: pages/teleop_legged_robots/revisions/00000005
   subdirectory: ''
   tully2: ignored
-teleop_twist_joy:
-  branch: indigo-devel
-  markdown_file: markdown_output/teleop_twist_joy.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-teleop/teleop_twist_joy.git
-  repository_archived: false
-  source_file: pages/teleop_twist_joy/revisions/00000007
-  subdirectory: ''
-  tully2: ready
 teleop_twist_keyboard:
   branch: master
   markdown_file: markdown_output/teleop_twist_keyboard.md
@@ -2568,26 +2398,6 @@ teleop_twist_keyboard:
   source_file: pages/teleop_twist_keyboard/revisions/00000007
   subdirectory: ''
   tully2: ignored
-tf_remapper_cpp:
-  branch: master
-  markdown_file: markdown_output/tf_remapper_cpp.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/tradr-project/tf_remapper_cpp.git
-  repository_archived: false
-  source_file: pages/tf_remapper_cpp/revisions/00000004
-  subdirectory: ''
-  tully2: ready
-timed_roslaunch:
-  branch: noetic-devel
-  markdown_file: markdown_output/timed_roslaunch.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/Tiryoh/timed_roslaunch.git
-  repository_archived: false
-  source_file: pages/timed_roslaunch/revisions/00000006
-  subdirectory: ''
-  tully2: ready
 trajectory_tracker:
   branch: master
   markdown_file: markdown_output/trajectory_tracker.md
@@ -2608,16 +2418,6 @@ twist_controller:
   source_file: pages/twist_controller/revisions/00000001
   subdirectory: twist_controller
   tully2: ignored
-twist_mux:
-  branch: melodic-devel
-  markdown_file: markdown_output/twist_mux.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-teleop/twist_mux.git
-  repository_archived: false
-  source_file: pages/twist_mux/revisions/00000017
-  subdirectory: ''
-  tully2: ready
 twist_mux_msgs:
   branch: melodic-devel
   markdown_file: markdown_output/twist_mux_msgs.md
@@ -2638,26 +2438,6 @@ twist_recovery:
   source_file: pages/twist_recovery/revisions/00000001
   subdirectory: twist_recovery
   tully2: ignored
-um6:
-  branch: indigo-devel
-  markdown_file: markdown_output/um6.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/um6.git
-  repository_archived: false
-  source_file: pages/um6/revisions/00000010
-  subdirectory: ''
-  tully2: ready
-um7:
-  branch: indigo-devel
-  markdown_file: markdown_output/um7.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/um7.git
-  repository_archived: false
-  source_file: pages/um7/revisions/00000011
-  subdirectory: ''
-  tully2: ready
 ur_client_library:
   branch: master
   markdown_file: markdown_output/ur_client_library.md
@@ -2718,16 +2498,6 @@ urdf_tutorial:
   source_file: pages/urdf_tutorial/revisions/00000005
   subdirectory: ''
   tully2: ignored
-urdfdom_py:
-  branch: melodic-devel
-  markdown_file: markdown_output/urdfdom_py.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros/urdf_parser_py.git
-  repository_archived: false
-  source_file: pages/urdfdom_py/revisions/00000006
-  subdirectory: ''
-  tully2: ready
 urg_c:
   branch: master
   markdown_file: markdown_output/urg_c.md
@@ -2738,46 +2508,6 @@ urg_c:
   source_file: pages/urg_c/revisions/00000001
   subdirectory: ''
   tully2: ignored
-urg_node:
-  branch: kinetic-devel
-  markdown_file: markdown_output/urg_node.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/urg_node.git
-  repository_archived: false
-  source_file: pages/urg_node/revisions/00000010
-  subdirectory: ''
-  tully2: ready
-usb_cam:
-  branch: develop
-  markdown_file: markdown_output/usb_cam.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/usb_cam.git
-  repository_archived: false
-  source_file: pages/usb_cam/revisions/00000041
-  subdirectory: ''
-  tully2: ready
-video_stream_opencv:
-  branch: master
-  markdown_file: markdown_output/video_stream_opencv.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/video_stream_opencv.git
-  repository_archived: false
-  source_file: pages/video_stream_opencv/revisions/00000007
-  subdirectory: ''
-  tully2: ready
-view_controller_msgs:
-  branch: noetic-devel
-  markdown_file: markdown_output/view_controller_msgs.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-visualization/view_controller_msgs.git
-  repository_archived: false
-  source_file: pages/view_controller_msgs/revisions/00000002
-  subdirectory: ''
-  tully2: ready
 vision_msgs:
   branch: noetic-devel
   markdown_file: markdown_output/vision_msgs.md
@@ -2788,16 +2518,6 @@ vision_msgs:
   source_file: pages/vision_msgs/revisions/00000001
   subdirectory: ''
   tully2: ignored
-visp_auto_tracker:
-  branch: noetic-devel
-  markdown_file: markdown_output/visp_auto_tracker.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/lagadic/vision_visp.git
-  repository_archived: false
-  source_file: pages/visp_auto_tracker/revisions/00000010
-  subdirectory: visp_auto_tracker
-  tully2: ready
 visp_bridge:
   branch: noetic-devel
   markdown_file: markdown_output/visp_bridge.md
@@ -2808,36 +2528,6 @@ visp_bridge:
   source_file: pages/visp_bridge/revisions/00000010
   subdirectory: visp_bridge
   tully2: ignored
-visp_camera_calibration:
-  branch: noetic-devel
-  markdown_file: markdown_output/visp_camera_calibration.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/lagadic/vision_visp.git
-  repository_archived: false
-  source_file: pages/visp_camera_calibration/revisions/00000019
-  subdirectory: visp_camera_calibration
-  tully2: ready
-visp_hand2eye_calibration:
-  branch: noetic-devel
-  markdown_file: markdown_output/visp_hand2eye_calibration.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/lagadic/vision_visp.git
-  repository_archived: false
-  source_file: pages/visp_hand2eye_calibration/revisions/00000007
-  subdirectory: visp_hand2eye_calibration
-  tully2: ready
-visp_tracker:
-  branch: noetic-devel
-  markdown_file: markdown_output/visp_tracker.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/lagadic/vision_visp.git
-  repository_archived: false
-  source_file: pages/visp_tracker/revisions/00000046
-  subdirectory: visp_tracker
-  tully2: ready
 warehouse_ros:
   branch: kinetic-devel
   markdown_file: markdown_output/warehouse_ros.md
@@ -2868,56 +2558,6 @@ web_video_server:
   source_file: pages/web_video_server/revisions/00000009
   subdirectory: ''
   tully2: ready
-webots_ros:
-  branch: master
-  markdown_file: markdown_output/webots_ros.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/cyberbotics/webots_ros.git
-  repository_archived: false
-  source_file: pages/webots_ros/revisions/00000017
-  subdirectory: ''
-  tully2: ready
-wifi_ddwrt:
-  branch: noetic-devel
-  markdown_file: markdown_output/wifi_ddwrt.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/wifi_ddwrt.git
-  repository_archived: false
-  source_file: pages/wifi_ddwrt/revisions/00000018
-  subdirectory: ''
-  tully2: ready
-witmotion_ros:
-  branch: main
-  markdown_file: markdown_output/witmotion_ros.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ElettraSciComp/witmotion_IMU_ros.git
-  repository_archived: false
-  source_file: pages/witmotion_ros/revisions/00000060
-  subdirectory: ''
-  tully2: ready
-xacro:
-  branch: noetic-devel
-  markdown_file: markdown_output/xacro.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros/xacro.git
-  repository_archived: false
-  source_file: pages/xacro/revisions/00000087
-  subdirectory: ''
-  tully2: ready
-xsens_mti_driver:
-  branch: master
-  markdown_file: markdown_output/xsens_mti_driver.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/nobleo/xsens_mti_driver.git
-  repository_archived: false
-  source_file: pages/xsens_mti_driver/revisions/00000019
-  subdirectory: ''
-  tully2: ready
 ypspur:
   branch: master
   markdown_file: markdown_output/ypspur.md
@@ -2938,13 +2578,3 @@ ypspur_ros:
   source_file: pages/ypspur_ros/revisions/00000001
   subdirectory: ''
   tully2: ignored
-zbar_ros:
-  branch: melodic-devel
-  markdown_file: markdown_output/zbar_ros.md
-  package_xml_match: true
-  readme_exists: true
-  repository: https://github.com/ros-drivers/zbar_ros.git
-  repository_archived: false
-  source_file: pages/zbar_ros/revisions/00000007
-  subdirectory: ''
-  tully2: ready

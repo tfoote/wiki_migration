@@ -6195,6 +6195,105 @@ radar_msgs:
   subdirectory: ''
   submitted_branch: ros-wiki-migration-radar_msgs
   tully2: ready
+razor_imu_9dof:
+  action: append
+  attachments:
+  - doc/3DVisualizationGui.png
+  - doc/3DVisualizationGui2.png
+  - doc/Hard_and_Soft_Iron_Calibration_1a.png
+  - doc/Hard_and_Soft_Iron_Calibration_1b.png
+  - doc/Hard_and_Soft_Iron_Calibration_1c.png
+  - doc/Hard_and_Soft_Iron_Calibration_2a.png
+  - doc/Hard_and_Soft_Iron_Calibration_2b.png
+  - doc/Hard_and_Soft_Iron_Calibration_2c.png
+  - doc/Hard_and_Soft_Iron_Calibration_3a.png
+  - doc/Hard_and_Soft_Iron_Calibration_3b.png
+  - doc/Hard_and_Soft_Iron_Calibration_3c.png
+  - doc/Serial-Monitor.png
+  attachments_commit_sha: 66fb8808ebfaef6d22e2a0f58933c0e69649ba71
+  branch: indigo-devel
+  commit_sha: 594f2940736d8873da958a0d9578339ce7e887ac
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/razor_imu_9dof.git
+  markdown_file: markdown_output/razor_imu_9dof.md
+  package_xml_match: true
+  pr_url: https://github.com/ENSTABretagneRobotics/razor_imu_9dof/pull/65
+  readme_exists: true
+  repository: https://github.com/ENSTABretagneRobotics/razor_imu_9dof.git
+  repository_archived: false
+  source_file: pages/razor_imu_9dof/revisions/00000049
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-razor_imu_9dof
+  tully2: ready
+rc_hand_eye_calibration_client:
+  action: append
+  branch: master
+  commit_sha: 346afa359434d4adb0af4ef857037cf0596e61af
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rc_visard_ros.git
+  markdown_file: markdown_output/rc_hand_eye_calibration_client.md
+  package_xml_match: true
+  pr_url: https://github.com/roboception/rc_visard_ros/pull/19
+  readme_exists: true
+  repository: https://github.com/roboception/rc_visard_ros.git
+  repository_archived: false
+  source_file: pages/rc_hand_eye_calibration_client/revisions/00000011
+  source_queue: extend_pages.yaml
+  subdirectory: rc_hand_eye_calibration_client
+  submitted_branch: ros-wiki-migration-rc_hand_eye_calibration_client
+  tully2: ready
+rc_pick_client:
+  action: append
+  branch: master
+  commit_sha: a24be57d898909b2db4fc80497eb766d282654ca
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rc_visard_ros.git
+  markdown_file: markdown_output/rc_pick_client.md
+  package_xml_match: true
+  pr_url: https://github.com/roboception/rc_visard_ros/pull/20
+  readme_exists: true
+  repository: https://github.com/roboception/rc_visard_ros.git
+  repository_archived: false
+  source_file: pages/rc_pick_client/revisions/00000021
+  source_queue: extend_pages.yaml
+  subdirectory: rc_pick_client
+  submitted_branch: ros-wiki-migration-rc_pick_client
+  tully2: ready
+rc_tagdetect_client:
+  action: append
+  branch: master
+  commit_sha: af98ac34f0aa83084fd80a0c00a5710885c9d28a
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rc_visard_ros.git
+  markdown_file: markdown_output/rc_tagdetect_client.md
+  package_xml_match: true
+  pr_url: https://github.com/roboception/rc_visard_ros/pull/21
+  readme_exists: true
+  repository: https://github.com/roboception/rc_visard_ros.git
+  repository_archived: false
+  source_file: pages/rc_tagdetect_client/revisions/00000010
+  source_queue: extend_pages.yaml
+  subdirectory: rc_tagdetect_client
+  submitted_branch: ros-wiki-migration-rc_tagdetect_client
+  tully2: ready
+realtime_tools:
+  action: append
+  branch: melodic-devel
+  commit_sha: e132b4b748d15569960bea29b69dd5a284ef72c8
+  default_action: append
+  default_branch: master
+  default_branch_pr_url: https://github.com/ros-controls/realtime_tools/pull/673
+  default_commit_sha: 9f546f9d60df96b64543d1fa049f965803d16390
+  default_submitted_branch: ros-wiki-migration-realtime_tools-master
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/realtime_tools.git
+  markdown_file: markdown_output/realtime_tools.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-controls/realtime_tools/pull/672
+  readme_exists: true
+  repository: https://github.com/ros-controls/realtime_tools.git
+  repository_archived: false
+  source_file: pages/realtime_tools/revisions/00000029
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-realtime_tools
+  tully2: ready
 resource_retriever:
   action: create
   branch: noetic-devel
@@ -6301,6 +6400,27 @@ robot_controllers_interface:
   subdirectory: robot_controllers_interface
   submitted_branch: ros-wiki-migration-robot_controllers_interface
   tully2: ready
+robot_localization:
+  action: append
+  branch: noetic-devel
+  commit_sha: 2074408dd8f94bfb06dd56d0fa375251d01f2292
+  default_action: append
+  default_branch: rolling-devel
+  default_branch_pr_url: https://github.com/cra-ros-pkg/robot_localization/pull/996
+  default_commit_sha: cb7949f139ab32d19e0689fceaaa7673324f3d21
+  default_submitted_branch: ros-wiki-migration-robot_localization-rolling-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/robot_localization.git
+  markdown_file: markdown_output/robot_localization.md
+  package_xml_match: true
+  pr_url: https://github.com/cra-ros-pkg/robot_localization/pull/995
+  readme_exists: true
+  repository: https://github.com/cra-ros-pkg/robot_localization.git
+  repository_archived: false
+  source_file: pages/robot_localization/revisions/00000137
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-robot_localization
+  tully2: ready
 robot_mechanism_controllers:
   action: create
   attachments:
@@ -6320,6 +6440,25 @@ robot_mechanism_controllers:
   source_queue: export_pages.yaml
   subdirectory: robot_mechanism_controllers
   submitted_branch: ros-wiki-migration-robot_mechanism_controllers
+  tully2: ready
+robot_pose_ekf:
+  action: append
+  attachments:
+  - doc/robot_pose_ekf.png
+  attachments_commit_sha: 2a35cde693f93fe6bed08fceb4cddc412c5bf7f7
+  branch: master
+  commit_sha: 3a63858124f34401a8a7bd2163e8ae80431e7de7
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/robot_pose_ekf.git
+  markdown_file: markdown_output/robot_pose_ekf.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-planning/robot_pose_ekf/pull/25
+  readme_exists: true
+  repository: https://github.com/ros-planning/robot_pose_ekf.git
+  repository_archived: false
+  source_file: pages/robot_pose_ekf/revisions/00000081
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-robot_pose_ekf
   tully2: ready
 robot_state_publisher:
   action: create
@@ -6476,6 +6615,38 @@ roscpp_tutorials:
   subdirectory: roscpp_tutorials
   submitted_branch: ros-wiki-migration-roscpp_tutorials
   tully2: ready
+rosdoc_lite:
+  action: append
+  branch: master
+  commit_sha: f35f288b7c6340d647ee57e9c483a6940c65818f
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rosdoc_lite.git
+  markdown_file: markdown_output/rosdoc_lite.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-infrastructure/rosdoc_lite/pull/110
+  readme_exists: true
+  repository: https://github.com/ros-infrastructure/rosdoc_lite.git
+  repository_archived: false
+  source_file: pages/rosdoc_lite/revisions/00000026
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-rosdoc_lite
+  tully2: ready
+roslint:
+  action: append
+  branch: master
+  commit_sha: 507851248f7f0f6b6fba2e69c36b932db63c669d
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/roslint.git
+  markdown_file: markdown_output/roslint.md
+  package_xml_match: true
+  pr_url: https://github.com/ros/roslint/pull/92
+  readme_exists: true
+  repository: https://github.com/ros/roslint.git
+  repository_archived: false
+  source_file: pages/roslint/revisions/00000024
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-roslint
+  tully2: ready
 rosmon:
   action: create
   attachments:
@@ -6616,6 +6787,26 @@ rosserial_embeddedlinux:
   source_queue: export_pages.yaml
   subdirectory: rosserial_embeddedlinux
   submitted_branch: ros-wiki-migration-rosserial_embeddedlinux
+  tully2: ready
+rosserial_mbed:
+  action: append
+  attachments:
+  - rosserial_mbed/doc/RXPlot.jpg
+  - rosserial_mbed/doc/debounce.png
+  attachments_commit_sha: bdf7ad8c8f80285cf0981f5bce8169ebfbbb30dd
+  branch: noetic-devel
+  commit_sha: 7a966abe01fb4b8a9fa34aaf2ed0b9574f86e03d
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rosserial.git
+  markdown_file: markdown_output/rosserial_mbed.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/rosserial/pull/642
+  readme_exists: true
+  repository: https://github.com/ros-drivers/rosserial.git
+  repository_archived: false
+  source_file: pages/rosserial_mbed/revisions/00000002
+  source_queue: extend_pages.yaml
+  subdirectory: rosserial_mbed
+  submitted_branch: ros-wiki-migration-rosserial_mbed
   tully2: ready
 rosserial_python:
   action: create
@@ -6839,6 +7030,32 @@ rqt_dep:
   source_queue: export_pages.yaml
   subdirectory: ''
   submitted_branch: ros-wiki-migration-rqt_dep
+  tully2: ready
+rqt_ez_publisher:
+  action: append
+  attachments:
+  - doc/cmd_vel_with_caption.png
+  - doc/joint_states_with_caption.png
+  - doc/mix.png
+  attachments_commit_sha: a9fba2902fdd979e8eacc7a65688a76f307243d2
+  branch: noetic-devel
+  commit_sha: e2c5e6dec669a2326c803d86b0e23c8242cedee4
+  default_action: append
+  default_branch: melodic-devel
+  default_branch_pr_url: https://github.com/OTL/rqt_ez_publisher/pull/38
+  default_commit_sha: 20966b129ca8b54bb4d8780a4285495a8607c80c
+  default_submitted_branch: ros-wiki-migration-rqt_ez_publisher-melodic-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rqt_ez_publisher.git
+  markdown_file: markdown_output/rqt_ez_publisher.md
+  package_xml_match: true
+  pr_url: https://github.com/OTL/rqt_ez_publisher/pull/37
+  readme_exists: true
+  repository: https://github.com/OTL/rqt_ez_publisher.git
+  repository_archived: false
+  source_file: pages/rqt_ez_publisher/revisions/00000015
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-rqt_ez_publisher
   tully2: ready
 rqt_graph:
   action: create
@@ -7256,6 +7473,105 @@ rtabmap_sync:
   subdirectory: rtabmap_sync
   submitted_branch: ros-wiki-migration-rtabmap_sync
   tully2: ready
+rviz:
+  action: append
+  attachments:
+  - doc/6dof.png
+  - doc/6dof2.png
+  - doc/ArrowMarker.png
+  - doc/Axes.png
+  - doc/BillboardSpheres.png
+  - doc/Billboards.png
+  - doc/Boxes.png
+  - doc/Camera.png
+  - doc/CubeListMarker.png
+  - doc/CubeMarker.png
+  - doc/CylinderMarker.png
+  - doc/Effort.png
+  - doc/Grid.png
+  - doc/GridCells.png
+  - doc/LaserScan.png
+  - doc/LineListMarker.png
+  - doc/LineStripMarker.png
+  - doc/Map.png
+  - doc/Markers.png
+  - doc/Odometry.png
+  - doc/Path.png
+  - doc/Point.png
+  - doc/PointCloud.png
+  - doc/Points.png
+  - doc/PointsMarker.png
+  - doc/Polygon.png
+  - doc/Pose.png
+  - doc/PoseArray.png
+  - doc/RangeDisplay.png
+  - doc/RobotModel.png
+  - doc/SphereListMarker.png
+  - doc/SphereMarker.png
+  - doc/TF.png
+  - doc/Wrench.png
+  - doc/add_display_button.png
+  - doc/basic_controls.png
+  - doc/basic_shapes_tutorial.png
+  - doc/camera_types.png
+  - doc/chess_piece.png
+  - doc/cube.png
+  - doc/display_properties_example.png
+  - doc/displays_with_all_statuses.png
+  - doc/focal_point.png
+  - doc/global_configs.png
+  - doc/im_tutorials.png
+  - doc/initial_startup.png
+  - doc/interactive_marker_architecture.png
+  - doc/interactive_marker_structure.png
+  - doc/local_configs.png
+  - doc/manage_plugins.png
+  - doc/menu.png
+  - doc/mesh_resource_marker.png
+  - doc/move_display.png
+  - doc/move_rotate_3D.png
+  - doc/new_display_dialog.png
+  - doc/pan_tilt.png
+  - doc/points_and_lines_marker_tutorial.png
+  - doc/pong.png
+  - doc/pose_array_arrows.png
+  - doc/pose_array_axes.png
+  - doc/quadrocopter.png
+  - doc/random_dof.png
+  - doc/recent_configs.png
+  - doc/rviz_DisplayTypes_InteractiveMarker_basic_controls.png
+  - 'doc/rviz_Tutorials_Interactive Markers: Writing a Simple Interactive Marker Server_simple_marker.png'
+  - doc/selection_highlight.png
+  - doc/selection_selected.png
+  - doc/set_goal.png
+  - doc/set_pose.png
+  - doc/simple_marker.png
+  - doc/text_view_facing_marker.png
+  - doc/time.png
+  - doc/triangle_list_marker.png
+  - doc/unloaded_plugin.png
+  - doc/view_facing.png
+  - doc/views.png
+  attachments_commit_sha: 5badbaf901c06a3f2711fa654c0dc169a2fb97e7
+  branch: noetic-devel
+  commit_sha: fc4827655610a06817a20a63328f3a22140fa2dc
+  default_action: append
+  default_branch: main
+  default_branch_pr_url: https://github.com/ros-visualization/rviz/pull/1873
+  default_commit_sha: cb0d64a7b6923a2f973a1aecb65d292430405b4a
+  default_submitted_branch: ros-wiki-migration-rviz-main
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/rviz.git
+  markdown_file: markdown_output/rviz.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-visualization/rviz/pull/1872
+  readme_exists: true
+  repository: https://github.com/ros-visualization/rviz.git
+  repository_archived: false
+  source_file: pages/rviz/revisions/00000080
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-rviz
+  tully2: ready
 rviz_imu_plugin:
   action: create
   attachments:
@@ -7401,6 +7717,22 @@ semantic_point_annotator:
   source_queue: export_pages.yaml
   subdirectory: semantic_point_annotator
   submitted_branch: ros-wiki-migration-semantic_point_annotator
+  tully2: ready
+sick_safevisionary_driver:
+  action: append
+  branch: main
+  commit_sha: 287cb274944cea86f7a933100f990dfdbd0989fb
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/sick_safevisionary_ros1.git
+  markdown_file: markdown_output/sick_safevisionary_driver.md
+  package_xml_match: true
+  pr_url: https://github.com/SICKAG/sick_safevisionary_ros1/pull/6
+  readme_exists: true
+  repository: https://github.com/SICKAG/sick_safevisionary_ros1.git
+  repository_archived: false
+  source_file: pages/sick_safevisionary_driver/revisions/00000004
+  source_queue: extend_pages.yaml
+  subdirectory: sick_safevisionary_driver
+  submitted_branch: ros-wiki-migration-sick_safevisionary_driver
   tully2: ready
 simple_message:
   action: create
@@ -7624,6 +7956,27 @@ sophus:
   subdirectory: ''
   submitted_branch: ros-wiki-migration-sophus
   tully2: ready
+sound_play:
+  action: append
+  branch: master
+  commit_sha: a49d78ac08a907052a9d5c223a10d096a25ff814
+  default_action: append
+  default_branch: ros2
+  default_branch_pr_url: https://github.com/ros-drivers/audio_common/pull/295
+  default_commit_sha: 16ed69d69b3258c1c5e8a680f07da189b2b25ccf
+  default_submitted_branch: ros-wiki-migration-sound_play-ros2
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/audio_common.git
+  markdown_file: markdown_output/sound_play.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/audio_common/pull/294
+  readme_exists: true
+  repository: https://github.com/ros-drivers/audio_common.git
+  repository_archived: false
+  source_file: pages/sound_play/revisions/00000060
+  source_queue: extend_pages.yaml
+  subdirectory: sound_play
+  submitted_branch: ros-wiki-migration-sound_play
+  tully2: ready
 spinnaker_camera_driver:
   action: create
   branch: noetic-devel
@@ -7644,6 +7997,27 @@ spinnaker_camera_driver:
   source_queue: export_pages.yaml
   subdirectory: spinnaker_camera_driver
   submitted_branch: ros-wiki-migration-spinnaker_camera_driver
+  tully2: ready
+stage:
+  action: append
+  branch: release/noetic/stage
+  commit_sha: 101be47f67266b6d840618e25c5aa1da1e446deb
+  default_action: append
+  default_branch: master
+  default_branch_pr_url: https://github.com/ros-gbp/stage-release/pull/15
+  default_commit_sha: fc7089e5c8cf40030a649932bba15d9be0dcc177
+  default_submitted_branch: ros-wiki-migration-stage-master
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/stage-release.git
+  markdown_file: markdown_output/stage.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-gbp/stage-release/pull/14
+  readme_exists: true
+  repository: https://github.com/ros-gbp/stage-release.git
+  repository_archived: false
+  source_file: pages/stage/revisions/00000057
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-stage
   tully2: ready
 stage_ros:
   action: create
@@ -7708,6 +8082,66 @@ stereo_image_proc:
   subdirectory: stereo_image_proc
   submitted_branch: ros-wiki-migration-stereo_image_proc
   tully2: ready
+teb_local_planner:
+  action: append
+  attachments:
+  - doc/car-like-robot.png
+  - doc/dyn_obst_corridor.png
+  - doc/dyn_obst_costmap_conversion.png
+  - doc/dynamic_obstacle_rviz_activated.png
+  - doc/dynamic_obstacle_rviz_deactivated.png
+  - doc/dynamic_obstacle_rviz_z_scaled.png
+  - doc/dynamic_obstacle_rviz_z_scaled2.png
+  - doc/line_model.png
+  - doc/local_minimum_two_obstacles.png
+  - doc/obstacle_soft_constraint.png
+  - doc/robot_obstacle_distance_too_high.jpg
+  - doc/robot_traj_obst.png
+  - doc/rviz_custom_obstacles_teb.png
+  - doc/rviz_homotopy_via_points.png
+  - doc/rviz_multi_teb.png
+  - doc/rviz_multi_teb2.png
+  - doc/rviz_navigation_with_via_points2.png
+  - doc/rviz_single_teb.png
+  - doc/rviz_single_teb2.png
+  - doc/rviz_via_points_weight_1.png
+  - doc/rviz_via_points_weight_10.png
+  - doc/teb_global_plan_forward_mode.png
+  - doc/teb_global_plan_interpolate_mode.png
+  - doc/teb_reconfigure.png
+  - doc/test_optim_node_inspect_velocity.png
+  - doc/two_circles_model.png
+  attachments_commit_sha: 9646010f0c0d1f13a4446441ddbb731d71bfaabd
+  branch: noetic-devel
+  commit_sha: dfb415aad067f4b5e0420c1a92602a4668386243
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/teb_local_planner.git
+  markdown_file: markdown_output/teb_local_planner.md
+  package_xml_match: true
+  pr_url: https://github.com/rst-tu-dortmund/teb_local_planner/pull/443
+  readme_exists: true
+  repository: https://github.com/rst-tu-dortmund/teb_local_planner.git
+  repository_archived: false
+  source_file: pages/teb_local_planner/revisions/00000046
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-teb_local_planner
+  tully2: ready
+teleop_twist_joy:
+  action: append
+  branch: indigo-devel
+  commit_sha: 3494f86c4e074784e7a8c4de685c13f5eb6ca9fe
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/teleop_twist_joy.git
+  markdown_file: markdown_output/teleop_twist_joy.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-teleop/teleop_twist_joy/pull/48
+  readme_exists: true
+  repository: https://github.com/ros-teleop/teleop_twist_joy.git
+  repository_archived: false
+  source_file: pages/teleop_twist_joy/revisions/00000007
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-teleop_twist_joy
+  tully2: ready
 test_diagnostic_aggregator:
   action: create
   branch: noetic-devel
@@ -7729,6 +8163,22 @@ test_diagnostic_aggregator:
   subdirectory: test_diagnostic_aggregator
   submitted_branch: ros-wiki-migration-test_diagnostic_aggregator
   tully2: ready
+tf_remapper_cpp:
+  action: append
+  branch: master
+  commit_sha: b4b72f8b66cf3b27bb6a6993b781e07fec9ee533
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/tf_remapper_cpp.git
+  markdown_file: markdown_output/tf_remapper_cpp.md
+  package_xml_match: true
+  pr_url: https://github.com/tradr-project/tf_remapper_cpp/pull/2
+  readme_exists: true
+  repository: https://github.com/tradr-project/tf_remapper_cpp.git
+  repository_archived: false
+  source_file: pages/tf_remapper_cpp/revisions/00000004
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-tf_remapper_cpp
+  tully2: ready
 theora_image_transport:
   action: create
   branch: noetic-devel
@@ -7749,6 +8199,22 @@ theora_image_transport:
   source_queue: export_pages.yaml
   subdirectory: theora_image_transport
   submitted_branch: ros-wiki-migration-theora_image_transport
+  tully2: ready
+timed_roslaunch:
+  action: append
+  branch: noetic-devel
+  commit_sha: 1904d6d02b9d5637df83121d91965525cc8d01a4
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/timed_roslaunch.git
+  markdown_file: markdown_output/timed_roslaunch.md
+  package_xml_match: true
+  pr_url: https://github.com/Tiryoh/timed_roslaunch/pull/1
+  readme_exists: true
+  repository: https://github.com/Tiryoh/timed_roslaunch.git
+  repository_archived: false
+  source_file: pages/timed_roslaunch/revisions/00000006
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-timed_roslaunch
   tully2: ready
 timestamp_tools:
   action: create
@@ -7846,6 +8312,69 @@ turtlesim:
   subdirectory: turtlesim
   submitted_branch: ros-wiki-migration-turtlesim
   tully2: ready
+twist_mux:
+  action: append
+  attachments:
+  - doc/twist_mux_diagram.png
+  - doc/twist_mux_plot_01.png
+  attachments_commit_sha: 490956672e7c3517ffb1183c3a4df81e5f19181e
+  branch: melodic-devel
+  commit_sha: f5cbbf17dedb2665f0438b9f2a3ebbbfe252cf17
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/ros-teleop/twist_mux/pull/71
+  default_commit_sha: 394d0bd1264eb292dbbf04ea4c30e67ae6836e26
+  default_submitted_branch: ros-wiki-migration-twist_mux-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/twist_mux.git
+  markdown_file: markdown_output/twist_mux.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-teleop/twist_mux/pull/70
+  readme_exists: true
+  repository: https://github.com/ros-teleop/twist_mux.git
+  repository_archived: false
+  source_file: pages/twist_mux/revisions/00000017
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-twist_mux
+  tully2: ready
+um6:
+  action: append
+  attachments:
+  - doc/um6.jpg
+  attachments_commit_sha: b9e74900983c0a10a5397ff6b623f81b4aff6ff7
+  branch: indigo-devel
+  commit_sha: 0d195b17941242ca16e85fa9e34d66f3616f1230
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/um6.git
+  markdown_file: markdown_output/um6.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/um6/pull/24
+  readme_exists: true
+  repository: https://github.com/ros-drivers/um6.git
+  repository_archived: false
+  source_file: pages/um6/revisions/00000010
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-um6
+  tully2: ready
+um7:
+  action: append
+  attachments:
+  - doc/orientB.jpg
+  attachments_commit_sha: 28691d6fb793bdec4facf819b659a457d129c635
+  branch: indigo-devel
+  commit_sha: 897e6dd62b8e24ed32c3f9a210bae4fcfc801aea
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/um7.git
+  markdown_file: markdown_output/um7.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/um7/pull/34
+  readme_exists: true
+  repository: https://github.com/ros-drivers/um7.git
+  repository_archived: false
+  source_file: pages/um7/revisions/00000011
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-um7
+  tully2: ready
 ur10_moveit_config:
   action: create
   branch: noetic-devel
@@ -7877,6 +8406,72 @@ ur3_moveit_config:
   source_queue: export_pages.yaml
   subdirectory: ur3_moveit_config
   submitted_branch: ros-wiki-migration-ur3_moveit_config
+  tully2: ready
+urdfdom_py:
+  action: append
+  branch: melodic-devel
+  commit_sha: 05c4ca74a0e1b78d4ed432088bba1bfe8c03162c
+  default_action: append
+  default_branch: ros2
+  default_branch_pr_url: https://github.com/ros/urdf_parser_py/pull/99
+  default_commit_sha: 2d28faed01802075459c37aad7b61ba1ab5a53fb
+  default_submitted_branch: ros-wiki-migration-urdfdom_py-ros2
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/urdf_parser_py.git
+  markdown_file: markdown_output/urdfdom_py.md
+  package_xml_match: true
+  pr_url: https://github.com/ros/urdf_parser_py/pull/98
+  readme_exists: true
+  repository: https://github.com/ros/urdf_parser_py.git
+  repository_archived: false
+  source_file: pages/urdfdom_py/revisions/00000006
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-urdfdom_py
+  tully2: ready
+urg_node:
+  action: append
+  attachments:
+  - doc/hokuyo.jpg
+  attachments_commit_sha: 3eb4d0b39e00b9b3ab4a770f15775a7d9eb6e834
+  branch: kinetic-devel
+  commit_sha: c6bb14c9c8b8013bc488d6cf56e79baba71ee5af
+  default_action: append
+  default_branch: ros2-devel
+  default_branch_pr_url: https://github.com/ros-drivers/urg_node/pull/124
+  default_commit_sha: e08c871041c9df2a2a68f150a6036c89b0a8809d
+  default_submitted_branch: ros-wiki-migration-urg_node-ros2-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/urg_node.git
+  markdown_file: markdown_output/urg_node.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/urg_node/pull/123
+  readme_exists: true
+  repository: https://github.com/ros-drivers/urg_node.git
+  repository_archived: false
+  source_file: pages/urg_node/revisions/00000010
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-urg_node
+  tully2: ready
+usb_cam:
+  action: append
+  branch: develop
+  commit_sha: 0506438f973af7eff2f355cac89fbbd0a84f167c
+  default_action: append
+  default_branch: main
+  default_branch_pr_url: https://github.com/ros-drivers/usb_cam/pull/399
+  default_commit_sha: f4d4ba4a7236c06b134b27dcd7cddd1c6d394b70
+  default_submitted_branch: ros-wiki-migration-usb_cam-main
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/usb_cam.git
+  markdown_file: markdown_output/usb_cam.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/usb_cam/pull/398
+  readme_exists: true
+  repository: https://github.com/ros-drivers/usb_cam.git
+  repository_archived: false
+  source_file: pages/usb_cam/revisions/00000041
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-usb_cam
   tully2: ready
 usb_cam_hardware:
   action: create
@@ -7956,6 +8551,156 @@ velodyne_pointcloud:
   source_queue: export_pages.yaml
   subdirectory: velodyne_pointcloud
   submitted_branch: ros-wiki-migration-velodyne_pointcloud
+  tully2: ready
+video_stream_opencv:
+  action: append
+  attachments:
+  - doc/screenshot_usage.png
+  attachments_commit_sha: 17319ed0fd4f57b7dfa652e5742cb28482daf98f
+  branch: master
+  commit_sha: 59eca94de990ff406cb36e19404c829ff21fde3e
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/video_stream_opencv.git
+  markdown_file: markdown_output/video_stream_opencv.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/video_stream_opencv/pull/123
+  readme_exists: true
+  repository: https://github.com/ros-drivers/video_stream_opencv.git
+  repository_archived: false
+  source_file: pages/video_stream_opencv/revisions/00000007
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-video_stream_opencv
+  tully2: ready
+view_controller_msgs:
+  action: append
+  branch: noetic-devel
+  commit_sha: 7f87ef7a53255c20f052668a601a5159a923e0e7
+  default_action: append
+  default_branch: lunar-devel
+  default_branch_pr_url: https://github.com/ros-visualization/view_controller_msgs/pull/12
+  default_commit_sha: 7a6259bf10e8b35f5a25a9174ad4505cd1186464
+  default_submitted_branch: ros-wiki-migration-view_controller_msgs-lunar-devel
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/view_controller_msgs.git
+  markdown_file: markdown_output/view_controller_msgs.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-visualization/view_controller_msgs/pull/11
+  readme_exists: true
+  repository: https://github.com/ros-visualization/view_controller_msgs.git
+  repository_archived: false
+  source_file: pages/view_controller_msgs/revisions/00000002
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-view_controller_msgs
+  tully2: ready
+visp_auto_tracker:
+  action: append
+  attachments:
+  - visp_auto_tracker/doc/template-flash-code-small.png
+  - visp_auto_tracker/doc/template-qr-code-small.png
+  - visp_auto_tracker/doc/tracker_viewer-small.png
+  attachments_commit_sha: 4ac01bceea44dd449e95f192ca7d6da931420f04
+  branch: noetic-devel
+  commit_sha: e50d4926ee1bf6adc5751b6848ea3ef16e067c62
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/lagadic/vision_visp/pull/161
+  default_commit_sha: dd18e100f863d6f1ccb0e0c819b8584ca5c08c43
+  default_submitted_branch: ros-wiki-migration-visp_auto_tracker-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/vision_visp.git
+  markdown_file: markdown_output/visp_auto_tracker.md
+  package_xml_match: true
+  pr_url: https://github.com/lagadic/vision_visp/pull/160
+  readme_exists: true
+  repository: https://github.com/lagadic/vision_visp.git
+  repository_archived: false
+  source_file: pages/visp_auto_tracker/revisions/00000010
+  source_queue: extend_pages.yaml
+  subdirectory: visp_auto_tracker
+  submitted_branch: ros-wiki-migration-visp_auto_tracker
+  tully2: ready
+visp_camera_calibration:
+  action: append
+  attachments:
+  - visp_camera_calibration/doc/calib-live-firewire.launch
+  - visp_camera_calibration/doc/calib.png
+  - visp_camera_calibration/doc/calib_click_points_solo.png
+  - visp_camera_calibration/doc/calib_detected_projected_solo.png
+  - visp_camera_calibration/doc/calib_detection.png
+  - visp_camera_calibration/doc/calib_start_select.png
+  - visp_camera_calibration/doc/calib_windows.png
+  - visp_camera_calibration/doc/grid2d.pdf
+  - visp_camera_calibration/doc/waiting_to_stop.png
+  attachments_commit_sha: 490604f434034ad32ca42f0d7764a9ff400ae588
+  branch: noetic-devel
+  commit_sha: e2ddbf5e452ae9017d4851c1d3883a41a6af7b65
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/lagadic/vision_visp/pull/163
+  default_commit_sha: 69617fc29a792f9fb1864f2f5405a45fd872b604
+  default_submitted_branch: ros-wiki-migration-visp_camera_calibration-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/vision_visp.git
+  markdown_file: markdown_output/visp_camera_calibration.md
+  package_xml_match: true
+  pr_url: https://github.com/lagadic/vision_visp/pull/162
+  readme_exists: true
+  repository: https://github.com/lagadic/vision_visp.git
+  repository_archived: false
+  source_file: pages/visp_camera_calibration/revisions/00000019
+  source_queue: extend_pages.yaml
+  subdirectory: visp_camera_calibration
+  submitted_branch: ros-wiki-migration-visp_camera_calibration
+  tully2: ready
+visp_hand2eye_calibration:
+  action: append
+  attachments:
+  - visp_hand2eye_calibration/doc/calibrations.png
+  attachments_commit_sha: 37c96d89f9e1d1054c0675e04b5be6cb61829609
+  branch: noetic-devel
+  commit_sha: 0a83bffb8e0db6c8a37a4f69e5c3c7860e6c0ac9
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/lagadic/vision_visp/pull/165
+  default_commit_sha: dc451465a5923914c28cbac8384f81fe0ff26824
+  default_submitted_branch: ros-wiki-migration-visp_hand2eye_calibration-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/vision_visp.git
+  markdown_file: markdown_output/visp_hand2eye_calibration.md
+  package_xml_match: true
+  pr_url: https://github.com/lagadic/vision_visp/pull/164
+  readme_exists: true
+  repository: https://github.com/lagadic/vision_visp.git
+  repository_archived: false
+  source_file: pages/visp_hand2eye_calibration/revisions/00000007
+  source_queue: extend_pages.yaml
+  subdirectory: visp_hand2eye_calibration
+  submitted_branch: ros-wiki-migration-visp_hand2eye_calibration
+  tully2: ready
+visp_tracker:
+  action: append
+  attachments:
+  - visp_tracker/doc/visp-box-tracking.png
+  - visp_tracker/doc/visp-tracker-reconfigure-gui.png
+  - visp_tracker/doc/visp-tracking-init.png
+  - visp_tracker/doc/visp-tracking-start.png
+  - visp_tracker/doc/visp_tracker_Tutorials_Getting started_visp-box-tracking.png
+  attachments_commit_sha: df23deaf05309763195bfd5139407ef1764a7075
+  branch: noetic-devel
+  commit_sha: 2e291d5f37895f37e12c8d5fb2cd413f862c521e
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/lagadic/vision_visp/pull/167
+  default_commit_sha: d9faa26d6020aea32eee98c400afea437b919ee8
+  default_submitted_branch: ros-wiki-migration-visp_tracker-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/vision_visp.git
+  markdown_file: markdown_output/visp_tracker.md
+  package_xml_match: true
+  pr_url: https://github.com/lagadic/vision_visp/pull/166
+  readme_exists: true
+  repository: https://github.com/lagadic/vision_visp.git
+  repository_archived: false
+  source_file: pages/visp_tracker/revisions/00000046
+  source_queue: extend_pages.yaml
+  subdirectory: visp_tracker
+  submitted_branch: ros-wiki-migration-visp_tracker
   tully2: ready
 vrpn_client_ros:
   action: create
@@ -8061,6 +8806,29 @@ warthog_viz:
   subdirectory: warthog_viz
   submitted_branch: ros-wiki-migration-warthog_viz
   tully2: ready
+webots_ros:
+  action: append
+  attachments:
+  - doc/e-puck_line.png
+  - doc/keyboard_teleop.png
+  - doc/opendr_eu.png
+  - doc/opendr_logo.png
+  - doc/pioneer3at.png
+  attachments_commit_sha: 5e6d517688f22932fed8f2ab9a3db1d805b34abf
+  branch: master
+  commit_sha: f84bcc6515ff1395d1a992593217c8f762ee1d73
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/webots_ros.git
+  markdown_file: markdown_output/webots_ros.md
+  package_xml_match: true
+  pr_url: https://github.com/cyberbotics/webots_ros/pull/154
+  readme_exists: true
+  repository: https://github.com/cyberbotics/webots_ros.git
+  repository_archived: false
+  source_file: pages/webots_ros/revisions/00000017
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-webots_ros
+  tully2: ready
 wge100_camera:
   action: create
   branch: noetic-devel
@@ -8103,6 +8871,22 @@ wge100_camera_firmware:
   subdirectory: wge100_camera_firmware
   submitted_branch: ros-wiki-migration-wge100_camera_firmware
   tully2: ready
+wifi_ddwrt:
+  action: append
+  branch: noetic-devel
+  commit_sha: b80521d02f32c55ba583b798376fea9366e3f284
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/wifi_ddwrt.git
+  markdown_file: markdown_output/wifi_ddwrt.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/wifi_ddwrt/pull/18
+  readme_exists: true
+  repository: https://github.com/ros-drivers/wifi_ddwrt.git
+  repository_archived: false
+  source_file: pages/wifi_ddwrt/revisions/00000018
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-wifi_ddwrt
+  tully2: ready
 willow_maps:
   action: create
   branch: kinetic-devel
@@ -8119,6 +8903,25 @@ willow_maps:
   subdirectory: ''
   submitted_branch: ros-wiki-migration-willow_maps
   tully2: ready
+witmotion_ros:
+  action: append
+  attachments:
+  - doc/witmotion.jpg
+  attachments_commit_sha: 46ff97b5cd5284d642d64f30364a9ec5e5d0c2ef
+  branch: main
+  commit_sha: 706e9d2c1ac053b51de205c3fef3b901b0b60018
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/witmotion_IMU_ros.git
+  markdown_file: markdown_output/witmotion_ros.md
+  package_xml_match: true
+  pr_url: https://github.com/ElettraSciComp/witmotion_IMU_ros/pull/53
+  readme_exists: true
+  repository: https://github.com/ElettraSciComp/witmotion_IMU_ros.git
+  repository_archived: false
+  source_file: pages/witmotion_ros/revisions/00000060
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-witmotion_ros
+  tully2: ready
 ws281x:
   action: create
   branch: master
@@ -8134,6 +8937,27 @@ ws281x:
   source_queue: export_pages.yaml
   subdirectory: ws281x
   submitted_branch: ros-wiki-migration-ws281x
+  tully2: ready
+xacro:
+  action: append
+  branch: noetic-devel
+  commit_sha: 15ac1cb04cb911a48a5489515a4d2913e0a4c36c
+  default_action: append
+  default_branch: ros2
+  default_branch_pr_url: https://github.com/ros/xacro/pull/414
+  default_commit_sha: bd770de11fde0d0eae44cc27d2517a6a24cecc82
+  default_submitted_branch: ros-wiki-migration-xacro-ros2
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/xacro.git
+  markdown_file: markdown_output/xacro.md
+  package_xml_match: true
+  pr_url: https://github.com/ros/xacro/pull/413
+  readme_exists: true
+  repository: https://github.com/ros/xacro.git
+  repository_archived: false
+  source_file: pages/xacro/revisions/00000087
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-xacro
   tully2: ready
 xpp:
   action: create
@@ -8202,4 +9026,41 @@ xpp_states:
   source_queue: export_pages.yaml
   subdirectory: xpp_states
   submitted_branch: ros-wiki-migration-xpp_states
+  tully2: ready
+xsens_mti_driver:
+  action: append
+  branch: master
+  commit_sha: 87794085bdea2e2c01082937bc823417d107b754
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/xsens_mti_driver.git
+  markdown_file: markdown_output/xsens_mti_driver.md
+  package_xml_match: true
+  pr_url: https://github.com/nobleo/xsens_mti_driver/pull/19
+  readme_exists: true
+  repository: https://github.com/nobleo/xsens_mti_driver.git
+  repository_archived: false
+  source_file: pages/xsens_mti_driver/revisions/00000019
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-xsens_mti_driver
+  tully2: ready
+zbar_ros:
+  action: append
+  branch: melodic-devel
+  commit_sha: 3f7bcfb64b6ca59c448855995362c519936a2d46
+  default_action: append
+  default_branch: rolling
+  default_branch_pr_url: https://github.com/ros-drivers/zbar_ros/pull/35
+  default_commit_sha: 4a420de3407c3fa78cd0b4a24cb1c41590751177
+  default_submitted_branch: ros-wiki-migration-zbar_ros-rolling
+  fork_repository: https://github.com/tfoote-ros-wiki-migration-forks/zbar_ros.git
+  markdown_file: markdown_output/zbar_ros.md
+  package_xml_match: true
+  pr_url: https://github.com/ros-drivers/zbar_ros/pull/34
+  readme_exists: true
+  repository: https://github.com/ros-drivers/zbar_ros.git
+  repository_archived: false
+  source_file: pages/zbar_ros/revisions/00000007
+  source_queue: extend_pages.yaml
+  subdirectory: ''
+  submitted_branch: ros-wiki-migration-zbar_ros
   tully2: ready

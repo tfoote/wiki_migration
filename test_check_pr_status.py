@@ -38,14 +38,19 @@ REVIEWS = {
     ],
 }
 
-
+COMMITS = {}
+COMMENTS = {}
 TIMELINES = {}
 
 
 def fake_api(url, method="GET", data=None, token=None, accept_statuses=None):
     path = url.replace("https://api.github.com/repos/", "")
-    if path.endswith("/reviews?per_page=100"):
+    if "/reviews?" in path:
         return REVIEWS.get(path.split("/reviews")[0], [])
+    if "/commits?" in path:
+        return COMMITS.get(path.split("/commits")[0], [])
+    if "/comments?" in path:
+        return COMMENTS.get(path.split("/comments")[0], [])
     if "/timeline?" in path:
         return TIMELINES.get(path.split("/timeline")[0], [])
     if path == "ros/missing/pulls/1":
@@ -160,6 +165,8 @@ class TestCheckPrStatus(unittest.TestCase):
         })
         bond = [r for r in rows if r["package"] == "bond" and r["kind"] == "main"][0]
         self.assertEqual(bond["review"], "CHANGES_REQUESTED")
+        self.assertEqual(bond["reviewers"], ["a", "b"])
+        self.assertEqual(bond["approvers"], [])
         self.assertEqual(bond["comments"], 5)
 
     def test_listing_and_summary_output(self):
@@ -187,6 +194,10 @@ class TestCheckPrStatus(unittest.TestCase):
         self.assertIn("Merged:             +120/-0 in 3 file(s)", text)
         self.assertIn("Open/draft:         +40/-2 in 1 file(s)", text)
         self.assertIn("Closed:             +0/-0 in 0 file(s)", text)
+        self.assertIn("Maintainers & contributors (3):", text)
+        self.assertIn("@maint (1)", text)
+        self.assertIn("@a (1), @b (1)", text)
+        self.assertIn("All handles:", text)
 
     def test_main_does_not_modify_submitted_file(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -247,6 +258,48 @@ class TestFollowUpDetection(unittest.TestCase):
                 "updated_at": "2026-11-26T22:00:00Z",
                 "base": {"ref": "rolling"},
             },
+            "ros-perception/vision_opencv/pulls/593": {
+                "html_url": "https://github.com/ros-perception/vision_opencv/pull/593",
+                "state": "closed",
+                "merged_at": "2026-11-26T22:05:00Z",
+                "user": {"login": "ahcorde"},
+                "merged_by": {"login": "mjcarroll"},
+                "comments": 1,
+            },
+            "ros-perception/vision_opencv/pulls/659": {
+                "html_url": "https://github.com/ros-perception/vision_opencv/pull/659",
+                "state": "closed",
+                "merged_at": "2026-11-26T22:20:00Z",
+                "user": {"login": "mergify[bot]", "type": "Bot"},
+                "merged_by": {"login": "mergify[bot]", "type": "Bot"},
+            },
+        }
+        fu_reviews = {
+            "ros-perception/vision_opencv/pulls/593": [
+                {"state": "APPROVED", "user": {"login": "mjcarroll"}},
+                {"state": "COMMENTED", "user": {"login": "sloretz"}},
+                {"state": "COMMENTED", "user": {"login": "ahcorde"}},  # author reply ignored
+            ],
+            "ros-perception/vision_opencv/pulls/659": [
+                {"state": "APPROVED", "user": {"login": "bp_reviewer"}},
+            ],
+        }
+        fu_commits = {
+            "ros-perception/vision_opencv/pulls/593": [
+                {
+                    "author": {"login": "ahcorde", "type": "User"},
+                    "committer": {"login": "web-flow", "type": "User"},
+                    "commit": {
+                        "message": "Docs\n\nCo-authored-by: Helper <1234+coauthor_dev@users.noreply.github.com>"
+                    },
+                },
+            ],
+        }
+        fu_comments = {
+            "ros-perception/vision_opencv/issues/593": [
+                {"user": {"login": "doc_commenter", "type": "User"}, "body": "Nice!"},
+                {"user": {"login": "mergify[bot]", "type": "Bot"}, "body": "Backport queued"},
+            ],
         }
         timelines = {
             "ros-perception/vision_opencv/issues/577": [
@@ -358,12 +411,20 @@ class TestFollowUpDetection(unittest.TestCase):
         calls = []
 
         def api(url, method="GET", data=None, token=None, accept_statuses=None):
+            import urllib.error
+
             calls.append(url)
             path = url.replace("https://api.github.com/repos/", "")
-            if path.endswith("/reviews?per_page=100"):
-                return []
+            if "/reviews?" in path:
+                return fu_reviews.get(path.split("/reviews")[0], [])
+            if "/commits?" in path:
+                return fu_commits.get(path.split("/commits")[0], [])
+            if "/comments?" in path:
+                return fu_comments.get(path.split("/comments")[0], [])
             if "/timeline?" in path:
                 return timelines.get(path.split("/timeline")[0], [])
+            if path not in prs:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
             return prs[path]
 
         with patch("check_pr_status.github_api_request", side_effect=api):
@@ -378,12 +439,20 @@ class TestFollowUpDetection(unittest.TestCase):
         self.assertEqual(default_row["state"], "MERGED")
         self.assertEqual(default_row["original_state"], "CLOSED")
         self.assertEqual(default_row["next"], "")
+        self.assertEqual(default_row["commenters"], ["ahcorde"])
         self.assertEqual(len(default_row["follow_ups"]), 1)
         fu = default_row["follow_ups"][0]
         self.assertEqual(fu["number"], 593)
         self.assertEqual(fu["state"], "MERGED")
         self.assertEqual(fu["via"], ["cross-reference", "comment"])
+        self.assertEqual(fu["author"], "ahcorde")
+        self.assertEqual(fu["merged_by"], "mjcarroll")
+        self.assertEqual(fu["contributors"], ["ahcorde", "coauthor_dev"])
+        self.assertEqual(fu["reviewers"], ["mjcarroll", "sloretz"])
+        self.assertEqual(fu["approvers"], ["mjcarroll"])
+        self.assertEqual(fu["commenters"], ["doc_commenter"])
         self.assertEqual([b["number"] for b in fu["backports"]], [659, 660, 661])
+        self.assertEqual(fu["backports"][0]["reviewers"], ["bp_reviewer"])
         # Display cell counts only non-closed backports (+2 bp)
         self.assertEqual(cps.format_follow_up_cell(default_row), "#593 (merged) (+2 bp)")
 
@@ -492,8 +561,12 @@ class TestFollowUpDetection(unittest.TestCase):
         def api(url, method="GET", data=None, token=None, accept_statuses=None):
             calls.append(url)
             path = url.replace("https://api.github.com/repos/", "")
-            if path.endswith("/reviews?per_page=100"):
+            if "/reviews?" in path:
                 return reviews.get(path.split("/reviews")[0], [])
+            if "/commits?" in path:
+                return []
+            if "/comments?" in path:
+                return []
             if "/timeline?" in path:
                 return timelines.get(path.split("/timeline")[0], [])
             if path not in prs:
@@ -503,8 +576,10 @@ class TestFollowUpDetection(unittest.TestCase):
         with patch("check_pr_status.github_api_request", side_effect=api):
             rows = cps.collect(submitted)
 
-        # #1080 referenced by both #1035 and #1036 should be fetched only once via pr_cache
+        # #1080 referenced by both #1035 and #1036 should be fetched only once via pr_cache/participant_cache
         self.assertEqual(len([c for c in calls if c.endswith("/pulls/1080")]), 1)
+        self.assertEqual(len([c for c in calls if "/pulls/1080/reviews" in c]), 1)
+        self.assertEqual(len([c for c in calls if "/pulls/1080/commits" in c]), 1)
 
         mapviz_main = [r for r in rows if r["package"] == "mapviz" and r["kind"] == "main"][0]
         self.assertEqual(mapviz_main["state"], "MERGED")
@@ -591,11 +666,15 @@ class TestFollowUpDetection(unittest.TestCase):
         ]
 
         def api(url, method="GET", data=None, token=None, accept_statuses=None):
+            import urllib.error
+
             path = url.replace("https://api.github.com/repos/", "")
-            if path.endswith("/reviews?per_page=100"):
+            if "/reviews?" in path or "/commits?" in path or "/comments?" in path:
                 return []
             if "/timeline?" in path:
                 return timeline
+            if path not in prs:
+                raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
             return prs[path]
 
         with patch("check_pr_status.github_api_request", side_effect=api):
@@ -640,14 +719,21 @@ class TestFollowUpDetection(unittest.TestCase):
         seen_urls = []
 
         def api(url, method="GET", data=None, token=None, accept_statuses=None):
+            import urllib.error
+
             seen_urls.append(url)
-            if "page=2" in url:
-                return page2
-            return page1
+            if "/timeline?" in url:
+                if "page=2" in url:
+                    return page2
+                return page1
+            if "/reviews?" in url or "/commits?" in url or "/comments?" in url:
+                return []
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
 
         with patch("check_pr_status.github_api_request", side_effect=api):
             fus = cps.detect_follow_up_prs("o", "r", 1)
-        self.assertEqual(len(seen_urls), 2)
+        timeline_urls = [u for u in seen_urls if "/timeline?" in u]
+        self.assertEqual(len(timeline_urls), 2)
         self.assertEqual([fu["number"] for fu in fus], [2])
 
     def test_main_json_and_no_follow_ups_cli(self):
@@ -767,10 +853,11 @@ class TestProgressAndRateLimitFeedback(unittest.TestCase):
             }
         )
         ok_reviews = _FakeHTTPResponse([])
+        ok_commits = _FakeHTTPResponse([])
 
         progress_buf = io.StringIO()
         stdout_buf = io.StringIO()
-        with patch("urllib.request.urlopen", side_effect=[rate_err, ok_pr, ok_reviews]), \
+        with patch("urllib.request.urlopen", side_effect=[rate_err, ok_pr, ok_reviews, ok_commits]), \
              patch("check_pr_status.time.sleep") as mock_sleep, \
              patch("sys.stdout", stdout_buf):
             rows = cps.collect(submitted, token="tok", progress=progress_buf)
@@ -790,6 +877,215 @@ class TestProgressAndRateLimitFeedback(unittest.TestCase):
         self.assertIn("Rate limit timeout: 1m 05s remaining", prog_text)
         self.assertIn("Rate limit timeout: 5s remaining", prog_text)
         self.assertIn("Rate limit wait complete; resuming on PR [1 of 1]...", prog_text)
+
+
+class TestContributorAndReviewerCollection(unittest.TestCase):
+    def test_extract_reviewers_and_approvers(self):
+        reviews = [
+            {"state": "COMMENTED", "user": {"login": "tfoote", "type": "User"}},  # PR author reply
+            {"state": "APPROVED", "user": {"login": "alice", "type": "User"}},
+            {"state": "COMMENTED", "user": {"login": "alice", "type": "User"}},  # keeps APPROVED
+            {"state": "APPROVED", "user": {"login": "bob", "type": "User"}},
+            {"state": "DISMISSED", "user": {"login": "bob", "type": "User"}},  # dismissed approval
+            {"state": "CHANGES_REQUESTED", "user": {"login": "Carol", "type": "User"}},
+            {"state": "PENDING", "user": {"login": "pending_user", "type": "User"}},
+            {"state": "COMMENTED", "user": {"login": "copilot-pull-request-reviewer[bot]", "type": "Bot"}},
+            {"state": "APPROVED", "user": {"login": "mergify", "type": "User"}},
+        ]
+        reviewers, approvers = cps.extract_reviewers(reviews, author="tfoote")
+        self.assertEqual(reviewers, ["alice", "bob", "Carol"])
+        self.assertEqual(approvers, ["alice"])
+
+    def test_extract_commit_contributors_including_coauthors(self):
+        commits = [
+            {
+                "author": {"login": "tfoote", "type": "User"},
+                "committer": {"login": "web-flow", "type": "User"},
+                "commit": {"message": "Initial README"},
+            },
+            {
+                "author": {"login": "MaintainerA", "type": "User"},
+                "committer": {"login": "HelperB", "type": "User"},
+                "commit": {
+                    "message": (
+                        "Fix formatting\n\n"
+                        "Co-authored-by: CoDev <98765+co_dev@users.noreply.github.com>\n"
+                        "Co-authored-by: Simple <simple-user@users.noreply.github.com>\n"
+                        "Co-authored-by: External <notahandle@example.com>\n"
+                        "Co-authored-by: Bot <1+dependabot[bot]@users.noreply.github.com>\n"
+                    )
+                },
+            },
+            {
+                "author": {"login": "pre-commit-ci[bot]", "type": "Bot"},
+                "committer": {"login": "pre-commit-ci[bot]", "type": "Bot"},
+                "commit": {"message": "style"},
+            },
+        ]
+        contribs = cps.extract_commit_contributors(commits, fallback_author="tfoote")
+        self.assertEqual(contribs, ["co_dev", "HelperB", "MaintainerA", "simple-user", "tfoote"])
+        # Fallback when commits have no linked GitHub users
+        self.assertEqual(
+            cps.extract_commit_contributors([{"author": None, "committer": None}], fallback_author="DLu"),
+            ["DLu"],
+        )
+
+    def test_collect_handles_across_prs_and_followups(self):
+        submitted = {
+            "untouched_pkg": {"pr_url": "https://github.com/org/repo/pull/1"},
+            "bot_merged_pkg": {"pr_url": "https://github.com/org/repo/pull/2"},
+            "followup_pkg": {"pr_url": "https://github.com/org/repo/pull/3"},
+        }
+        prs = {
+            # Untouched open PR (1 commit, updated_at == created_at, 0 comments) -> skips /commits & /comments
+            "org/repo/pulls/1": {
+                "state": "open",
+                "user": {"login": "tfoote"},
+                "commits": 1,
+                "comments": 0,
+                "review_comments": 0,
+                "created_at": "2026-12-01T10:00:00Z",
+                "updated_at": "2026-12-01T10:00:00Z",
+                "base": {"ref": "noetic-devel"},
+            },
+            # Bot-merged PR with human reviewer, commit contributor, and commenter
+            "org/repo/pulls/2": {
+                "state": "closed",
+                "merged_at": "2026-12-05T10:00:00Z",
+                "user": {"login": "tfoote"},
+                "merged_by": {"login": "mergify[bot]", "type": "Bot"},
+                "commits": 2,
+                "comments": 1,
+                "review_comments": 0,
+                "created_at": "2026-12-01T10:00:00Z",
+                "updated_at": "2026-12-05T10:00:00Z",
+                "base": {"ref": "noetic-devel"},
+            },
+            # Closed PR replaced by follow-up PR #10 (with merger, reviewer, co-author, commenter)
+            "org/repo/pulls/3": {
+                "state": "closed",
+                "merged_at": None,
+                "closed_at": "2026-12-06T10:00:00Z",
+                "user": {"login": "tfoote"},
+                "commits": 1,
+                "comments": 1,
+                "review_comments": 0,
+                "created_at": "2026-12-01T10:00:00Z",
+                "updated_at": "2026-12-06T10:00:00Z",
+                "base": {"ref": "rolling"},
+            },
+            "org/repo/pulls/10": {
+                "html_url": "https://github.com/org/repo/pull/10",
+                "state": "closed",
+                "merged_at": "2026-12-06T12:00:00Z",
+                "created_at": "2026-12-06T09:00:00Z",
+                "title": "Modernized README",
+                "user": {"login": "fu_author"},
+                "merged_by": {"login": "fu_merger"},
+                "comments": 1,
+            },
+        }
+        reviews = {
+            "org/repo/pulls/2": [
+                {"state": "APPROVED", "user": {"login": "pr_approver"}},
+                {"state": "COMMENTED", "user": {"login": "tfoote"}},  # self-reply excluded
+            ],
+            "org/repo/pulls/10": [
+                {"state": "APPROVED", "user": {"login": "fu_reviewer"}},
+            ],
+        }
+        commits = {
+            "org/repo/pulls/2": [
+                {"author": {"login": "tfoote"}, "committer": {"login": "web-flow"}, "commit": {"message": "init"}},
+                {"author": {"login": "pr_helper"}, "committer": {"login": "pr_helper"}, "commit": {"message": "fix"}},
+            ],
+            "org/repo/pulls/10": [
+                {
+                    "author": {"login": "fu_author"},
+                    "committer": {"login": "web-flow"},
+                    "commit": {"message": "docs\n\nCo-authored-by: X <42+fu_coauthor@users.noreply.github.com>"},
+                },
+            ],
+        }
+        comments = {
+            "org/repo/issues/2": [
+                {"user": {"login": "pr_commenter"}, "body": "LGTM!"},
+                {"user": {"login": "mergify[bot]", "type": "Bot"}, "body": "Queued"},
+            ],
+            "org/repo/issues/10": [
+                {"user": {"login": "fu_commenter"}, "body": "Great docs!"},
+            ],
+        }
+        timelines = {
+            "org/repo/issues/3": [
+                {
+                    "event": "commented",
+                    "user": {"login": "triage_commenter", "type": "User"},
+                    "body": "Superseded by #10",
+                },
+            ],
+        }
+        calls = []
+
+        def api(url, method="GET", data=None, token=None, accept_statuses=None):
+            calls.append(url)
+            path = url.replace("https://api.github.com/repos/", "")
+            if "/reviews?" in path:
+                return reviews.get(path.split("/reviews")[0], [])
+            if "/commits?" in path:
+                return commits.get(path.split("/commits")[0], [])
+            if "/comments?" in path:
+                return comments.get(path.split("/comments")[0], [])
+            if "/timeline?" in path:
+                return timelines.get(path.split("/timeline")[0], [])
+            return prs[path]
+
+        with patch("check_pr_status.github_api_request", side_effect=api):
+            rows = cps.collect(submitted)
+
+        # Untouched open PR #1 should skip /commits and /comments calls
+        self.assertFalse(any("pulls/1/commits" in c for c in calls))
+        self.assertFalse(any("issues/1/comments" in c for c in calls))
+
+        by_pkg = {r["package"]: r for r in rows}
+        self.assertEqual(by_pkg["untouched_pkg"]["author"], "tfoote")
+        self.assertEqual(by_pkg["untouched_pkg"]["contributors"], ["tfoote"])
+        self.assertEqual(by_pkg["bot_merged_pkg"]["reviewers"], ["pr_approver"])
+        self.assertEqual(by_pkg["bot_merged_pkg"]["approvers"], ["pr_approver"])
+        self.assertEqual(by_pkg["bot_merged_pkg"]["contributors"], ["pr_helper", "tfoote"])
+        self.assertEqual(by_pkg["bot_merged_pkg"]["commenters"], ["pr_commenter"])
+
+        fu = by_pkg["followup_pkg"]["follow_ups"][0]
+        self.assertEqual(fu["author"], "fu_author")
+        self.assertEqual(fu["merged_by"], "fu_merger")
+        self.assertEqual(fu["contributors"], ["fu_author", "fu_coauthor"])
+        self.assertEqual(fu["reviewers"], ["fu_reviewer"])
+        self.assertEqual(fu["commenters"], ["fu_commenter"])
+
+        participants = cps.collect_participants(rows)
+        self.assertEqual(
+            participants["all_handles"],
+            [
+                "fu_author",
+                "fu_coauthor",
+                "fu_commenter",
+                "fu_merger",
+                "fu_reviewer",
+                "pr_approver",
+                "pr_commenter",
+                "pr_helper",
+                "triage_commenter",
+            ],
+        )
+        self.assertEqual(participants["bots"], [("mergify[bot]", 1)])
+
+        out = io.StringIO()
+        cps.print_summary(rows, submitted, out)
+        text = out.getvalue()
+        self.assertIn("Maintainers & contributors (9):", text)
+        for handle in participants["all_handles"]:
+            self.assertIn(f"@{handle}", text)
+        self.assertIn("mergify[bot] (1)", text)
 
 
 if __name__ == "__main__":

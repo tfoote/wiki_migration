@@ -424,10 +424,13 @@ class TestGenerateInfographic(unittest.TestCase):
         self.assertEqual(tl["series"][-1]["cum_followup"], 2)
         self.assertEqual(tl["series"][-1]["cum_unique_lines"], 450)
 
-        # Human contributors exclude mergify[bot]
-        self.assertEqual([c["login"] for c in tl["contributors"]], ["alice", "bob"])
+        # Human contributors exclude mergify[bot] and include open follow-up authors
+        self.assertEqual([c["login"] for c in tl["contributors"]], ["alice", "bob", "carol"])
         self.assertEqual(tl["contributors"][0]["direct_prs"], 1)
         self.assertEqual(tl["contributors"][0]["followup_prs"], 1)
+        self.assertEqual(tl["contributors"][0]["review_contrib_prs"], 0)
+        self.assertEqual(tl["contributors"][2]["review_contrib_prs"], 1)
+        self.assertEqual(tl["all_handles"], ["alice", "bob", "carol"])
         self.assertEqual([b["login"] for b in tl["bot_contributors"]], ["mergify[bot]"])
         self.assertEqual(tl["open_followup_authors"], ["carol"])
         self.assertEqual([o["org"] for o in tl["orgs"]], ["org1", "org4"])
@@ -553,6 +556,203 @@ class TestGenerateInfographic(unittest.TestCase):
             self.assertTrue(os.path.exists(both_svg))
             self.assertTrue(os.path.exists(os.path.join(tmp, "infog_timeline.svg")))
             self.assertTrue(os.path.exists(os.path.join(tmp, "infog_timeline.html")))
+
+    def test_timeline_tracks_all_contributors_reviewers_and_followup_handles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pr_rows = [
+                # Direct merge by alice (who also reviewed -> must not double count!)
+                # plus extra commit contributor helper_a and reviewer rev_a and commenter cmt_only
+                {
+                    "package": "pkg1",
+                    "kind": "main",
+                    "repo": "org1/repo1",
+                    "state": "MERGED",
+                    "original_state": "MERGED",
+                    "author": "tfoote",
+                    "merged_by": "alice",
+                    "contributors": ["tfoote", "helper_a"],
+                    "reviewers": ["alice", "rev_a"],
+                    "commenters": ["cmt_only"],
+                    "additions": 100,
+                    "changed_files": 1,
+                    "created_at": "2026-11-01T10:00:00Z",
+                    "closed_at": "2026-11-10T10:00:00Z",
+                },
+                # Bot-merged PR approved/reviewed by bot_pr_reviewer
+                {
+                    "package": "pkg2",
+                    "kind": "main",
+                    "repo": "org1/repo1",
+                    "state": "MERGED",
+                    "original_state": "MERGED",
+                    "author": "tfoote",
+                    "merged_by": "mergify[bot]",
+                    "contributors": ["tfoote"],
+                    "reviewers": ["bot_pr_reviewer"],
+                    "additions": 50,
+                    "changed_files": 1,
+                    "created_at": "2026-11-01T10:00:00Z",
+                    "closed_at": "2026-11-11T10:00:00Z",
+                },
+                # Open PR reviewed by open_reviewer (and same user with different casing on another role)
+                {
+                    "package": "pkg3",
+                    "kind": "main",
+                    "repo": "org2/repo2",
+                    "state": "OPEN",
+                    "original_state": "OPEN",
+                    "author": "tfoote",
+                    "contributors": ["tfoote"],
+                    "reviewers": ["OpenReviewer"],
+                    "additions": 75,
+                    "changed_files": 1,
+                    "created_at": "2026-11-02T10:00:00Z",
+                },
+                # Closed PR merged via follow-up with distinct author, merger, coauthor, reviewer,
+                # commenter, and backport reviewer
+                {
+                    "package": "pkg4",
+                    "kind": "main",
+                    "repo": "org3/repo3",
+                    "state": "MERGED",
+                    "original_state": "CLOSED",
+                    "author": "tfoote",
+                    "contributors": ["tfoote"],
+                    "commenters": ["openreviewer"],  # case-insensitive match with OpenReviewer
+                    "additions": 120,
+                    "changed_files": 1,
+                    "created_at": "2026-11-02T10:00:00Z",
+                    "closed_at": "2026-11-12T10:00:00Z",
+                    "follow_ups": [
+                        {
+                            "url": "https://github.com/org3/repo3/pull/99",
+                            "state": "MERGED",
+                            "author": "fu_author",
+                            "merged_by": "fu_merger",
+                            "contributors": ["fu_author", "fu_coauthor"],
+                            "reviewers": ["fu_reviewer"],
+                            "commenters": ["fu_cmt_only"],
+                            "closed_at": "2026-11-12T12:00:00Z",
+                            "backports": [
+                                {
+                                    "url": "https://github.com/org3/repo3/pull/100",
+                                    "number": 100,
+                                    "state": "MERGED",
+                                    "author": "mergify[bot]",
+                                    "merged_by": "mergify[bot]",
+                                    "reviewers": ["bp_reviewer"],
+                                }
+                            ],
+                        }
+                    ],
+                },
+            ]
+            pr_path = os.path.join(tmp, "pr_status.json")
+            with open(pr_path, "w", encoding="utf-8") as f:
+                json.dump(pr_rows, f)
+
+            stats = gi.load_migration_data(
+                pr_status_file=pr_path,
+                current_file=None,
+                export_file=None,
+                extend_file=None,
+                submitted_file=None,
+            )
+
+        tl = stats["timeline"]
+        by_login = {c["login"]: c for c in tl["contributors"]}
+        # PR submitter tfoote is NOT erroneously credited for simply opening submitted PRs
+        self.assertNotIn("tfoote", by_login)
+        # alice both reviewed and merged pkg1 -> 1 direct_prs, 0 review_contrib_prs, 1 reviews_given
+        self.assertEqual(by_login["alice"]["direct_prs"], 1)
+        self.assertEqual(by_login["alice"]["review_contrib_prs"], 0)
+        self.assertEqual(by_login["alice"]["reviews_given"], 1)
+        # Every contributor/reviewer from PRs, bot-merged PRs, open PRs, follow-ups, and backports is tracked
+        for expected in (
+            "alice",
+            "helper_a",
+            "rev_a",
+            "bot_pr_reviewer",
+            "OpenReviewer",
+            "fu_author",
+            "fu_merger",
+            "fu_coauthor",
+            "fu_reviewer",
+            "bp_reviewer",
+        ):
+            self.assertIn(expected, by_login, f"Missing contributor/reviewer {expected}")
+
+        # Case-insensitive dedup kept OpenReviewer once and did not duplicate into commenters-only
+        self.assertEqual([c["login"] for c in tl["commenters"]], ["cmt_only", "fu_cmt_only"])
+        self.assertEqual(
+            tl["all_handles"],
+            sorted(
+                [
+                    "alice",
+                    "bot_pr_reviewer",
+                    "bp_reviewer",
+                    "cmt_only",
+                    "fu_author",
+                    "fu_cmt_only",
+                    "fu_coauthor",
+                    "fu_merger",
+                    "fu_reviewer",
+                    "helper_a",
+                    "OpenReviewer",
+                    "rev_a",
+                ],
+                key=str.lower,
+            ),
+        )
+        # Timeline curve still counts 3 merged PRs (not inflated by extra reviewers/contributors)
+        self.assertEqual(tl["series"][-1]["cum_total"], 3)
+
+        svg = gi.render_timeline_svg(stats, date_str="2026-12-17")
+        ET.fromstring(svg)
+        for handle in tl["all_handles"]:
+            self.assertIn(f"@{handle}", svg, f"Handle @{handle} missing from SVG")
+        self.assertIn("Review / contrib", svg)
+        self.assertIn("mergify[bot]", svg)
+
+    def test_timeline_never_truncates_large_handle_lists(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            # 105 distinct human handles across mergers, reviewers, and commenters
+            pr_rows = []
+            for i in range(95):
+                pr_rows.append({
+                    "package": f"pkg_{i}",
+                    "kind": "main",
+                    "repo": f"org{i % 5}/repo{i % 10}",
+                    "state": "MERGED",
+                    "original_state": "MERGED",
+                    "author": "tfoote",
+                    "merged_by": f"user_{i:03d}",
+                    "reviewers": [f"rev_{i:03d}"] if i < 10 else [],
+                    "commenters": [f"cmt_{i:03d}"] if i < 5 else [],
+                    "additions": 20,
+                    "changed_files": 1,
+                    "created_at": "2026-11-01T10:00:00Z",
+                    "closed_at": "2026-11-15T10:00:00Z",
+                })
+            pr_path = os.path.join(tmp, "pr_status.json")
+            with open(pr_path, "w", encoding="utf-8") as f:
+                json.dump(pr_rows, f)
+            stats = gi.load_migration_data(
+                pr_status_file=pr_path,
+                current_file=None,
+                export_file=None,
+                extend_file=None,
+                submitted_file=None,
+            )
+
+        tl = stats["timeline"]
+        self.assertEqual(len(tl["all_handles"]), 110)
+        svg = gi.render_timeline_svg(stats, date_str="2026-12-17")
+        root = ET.fromstring(svg)
+        # Canvas grew cleanly to fit all 110 handles without truncation
+        self.assertGreater(int(root.attrib["height"]), gi.CANVAS_H)
+        for handle in tl["all_handles"]:
+            self.assertIn(f"@{handle}", svg, f"Truncated handle @{handle}")
 
 
 if __name__ == "__main__":

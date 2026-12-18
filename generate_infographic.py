@@ -492,9 +492,29 @@ def load_migration_data(
     }
 
 
+_KNOWN_BOT_LOGINS = frozenset({
+    "mergify",
+    "dependabot",
+    "renovate",
+    "web-flow",
+    "ghost",
+    "github-actions",
+    "pre-commit-ci",
+    "codecov-commenter",
+    "cla-assistant",
+    "claassistant",
+    "coveralls",
+    "bors",
+    "ros-pull-request-builder",
+    "osrf-jenkins",
+})
+
+
 def _is_bot_login(login):
-    low = (login or "").lower()
-    return low.endswith("[bot]") or low in ("mergify", "dependabot", "renovate")
+    low = (login or "").strip().lower()
+    if not low:
+        return False
+    return low.endswith("[bot]") or low in _KNOWN_BOT_LOGINS
 
 
 def _extract_iso_date(ts):
@@ -507,51 +527,52 @@ def _extract_iso_date(ts):
 
 
 def _build_timeline_stats(ok_rows, pkg_lines_map):
-    """Compute daily cumulative merge progress, maintainer leaderboard, and orgs."""
+    """Compute daily cumulative merge progress, maintainer/reviewer leaderboard, and orgs."""
     created_dates = sorted(
         d for d in (_extract_iso_date(r.get("created_at")) for r in ok_rows) if d is not None
     )
 
     merge_events = []
     by_who = {}
+    by_bot = {}
+    comment_counts = {}
+    canonical_names = {}
+    bot_canonical = {}
     by_org = {}
     pkg_first_merge = {}
+    open_fu_authors_map = {}
 
-    for r in ok_rows:
-        if r.get("state") != "MERGED":
-            continue
-        is_followup = r.get("original_state") == "CLOSED"
-        if is_followup:
-            fus = [fu for fu in (r.get("follow_ups") or []) if fu.get("state") == "MERGED"]
-            fu = fus[0] if fus else ((r.get("follow_ups") or [{}])[0])
-            merge_date = _extract_iso_date(fu.get("closed_at") or r.get("closed_at"))
-            who = (fu.get("author") or "").strip() or "unknown"
-        else:
-            merge_date = _extract_iso_date(r.get("closed_at"))
-            who = (r.get("merged_by") or "").strip() or "unknown"
+    def _norm_human(login):
+        clean = (login or "").strip()
+        if not clean or _is_bot_login(clean):
+            return None
+        low = clean.lower()
+        canonical_names.setdefault(low, clean)
+        return low
 
-        pkg = r.get("package") or ""
-        repo = _parse_repo_owner_name(r.get("repo")) or (r.get("repo") or "")
-        org = repo.split("/", 1)[0] if "/" in repo else (repo or "unknown")
-        pr_lines = int(r.get("additions", 0) or 0)
-
-        merge_events.append({
-            "date": merge_date,
-            "package": pkg,
-            "repo": repo,
-            "org": org,
-            "who": who,
-            "is_followup": is_followup,
-            "pr_lines": pr_lines,
+    def _get_person(low):
+        return by_who.setdefault(low, {
+            "login": canonical_names[low],
+            "direct_prs": 0,
+            "followup_prs": 0,
+            "review_contrib_prs": 0,
+            "reviews_given": 0,
+            "contributed_prs": 0,
+            "commented_prs": 0,
+            "pkgs": set(),
+            "merged_pkgs": set(),
+            "repos": set(),
+            "pr_lines": 0,
         })
 
-        if pkg and merge_date is not None:
-            prev = pkg_first_merge.get(pkg)
-            if prev is None or merge_date < prev:
-                pkg_first_merge[pkg] = merge_date
-
-        entry = by_who.setdefault(who, {
-            "login": who,
+    def _record_bot_merge(login, is_followup, pkg, repo, pr_lines):
+        clean = (login or "").strip()
+        if not clean:
+            return
+        low = clean.lower()
+        bot_canonical.setdefault(low, clean)
+        entry = by_bot.setdefault(low, {
+            "login": bot_canonical[low],
             "direct_prs": 0,
             "followup_prs": 0,
             "pkgs": set(),
@@ -568,21 +589,166 @@ def _build_timeline_stats(ok_rows, pkg_lines_map):
             entry["repos"].add(repo.lower())
         entry["pr_lines"] += pr_lines
 
-        org_entry = by_org.setdefault(org, {"org": org, "prs": 0, "repos": set(), "pkgs": set()})
-        org_entry["prs"] += 1
-        if repo:
-            org_entry["repos"].add(repo.lower())
-        if pkg:
-            org_entry["pkgs"].add(pkg)
-
-    # Open follow-up authors (for community recognition)
-    open_fu_authors = set()
     for r in ok_rows:
-        if r.get("state") == "OPEN" and r.get("original_state") == "CLOSED":
-            for fu in r.get("follow_ups") or []:
-                author = (fu.get("author") or "").strip()
-                if author and not _is_bot_login(author):
-                    open_fu_authors.add(author)
+        pkg = r.get("package") or ""
+        repo = _parse_repo_owner_name(r.get("repo")) or (r.get("repo") or "")
+        org = repo.split("/", 1)[0] if "/" in repo else (repo or "unknown")
+        pr_lines = int(r.get("additions", 0) or 0)
+        pr_author_low = (r.get("author") or "").strip().lower()
+        state = r.get("state")
+        is_merged = state == "MERGED"
+        is_followup = is_merged and r.get("original_state") == "CLOSED"
+        follow_ups = [fu for fu in (r.get("follow_ups") or []) if isinstance(fu, dict)]
+
+        row_direct = set()
+        row_followup = set()
+        row_contribs = set()
+        row_reviewers = set()
+        row_commenters = set()
+
+        # Direct PR merge attribution
+        if is_merged and not is_followup:
+            mb = (r.get("merged_by") or "").strip()
+            if mb:
+                if _is_bot_login(mb):
+                    _record_bot_merge(mb, False, pkg, repo, pr_lines)
+                else:
+                    low = _norm_human(mb)
+                    if low:
+                        row_direct.add(low)
+
+        # Submitted PR commit contributors (excluding the PR submitter)
+        for login in r.get("contributors") or []:
+            low = _norm_human(login)
+            if low and low != pr_author_low:
+                row_contribs.add(low)
+
+        # Submitted PR reviewers (excluding the PR submitter)
+        for login in r.get("reviewers") or []:
+            low = _norm_human(login)
+            if low and low != pr_author_low:
+                row_reviewers.add(low)
+
+        # Submitted PR commenters (excluding the PR submitter)
+        for login in r.get("commenters") or []:
+            low = _norm_human(login)
+            if low and low != pr_author_low:
+                row_commenters.add(low)
+
+        # Follow-up PRs and any collapsed backports
+        merged_fus = [fu for fu in follow_ups if fu.get("state") == "MERGED"]
+        if is_followup and not merged_fus and follow_ups:
+            merged_fus = follow_ups[:1]
+
+        def _collect_fu_participants(item, counts_as_merged_fu):
+            fu_author = (item.get("author") or "").strip()
+            fu_author_low = fu_author.lower()
+            if fu_author:
+                low = _norm_human(fu_author)
+                if low:
+                    row_contribs.add(low)
+                    if counts_as_merged_fu:
+                        row_followup.add(low)
+            fu_mb = (item.get("merged_by") or "").strip()
+            if fu_mb and not _is_bot_login(fu_mb):
+                low = _norm_human(fu_mb)
+                if low:
+                    if counts_as_merged_fu:
+                        row_followup.add(low)
+                    else:
+                        row_contribs.add(low)
+            for login in item.get("contributors") or []:
+                low = _norm_human(login)
+                if low:
+                    row_contribs.add(low)
+                    if counts_as_merged_fu:
+                        row_followup.add(low)
+            for login in item.get("reviewers") or []:
+                low = _norm_human(login)
+                if low and low != fu_author_low:
+                    row_reviewers.add(low)
+            for login in item.get("commenters") or []:
+                low = _norm_human(login)
+                if low and low != fu_author_low:
+                    row_commenters.add(low)
+
+        for fu in follow_ups:
+            fu_is_merged = is_followup and (fu in merged_fus)
+            _collect_fu_participants(fu, fu_is_merged)
+            if state == "OPEN" and r.get("original_state") == "CLOSED":
+                low = _norm_human(fu.get("author"))
+                if low:
+                    open_fu_authors_map[low] = canonical_names[low]
+            for bp in fu.get("backports") or []:
+                if isinstance(bp, dict):
+                    bp_merged = is_followup and bp.get("state") == "MERGED"
+                    _collect_fu_participants(bp, bp_merged)
+
+        # Record merge timeline event & org breakdown for MERGED PRs
+        if is_merged:
+            if is_followup:
+                primary_fu = merged_fus[0] if merged_fus else {}
+                merge_date = _extract_iso_date(primary_fu.get("closed_at") or r.get("closed_at"))
+            else:
+                merge_date = _extract_iso_date(r.get("closed_at"))
+
+            event_people = sorted(
+                {canonical_names[low] for low in (row_direct | row_followup | row_contribs | row_reviewers)},
+                key=str.lower,
+            )
+            merge_events.append({
+                "date": merge_date,
+                "package": pkg,
+                "repo": repo,
+                "org": org,
+                "people": event_people,
+                "is_followup": is_followup,
+                "pr_lines": pr_lines,
+            })
+
+            if pkg and merge_date is not None:
+                prev = pkg_first_merge.get(pkg)
+                if prev is None or merge_date < prev:
+                    pkg_first_merge[pkg] = merge_date
+
+            org_entry = by_org.setdefault(org, {"org": org, "prs": 0, "repos": set(), "pkgs": set()})
+            org_entry["prs"] += 1
+            if repo:
+                org_entry["repos"].add(repo.lower())
+            if pkg:
+                org_entry["pkgs"].add(pkg)
+
+        # Credit each person at most once per PR row across the stacked bar segments
+        row_active = row_direct | row_followup | row_contribs | row_reviewers
+        for low in row_active:
+            entry = _get_person(low)
+            if low in row_direct:
+                entry["direct_prs"] += 1
+            elif low in row_followup:
+                entry["followup_prs"] += 1
+            else:
+                entry["review_contrib_prs"] += 1
+
+            if low in row_reviewers:
+                entry["reviews_given"] += 1
+            if low in row_contribs:
+                entry["contributed_prs"] += 1
+            if low in row_commenters:
+                entry["commented_prs"] += 1
+
+            if pkg:
+                entry["pkgs"].add(pkg)
+                if is_merged:
+                    entry["merged_pkgs"].add(pkg)
+            if repo:
+                entry["repos"].add(repo.lower())
+            if is_merged:
+                entry["pr_lines"] += pr_lines
+
+        for low in row_commenters:
+            comment_counts[low] = comment_counts.get(low, 0) + 1
+            if low in by_who and low not in row_active:
+                by_who[low]["commented_prs"] += 1
 
     # Build daily cumulative series
     dated_events = [ev for ev in merge_events if ev["date"] is not None]
@@ -624,7 +790,7 @@ def _build_timeline_stats(ok_rows, pkg_lines_map):
             cum_lines += sum(pkg_lines_map.get(pkg, 0) for pkg in day_pkgs)
 
             day_contribs = sorted(
-                {ev["who"] for ev in day_evs if ev["who"] != "unknown"},
+                {u for ev in day_evs for u in ev["people"]},
                 key=str.lower,
             )
             series.append({
@@ -642,11 +808,31 @@ def _build_timeline_stats(ok_rows, pkg_lines_map):
             cur += datetime.timedelta(days=1)
 
     human_contributors = []
+    for low, d in by_who.items():
+        unique_lines = sum(pkg_lines_map.get(pkg, 0) for pkg in d["merged_pkgs"])
+        merged_prs = d["direct_prs"] + d["followup_prs"]
+        total_prs = merged_prs + d["review_contrib_prs"]
+        human_contributors.append({
+            "login": d["login"],
+            "direct_prs": d["direct_prs"],
+            "followup_prs": d["followup_prs"],
+            "review_contrib_prs": d["review_contrib_prs"],
+            "merged_prs": merged_prs,
+            "total_prs": total_prs,
+            "reviews_given": d["reviews_given"],
+            "contributed_prs": d["contributed_prs"],
+            "commented_prs": comment_counts.get(low, d["commented_prs"]),
+            "packages": len(d["pkgs"]),
+            "repos": len(d["repos"]),
+            "unique_lines": unique_lines,
+            "pr_lines": d["pr_lines"],
+        })
+
     bot_contributors = []
-    for who, d in by_who.items():
+    for d in by_bot.values():
         unique_lines = sum(pkg_lines_map.get(pkg, 0) for pkg in d["pkgs"])
-        rec = {
-            "login": who,
+        bot_contributors.append({
+            "login": d["login"],
             "direct_prs": d["direct_prs"],
             "followup_prs": d["followup_prs"],
             "total_prs": d["direct_prs"] + d["followup_prs"],
@@ -654,18 +840,29 @@ def _build_timeline_stats(ok_rows, pkg_lines_map):
             "repos": len(d["repos"]),
             "unique_lines": unique_lines,
             "pr_lines": d["pr_lines"],
-        }
-        if _is_bot_login(who):
-            bot_contributors.append(rec)
-        else:
-            human_contributors.append(rec)
+        })
 
-    human_contributors.sort(key=lambda c: (-c["total_prs"], -c["unique_lines"], c["login"].lower()))
+    human_contributors.sort(
+        key=lambda c: (-c["total_prs"], -c["merged_prs"], -c["unique_lines"], c["login"].lower())
+    )
     bot_contributors.sort(key=lambda c: (-c["total_prs"], c["login"].lower()))
 
-    human_logins = {c["login"].lower() for c in human_contributors}
+    landed_logins = {c["login"].lower() for c in human_contributors if c["merged_prs"] > 0}
     open_only_authors = sorted(
-        (a for a in open_fu_authors if a.lower() not in human_logins),
+        (name for low, name in open_fu_authors_map.items() if low not in landed_logins),
+        key=str.lower,
+    )
+
+    active_logins = {c["login"].lower() for c in human_contributors}
+    commenters_only = [
+        {"login": canonical_names[low], "comments": count}
+        for low, count in comment_counts.items()
+        if low not in active_logins
+    ]
+    commenters_only.sort(key=lambda c: (-c["comments"], c["login"].lower()))
+
+    all_handles = sorted(
+        {c["login"] for c in human_contributors} | {c["login"] for c in commenters_only},
         key=str.lower,
     )
 
@@ -689,6 +886,8 @@ def _build_timeline_stats(ok_rows, pkg_lines_map):
         "prs_per_week": round(prs_per_week, 1),
         "series": series,
         "contributors": human_contributors,
+        "commenters": commenters_only,
+        "all_handles": all_handles,
         "bot_contributors": bot_contributors,
         "open_followup_authors": open_only_authors,
         "orgs": orgs,
@@ -1205,9 +1404,11 @@ def render_svg(
             f'    <rect x="{cx + 12:.1f}" y="{card_y}" width="{card_w - 24:.1f}" height="4" '
             f'rx="2" fill="{card["accent"]}"/>'
         )
+        lbl_fs = "10.3" if len(card["label"]) > 22 else "11"
+        lbl_ls = "0.25" if len(card["label"]) > 22 else "0.8"
         svg.append(
-            f'    <text x="{cx + 16:.1f}" y="{card_y + 27}" font-size="11" font-weight="700" '
-            f'fill="{COLORS["text_subtle"]}" letter-spacing="0.8">{esc(card["label"])}</text>'
+            f'    <text x="{cx + 16:.1f}" y="{card_y + 27}" font-size="{lbl_fs}" font-weight="700" '
+            f'fill="{COLORS["text_subtle"]}" letter-spacing="{lbl_ls}">{esc(card["label"])}</text>'
         )
         svg.append(
             f'    <text x="{cx + 16:.1f}" y="{card_y + 60}" font-size="25" font-weight="800" '
@@ -1587,6 +1788,101 @@ def _render_footer_links(svg, bar_card_y, bar_card_h, margin_x, discourse_url, r
         svg.append("  </a>")
 
 
+def _wrap_items(prefix, items, max_chars):
+    """Wrap comma-separated items with a prefix without breaking inside an item."""
+    if not items:
+        return []
+    lines = []
+    cur = prefix + items[0]
+    if len(cur) > max_chars and prefix.strip():
+        lines.append(prefix.rstrip())
+        cur = items[0]
+    for item in items[1:]:
+        candidate = cur + ", " + item
+        if len(candidate) <= max_chars:
+            cur = candidate
+        else:
+            lines.append(cur + ",")
+            cur = item
+    lines.append(cur)
+    return lines
+
+
+def _build_contributor_shout_lines(
+    rest_contribs,
+    commenters_only,
+    bot_contributors,
+    wrap_chars=76,
+):
+    """Build wrapped shout-out lines listing every remaining contributor, commenter, and bot."""
+    shout_lines = []
+    if rest_contribs:
+        names = [
+            f'@{c["login"]}' + (f' ({c["total_prs"]})' if c["total_prs"] > 1 else "")
+            for c in rest_contribs
+        ]
+        for wl in _wrap_items(
+            f"Also contributed / reviewed (+{len(rest_contribs)}): ", names, wrap_chars
+        ):
+            shout_lines.append((wl, "600", COLORS["text_muted"]))
+    if commenters_only:
+        c_names = [
+            f'@{c["login"]}' + (f' ({c["comments"]})' if c["comments"] > 1 else "")
+            for c in commenters_only
+        ]
+        for wl in _wrap_items(
+            f"Also commented (+{len(commenters_only)}): ", c_names, wrap_chars
+        ):
+            shout_lines.append((wl, "500", COLORS["text_subtle"]))
+    if bot_contributors:
+        b_names = [f'{b["login"]} ({b["total_prs"]})' for b in bot_contributors]
+        for wl in _wrap_items("Auto-merged: ", b_names, wrap_chars):
+            shout_lines.append((wl, "500", COLORS["text_subtle"]))
+    return shout_lines
+
+
+def _plan_contributors_panel(
+    contributors,
+    commenters_only,
+    bot_contributors,
+    default_panel_h=520,
+    row_offset_y=88.0,
+    wrap_chars=76,
+    line_h=15.5,
+):
+    """Choose bar count, row spacing, and panel height so all handles fit without truncation."""
+    n_total = len(contributors)
+    avail_default = float(default_panel_h) - row_offset_y - 12.0
+
+    for cand_k in (12, 11, 10, 9, 8):
+        k = min(n_total, cand_k)
+        shout_lines = _build_contributor_shout_lines(
+            contributors[k:], commenters_only, bot_contributors, wrap_chars=wrap_chars
+        )
+        box_h = (14.0 + len(shout_lines) * line_h) if shout_lines else 0.0
+        gap = 10.0 if (shout_lines and k > 0) else 0.0
+        if k == 0:
+            if box_h <= avail_default:
+                return 0, 28.0, shout_lines, box_h, default_panel_h
+            continue
+        bars_avail = avail_default - box_h - gap
+        step = min(28.0, bars_avail / float(k))
+        if step >= 24.0:
+            return k, step, shout_lines, box_h, default_panel_h
+
+    # Large handle list: keep 8 bar rows at 24px and grow panel height cleanly
+    k = min(n_total, 8)
+    row_step = 24.0
+    shout_lines = _build_contributor_shout_lines(
+        contributors[k:], commenters_only, bot_contributors, wrap_chars=wrap_chars
+    )
+    box_h = (14.0 + len(shout_lines) * line_h) if shout_lines else 0.0
+    gap = 10.0 if (shout_lines and k > 0) else 0.0
+    needed_h = row_offset_y + k * row_step + gap + box_h + 12.0
+    panel_h = int(math.ceil(max(float(default_panel_h), needed_h)))
+    return k, row_step, shout_lines, box_h, panel_h
+
+
 def render_timeline_svg(
     stats,
     title=DEFAULT_TIMELINE_TITLE,
@@ -1603,19 +1899,32 @@ def render_timeline_svg(
 
     series = tl["series"]
     contributors = tl["contributors"]
+    commenters_only = tl.get("commenters") or []
+    all_handles = tl.get("all_handles") or [c["login"] for c in contributors]
     bot_contributors = tl["bot_contributors"]
-    open_fu_authors = tl["open_followup_authors"]
     orgs = tl["orgs"]
+
+    shout_line_h = 15.5
+    max_rows, row_step, shout_lines, shout_box_h, panel_h = _plan_contributors_panel(
+        contributors,
+        commenters_only,
+        bot_contributors,
+        default_panel_h=520,
+        row_offset_y=88.0,
+        wrap_chars=76,
+        line_h=shout_line_h,
+    )
+    canvas_h = CANVAS_H + (panel_h - 520)
 
     esc = html.escape
     svg = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{CANVAS_H}" '
-        f'viewBox="0 0 {CANVAS_W} {CANVAS_H}" role="img" aria-label="{esc(title)}">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{CANVAS_W}" height="{canvas_h}" '
+        f'viewBox="0 0 {CANVAS_W} {canvas_h}" role="img" aria-label="{esc(title)}">',
         f'  <style>text {{ font-family: {FONT_STACK}; }} '
         f'a.footer-link {{ text-decoration: none; cursor: pointer; }} '
         f'a.footer-link:hover text {{ text-decoration: underline; }} '
         f'.hover-tip {{ cursor: pointer; }}</style>',
-        f'  <rect width="{CANVAS_W}" height="{CANVAS_H}" fill="{COLORS["bg"]}"/>',
+        f'  <rect width="{CANVAS_W}" height="{canvas_h}" fill="{COLORS["bg"]}"/>',
         # Header banner
         f'  <rect x="0" y="0" width="{CANVAS_W}" height="104" fill="{COLORS["navy"]}"/>',
         f'  <polygon points="{CANVAS_W - 440},0 {CANVAS_W},0 {CANVAS_W},104 {CANVAS_W - 360},104" '
@@ -1629,7 +1938,7 @@ def render_timeline_svg(
         f'letter-spacing="-0.3">{esc(title)}</text>',
         f'  <text x="98" y="79" font-size="14.5" font-weight="400" fill="#CBD5E1">'
         f'Cumulative documentation landed across {len(orgs):,} GitHub organizations '
-        f'and {v["merged_repos"]:,} repositories by ROS maintainers &amp; community contributors</text>',
+        f'and {v["merged_repos"]:,} repositories by ROS maintainers, reviewers &amp; contributors</text>',
         f'  <rect x="{CANVAS_W - 196}" y="34" width="156" height="34" rx="17" '
         f'fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.24"/>',
         f'  <text x="{CANVAS_W - 118}" y="56" text-anchor="middle" font-size="13" '
@@ -1643,7 +1952,14 @@ def render_timeline_svg(
         if tl["prs_per_week"] >= 10
         else f'{tl["prs_per_week"]:.1f} PRs / wk'
     )
-    contrib_label = "contributor" if len(contributors) == 1 else "contributors"
+    total_people = len(all_handles)
+    contrib_label = "contributor" if total_people == 1 else "contributors"
+    n_landed = sum(1 for c in contributors if c.get("merged_prs", c["total_prs"]) > 0)
+    n_reviewers = sum(1 for c in contributors if c.get("reviews_given", 0) > 0)
+    if n_reviewers > 0:
+        contrib_sub = f'{n_landed:,} landed · {n_reviewers:,} reviewed'
+    else:
+        contrib_sub = f'across {len(orgs):,} orgs · {v["merged_repos"]:,} repos'
     fu_sub = (
         f'{prs["open_via_followup"]} more open follow-up'
         + ("s" if prs["open_via_followup"] != 1 else "")
@@ -1669,9 +1985,9 @@ def render_timeline_svg(
             "border": COLORS["border"],
         },
         {
-            "label": "MAINTAINERS & AUTHORS",
-            "value": f'{len(contributors):,} {contrib_label}',
-            "sub": f'across {len(orgs):,} orgs · {v["merged_repos"]:,} repos',
+            "label": "MAINTAINERS & CONTRIBUTORS",
+            "value": f'{total_people:,} {contrib_label}',
+            "sub": contrib_sub,
             "accent": COLORS["has_readme"],
             "bg": "#FFFFFF",
             "border": COLORS["border"],
@@ -1711,9 +2027,11 @@ def render_timeline_svg(
             f'    <rect x="{cx + 12:.1f}" y="{card_y}" width="{card_w - 24:.1f}" height="4" '
             f'rx="2" fill="{card["accent"]}"/>'
         )
+        lbl_fs = "10.3" if len(card["label"]) > 22 else "11"
+        lbl_ls = "0.25" if len(card["label"]) > 22 else "0.8"
         svg.append(
-            f'    <text x="{cx + 16:.1f}" y="{card_y + 27}" font-size="11" font-weight="700" '
-            f'fill="{COLORS["text_subtle"]}" letter-spacing="0.8">{esc(card["label"])}</text>'
+            f'    <text x="{cx + 16:.1f}" y="{card_y + 27}" font-size="{lbl_fs}" font-weight="700" '
+            f'fill="{COLORS["text_subtle"]}" letter-spacing="{lbl_ls}">{esc(card["label"])}</text>'
         )
         svg.append(
             f'    <text x="{cx + 16:.1f}" y="{card_y + 60}" font-size="24" font-weight="800" '
@@ -1729,7 +2047,6 @@ def render_timeline_svg(
     # LEFT PANEL: Cumulative Merged Progress Over Time
     # =========================================================================
     panel_y = 238
-    panel_h = 520
     left_x = margin_x
     left_w = 776
     right_x = left_x + left_w + 16
@@ -2011,141 +2328,136 @@ def render_timeline_svg(
     )
     svg.append(
         f'  <text x="{right_x + 20}" y="{panel_y + 47}" font-size="12" font-weight="400" '
-        f'fill="{COLORS["text_subtle"]}">Ranked by merged PRs (direct merges + follow-up PRs)</text>'
+        f'fill="{COLORS["text_subtle"]}">Ranked by PRs merged, authored, contributed &amp; reviewed</text>'
     )
 
     # Compact legend inside right panel
     svg.append(f'  <rect x="{right_x + 20}" y="{cleg_y - 9}" width="11" height="10" rx="2" fill="{COLORS["merged"]}"/>')
     svg.append(f'  <text x="{right_x + 36}" y="{cleg_y}" font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">Direct merge</text>')
-    svg.append(f'  <rect x="{right_x + 128}" y="{cleg_y - 9}" width="11" height="10" rx="2" fill="{COLORS["merged_fu"]}"/>')
-    svg.append(f'  <text x="{right_x + 144}" y="{cleg_y}" font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">Follow-up PR</text>')
+    svg.append(f'  <rect x="{right_x + 124}" y="{cleg_y - 9}" width="11" height="10" rx="2" fill="{COLORS["merged_fu"]}"/>')
+    svg.append(f'  <text x="{right_x + 140}" y="{cleg_y}" font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">Follow-up PR</text>')
+    svg.append(f'  <rect x="{right_x + 230}" y="{cleg_y - 9}" width="11" height="10" rx="2" fill="{COLORS["has_readme"]}"/>')
+    svg.append(f'  <text x="{right_x + 246}" y="{cleg_y}" font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">Review / contrib</text>')
 
-    max_rows = 12
     top_contribs = contributors[:max_rows]
-    rest_contribs = contributors[max_rows:]
 
-    if not top_contribs:
+    if not top_contribs and not shout_lines:
         svg.append(
             f'  <text x="{right_x + right_w / 2:.1f}" y="{panel_y + panel_h / 2:.1f}" '
             f'text-anchor="middle" font-size="13.5" fill="{COLORS["text_subtle"]}">'
             f'No contributor data available</text>'
         )
     else:
-        max_c_prs = max(c["total_prs"] for c in top_contribs) or 1
-        handle_x = float(right_x + 148)
-        bar_start_x = float(right_x + 158)
-        bar_max_w = 178.0
-        stat_x = float(right_x + right_w - 18)
-        row_y0 = float(panel_y + 88)
-        row_step = 28.0
+        if top_contribs:
+            max_c_prs = max(c["total_prs"] for c in top_contribs) or 1
+            handle_x = float(right_x + 148)
+            bar_start_x = float(right_x + 158)
+            bar_max_w = 178.0
+            stat_x = float(right_x + right_w - 18)
+            row_y0 = float(panel_y + 88)
+            bh = min(15.0, max(11.0, row_step - 11.0))
 
-        for idx, c in enumerate(top_contribs):
-            ry = row_y0 + idx * row_step
-            # Subtle zebra highlight on alternating rows
-            if idx % 2 == 0:
+            for idx, c in enumerate(top_contribs):
+                ry = row_y0 + idx * row_step
+                row_bg_h = row_step - 3.0
+                row_mid_y = ry - 3.0 + row_bg_h / 2.0
+                text_y = row_mid_y + 4.2
+                by = row_mid_y - bh / 2.0
+
+                # Subtle zebra highlight on alternating rows
+                if idx % 2 == 0:
+                    svg.append(
+                        f'  <rect x="{right_x + 12}" y="{ry - 3:.1f}" width="{right_w - 24}" '
+                        f'height="{row_bg_h:.1f}" rx="5" fill="#F8FAFC"/>'
+                    )
+
+                tot_w = max(6.0, bar_max_w * (c["total_prs"] / float(max_c_prs)))
+                rev_cnt = c.get("review_contrib_prs", 0)
+                segs = []
+                if c["direct_prs"] > 0:
+                    segs.append((c["direct_prs"], COLORS["merged"]))
+                if c["followup_prs"] > 0:
+                    segs.append((c["followup_prs"], COLORS["merged_fu"]))
+                if rev_cnt > 0:
+                    segs.append((rev_cnt, COLORS["has_readme"]))
+
+                pr_unit = "PR" if c["total_prs"] == 1 else "PRs"
+                pkg_unit = "pkg" if c["packages"] == 1 else "pkgs"
+                repo_unit = "repo" if c["repos"] == 1 else "repos"
+                role_parts = []
+                if c["direct_prs"]:
+                    role_parts.append(f'{c["direct_prs"]} direct')
+                if c["followup_prs"]:
+                    role_parts.append(f'{c["followup_prs"]} follow-up')
+                if rev_cnt:
+                    role_parts.append(f'{rev_cnt} reviewed/contributed')
+                role_str = ", ".join(role_parts)
+                tip_parts = [f'@{c["login"]}: {c["total_prs"]} {pr_unit} ({role_str})']
+                if c.get("reviews_given", 0) and c["reviews_given"] != rev_cnt:
+                    tip_parts.append(f'{c["reviews_given"]} reviewed total')
+                tip_parts.append(f'{c["packages"]} {pkg_unit}')
+                tip_parts.append(f'{c["repos"]} {repo_unit}')
+                if c["unique_lines"] > 0:
+                    tip_parts.append(f'{c["unique_lines"]:,} unique lines')
+                tip = " · ".join(tip_parts)
+
+                svg.append(f'  <g class="hover-tip" data-tip="{esc(tip)}">')
+                svg.append(f'    <title>{esc(tip)}</title>')
+                # GitHub handle
+                handle_disp = f'@{c["login"]}'
+                if len(handle_disp) > 19:
+                    handle_disp = handle_disp[:18] + "…"
                 svg.append(
-                    f'  <rect x="{right_x + 12}" y="{ry - 3:.1f}" width="{right_w - 24}" '
-                    f'height="{row_step - 3:.1f}" rx="5" fill="#F8FAFC"/>'
+                    f'    <text x="{handle_x:.1f}" y="{text_y:.1f}" text-anchor="end" '
+                    f'font-size="12" font-weight="700" fill="{COLORS["text"]}">{esc(handle_disp)}</text>'
                 )
+                # Stacked horizontal bar
+                seg_rx = "3" if len(segs) == 1 else "2"
+                seg_x = bar_start_x
+                seg_sum = float(c["total_prs"]) or 1.0
+                for s_idx, (s_val, s_col) in enumerate(segs):
+                    if s_idx == len(segs) - 1:
+                        sw = max(1.0, (bar_start_x + tot_w) - seg_x)
+                    else:
+                        sw = tot_w * (s_val / seg_sum)
+                    svg.append(
+                        f'    <rect x="{seg_x:.1f}" y="{by:.1f}" width="{sw:.1f}" '
+                        f'height="{bh:.1f}" rx="{seg_rx}" fill="{s_col}"/>'
+                    )
+                    seg_x += sw
 
-            tot_w = max(6.0, bar_max_w * (c["total_prs"] / float(max_c_prs)))
-            dir_w = tot_w * (c["direct_prs"] / float(c["total_prs"])) if c["direct_prs"] else 0.0
-            fu_w = tot_w - dir_w
-
-            pr_unit = "PR" if c["total_prs"] == 1 else "PRs"
-            pkg_unit = "pkg" if c["packages"] == 1 else "pkgs"
-            repo_unit = "repo" if c["repos"] == 1 else "repos"
-            tip = (
-                f'@{c["login"]}: {c["total_prs"]} {pr_unit} merged '
-                f'({c["direct_prs"]} direct, {c["followup_prs"]} follow-up) · '
-                f'{c["packages"]} {pkg_unit} · {c["repos"]} {repo_unit} · '
-                f'{c["unique_lines"]:,} unique lines'
-            )
-            svg.append(f'  <g class="hover-tip" data-tip="{esc(tip)}">')
-            svg.append(f'    <title>{esc(tip)}</title>')
-            # GitHub handle
-            handle_disp = f'@{c["login"]}'
-            if len(handle_disp) > 19:
-                handle_disp = handle_disp[:18] + "…"
-            svg.append(
-                f'    <text x="{handle_x:.1f}" y="{ry + 14:.1f}" text-anchor="end" '
-                f'font-size="12" font-weight="700" fill="{COLORS["text"]}">{esc(handle_disp)}</text>'
-            )
-            # Stacked horizontal bar
-            by = ry + 3.0
-            bh = 15.0
-            if dir_w > 0 and fu_w > 0:
+                # Compact stat readout on right
+                line_part = (
+                    f' · {_fmt_compact_lines(c["unique_lines"])} ln'
+                    if c["unique_lines"] > 0
+                    else ""
+                )
+                stat_txt = f'{c["total_prs"]} {pr_unit} · {c["packages"]} {pkg_unit}{line_part}'
                 svg.append(
-                    f'    <rect x="{bar_start_x:.1f}" y="{by:.1f}" width="{dir_w:.1f}" '
-                    f'height="{bh:.1f}" rx="2" fill="{COLORS["merged"]}"/>'
+                    f'    <text x="{stat_x:.1f}" y="{text_y:.1f}" text-anchor="end" '
+                    f'font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">'
+                    f'{esc(stat_txt)}</text>'
                 )
-                svg.append(
-                    f'    <rect x="{bar_start_x + dir_w:.1f}" y="{by:.1f}" width="{fu_w:.1f}" '
-                    f'height="{bh:.1f}" rx="2" fill="{COLORS["merged_fu"]}"/>'
-                )
-            elif dir_w > 0:
-                svg.append(
-                    f'    <rect x="{bar_start_x:.1f}" y="{by:.1f}" width="{dir_w:.1f}" '
-                    f'height="{bh:.1f}" rx="3" fill="{COLORS["merged"]}"/>'
-                )
-            else:
-                svg.append(
-                    f'    <rect x="{bar_start_x:.1f}" y="{by:.1f}" width="{fu_w:.1f}" '
-                    f'height="{bh:.1f}" rx="3" fill="{COLORS["merged_fu"]}"/>'
-                )
+                svg.append("  </g>")
 
-            # Compact stat readout on right
-            line_part = (
-                f' · {_fmt_compact_lines(c["unique_lines"])} ln'
-                if c["unique_lines"] > 0
-                else ""
-            )
-            stat_txt = f'{c["total_prs"]} {pr_unit} · {c["packages"]} {pkg_unit}{line_part}'
-            svg.append(
-                f'    <text x="{stat_x:.1f}" y="{ry + 14:.1f}" text-anchor="end" '
-                f'font-size="11.5" font-weight="600" fill="{COLORS["text_muted"]}">'
-                f'{esc(stat_txt)}</text>'
-            )
-            svg.append("  </g>")
-
-        # Community shout-out box for remaining contributors, open follow-ups, and bots
-        shout_lines = []
-        if rest_contribs:
-            names = [
-                f'@{c["login"]}' + (f' ({c["total_prs"]})' if c["total_prs"] > 1 else "")
-                for c in rest_contribs
-            ]
-            wrapped = _wrap_text(f"Also landed PRs (+{len(rest_contribs)}): " + ", ".join(names), 76)
-            for wl in wrapped[:2]:
-                shout_lines.append((wl, "600", COLORS["text_muted"]))
-        extras = []
-        if open_fu_authors:
-            extras.append("Open follow-ups: " + ", ".join(f"@{a}" for a in open_fu_authors[:4]))
-        if bot_contributors:
-            bots_str = ", ".join(f'{b["login"]} ({b["total_prs"]})' for b in bot_contributors[:2])
-            extras.append(f"Auto-merged: {bots_str}")
-        if extras:
-            shout_lines.append((" · ".join(extras), "500", COLORS["text_subtle"]))
-
+        # Community shout-out box for ALL remaining contributors, reviewers, commenters, and bots
         if shout_lines:
-            n_sl = len(shout_lines)
-            box_h = 16 + n_sl * 17
-            box_y = panel_y + panel_h - box_h - 12
+            box_y = panel_y + panel_h - shout_box_h - 12
             svg.append(
-                f'  <rect x="{right_x + 16}" y="{box_y}" width="{right_w - 32}" '
-                f'height="{box_h}" rx="8" fill="#F8FAFC" stroke="{COLORS["border"]}" stroke-width="1"/>'
+                f'  <rect x="{right_x + 16}" y="{box_y:.1f}" width="{right_w - 32}" '
+                f'height="{shout_box_h:.1f}" rx="8" fill="#F8FAFC" stroke="{COLORS["border"]}" stroke-width="1"/>'
             )
             for s_idx, (s_txt, weight, color) in enumerate(shout_lines):
-                sy = box_y + 19 + s_idx * 17
+                sy = box_y + 18.0 + s_idx * shout_line_h
                 svg.append(
-                    f'  <text x="{right_x + 26}" y="{sy}" font-size="11" font-weight="{weight}" '
+                    f'  <text x="{right_x + 26}" y="{sy:.1f}" font-size="10.5" font-weight="{weight}" '
                     f'fill="{color}">{esc(s_txt)}</text>'
                 )
 
     # =========================================================================
     # BOTTOM CARD: Top Organizations Landing Documentation
     # =========================================================================
-    bar_card_y = 774
+    bar_card_y = panel_y + panel_h + 16
     bar_card_h = 84
     svg.append(
         f'  <rect x="{margin_x}" y="{bar_card_y}" width="{CANVAS_W - 2 * margin_x}" '
@@ -2373,8 +2685,10 @@ def render_html(
       const img = new Image();
       img.onload = () => {{
         const canvas = document.createElement('canvas');
-        canvas.width = {CANVAS_W * 2};
-        canvas.height = {CANVAS_H * 2};
+        const svgW = parseFloat(svgEl.getAttribute('width')) || {CANVAS_W};
+        const svgH = parseFloat(svgEl.getAttribute('height')) || {CANVAS_H};
+        canvas.width = Math.round(svgW * 2);
+        canvas.height = Math.round(svgH * 2);
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         const a = document.createElement('a');
